@@ -1,1 +1,7 @@
+# Keep the working copy LF on every OS. On a CRLF checkout the OCA pre-commit
+# XML header check reads lines without stripping the carriage return, concludes
+# that every XML file lacks its declaration and (with --fix) prepends a second
+# one, which makes the file invalid XML. It also stops the README.rst line-ending
+# churn between oca-gen-addon-readme and mixed-line-ending.
+* text=auto eol=lf
 test-requirements.txt merge=union

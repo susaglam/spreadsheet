@@ -1,0 +1,304 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* spreadsheet_dashboard_purchase_oca
+#
+# Translators:
+# Chrille Hedberg <hedberg.chrille@gmail.com>, 2023
+# Kristoffer Grundström <lovaren@gmail.com>, 2023
+# Anders Wallenquist <anders.wallenquist@vertel.se>, 2023
+# Peter Wickenberg <peter@wickenberg.nu>, 2023
+# Martin Trigaux, 2023
+# Robert Frykelius <robert.frykelius@linserv.se>, 2023
+# lynnliuying <lynn.liu1971@gmail.com>, 2023
+# Lasse L, 2023
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-10-26 21:56+0000\n"
+"PO-Revision-Date: 2023-10-26 23:09+0000\n"
+"Last-Translator: Lasse L, 2023\n"
+"Language-Team: Swedish (https://app.transifex.com/odoo/teams/41243/sv/)\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid " days"
+msgstr " dagar"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Amount"
+msgstr "Belopp"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Buyer"
+msgstr "Köpare"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Country"
+msgstr "Land"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Current"
+msgstr "Aktuellt"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Days to receive"
+msgstr "Dagar till mottagande"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "KPI"
+msgstr "Nyckeltalsindikator"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Lines"
+msgstr "Rader"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Order"
+msgstr "Order"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Ordered"
+msgstr "Beställda"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Orders"
+msgstr "Order"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Period"
+msgstr "Period"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Previous"
+msgstr "Föregående"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Product"
+msgstr ""
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Purchased"
+msgstr "Inköpt"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#: model:spreadsheet.dashboard.group,name:spreadsheet_dashboard_purchase_oca.spreadsheet_dashboard_group_purchase
+msgid "Purchases"
+msgstr ""
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Qty Ordered"
+msgstr ""
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Qty ordered"
+msgstr "Beställt antal"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Quantity ordered"
+msgstr "Beställd kvantitet"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Source"
+msgstr "Källa"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Sourcing by Country"
+msgstr "Inköp per land"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Top Buyers"
+msgstr "Topp Köpare"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Top Orders"
+msgstr "Topp Beställningar"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Top Products"
+msgstr ""
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Top Vendors"
+msgstr "Toppleverantörer"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Top Vendors by Amount"
+msgstr "De största leverantörerna efter belopp"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Untaxed total"
+msgstr "Totalt utan skatt"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "Vendor"
+msgstr "Leverantör"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#: model:spreadsheet.dashboard,name:spreadsheet_dashboard_purchase_oca.spreadsheet_dashboard_vendors
+msgid "Vendors"
+msgstr "Leverantörer"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "last period"
+msgstr "förra perioden"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_purchase_oca/data/files/vendors_dashboard.json:0
+msgid "since last period"
+msgstr "sedan föregående period"
+
+#. module: spreadsheet_dashboard_purchase_oca
+#: model:ir.module.module,description:base.module_spreadsheet_dashboard_purchase_oca
+msgid ""
+".. image:: https://odoo-community.org/readme-banner-image\n"
+"   :target: https://odoo-community.org/get-involved?utm_source=readme\n"
+"   :alt: Odoo Community Association\n"
+"\n"
+"=================================\n"
+"Spreadsheet dashboard for vendors\n"
+"=================================\n"
+"\n"
+".. \n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"   !! This file is generated by oca-gen-addon-readme !!\n"
+"   !! changes will be overwritten.                   !!\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"   !! source digest: sha256:400fb3a5604ac88f83db8517efe637747b1f09f20aeefc0c4f5a3738283887b9\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"\n"
+".. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png\n"
+"    :target: https://odoo-community.org/page/development-status\n"
+"    :alt: Beta\n"
+".. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png\n"
+"    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"    :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fspreadsheet-lightgray.png?logo=github\n"
+"    :target: https://github.com/OCA/spreadsheet/tree/19.0/spreadsheet_dashboard_purchase_oca\n"
+"    :alt: OCA/spreadsheet\n"
+".. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png\n"
+"    :target: https://translation.odoo-community.org/projects/spreadsheet-19-0/spreadsheet-19-0-spreadsheet_dashboard_purchase_oca\n"
+"    :alt: Translate me on Weblate\n"
+".. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png\n"
+"    :target: https://runboat.odoo-community.org/builds?repo=OCA/spreadsheet&target_branch=19.0\n"
+"    :alt: Try me on Runboat\n"
+"\n"
+"|badge1| |badge2| |badge3| |badge4| |badge5|\n"
+"\n"
+"Spreadsheet dashboard for vendors.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Bug Tracker\n"
+"===========\n"
+"\n"
+"Bugs are tracked on `GitHub Issues <https://github.com/OCA/spreadsheet/issues>`_.\n"
+"In case of trouble, please check there if your issue has already been reported.\n"
+"If you spotted it first, help us to smash it by providing a detailed and welcomed\n"
+"`feedback <https://github.com/OCA/spreadsheet/issues/new?body=module:%20spreadsheet_dashboard_purchase_oca%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
+"\n"
+"Do not contact contributors directly about support or help with technical issues.\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"-------\n"
+"\n"
+"* Tecnativa\n"
+"\n"
+"Contributors\n"
+"------------\n"
+"\n"
+"- `Tecnativa <https://www.tecnativa.com>`__:\n"
+"\n"
+"  - Pedro M. Baeza\n"
+"  - Pilar Vargas\n"
+"\n"
+"Maintainers\n"
+"-----------\n"
+"\n"
+"This module is maintained by the OCA.\n"
+"\n"
+".. image:: https://odoo-community.org/logo.png\n"
+"   :alt: Odoo Community Association\n"
+"   :target: https://odoo-community.org\n"
+"\n"
+"OCA, or the Odoo Community Association, is a nonprofit organization whose\n"
+"mission is to support the collaborative development of Odoo features and\n"
+"promote its widespread use.\n"
+"\n"
+"This module is part of the `OCA/spreadsheet <https://github.com/OCA/spreadsheet/tree/19.0/spreadsheet_dashboard_purchase_oca>`_ project on GitHub.\n"
+"\n"
+"You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.\n"
+msgstr ""
+
+#. module: spreadsheet_dashboard_purchase_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_dashboard_purchase_oca
+msgid "Spreadsheet dashboard for vendors"
+msgstr ""

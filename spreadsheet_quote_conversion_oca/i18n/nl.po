@@ -1,0 +1,204 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * spreadsheet_quote_conversion_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-04-17 00:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: Dutch (nl)\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: spreadsheet_quote_conversion_oca
+#: model:spreadsheet.dashboard,name:spreadsheet_quote_conversion_oca.spreadsheet_dashboard_quote_conversion
+msgid "Quote-to-Order Conversion"
+msgstr "Conversie van prijsopgave naar order"
+
+#. module: spreadsheet_quote_conversion_oca
+#: model:ir.module.module,description:base.module_spreadsheet_quote_conversion_oca
+msgid ""
+".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
+"   :target: https://odoo-community.org/page/development-status\n"
+"   :alt: Alpha\n"
+".. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png\n"
+"   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"   :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/version-saas~19.4-blue.png\n"
+"   :target: https://github.com/OCA/spreadsheet/tree/saas-19.4/spreadsheet_quote_conversion_oca\n"
+"   :alt: OCA/spreadsheet\n"
+"\n"
+"Quote-to-Order Conversion Dashboard\n"
+"===================================\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"Pre-built dashboard showing quote-to-order conversion rates.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* Quotation and confirmed order scorecards\n"
+"* Computed conversion rate percentage\n"
+"* Revenue tracking\n"
+"* Monthly trend chart\n"
+"* Salesperson filter\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"After installation, the dashboard appears under **Dashboards**.\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"Install manually or when ``sale`` is present.\n"
+"\n"
+"Dependencies\n"
+"============\n"
+"\n"
+"* ``spreadsheet_dashboard``\n"
+"* ``sale``\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"* Time-to-conversion analysis\n"
+"* Lost quote reasons\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Codesnap\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* Sukru Saglam <info@codesnap.nl>\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is part of the OCA/spreadsheet project on GitHub.\n"
+msgstr ""
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Amount"
+msgstr "Bedrag"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Confirmed"
+msgstr "Bevestigd"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Confirmed Orders"
+msgstr "Bevestigde orders"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Conversion Rate"
+msgstr "Conversieratio"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Current"
+msgstr "Huidige"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Customer"
+msgstr "Klant"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Date"
+msgstr "Datum"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "KPI"
+msgstr "KPI"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Order"
+msgstr "Order"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Period"
+msgstr "Periode"
+
+#. module: spreadsheet_quote_conversion_oca
+#: model:ir.module.module,summary:base.module_spreadsheet_quote_conversion_oca
+msgid "Pre-built dashboard for quote-to-order conversion rate analysis"
+msgstr ""
+"Kant-en-klaar dashboard voor de analyse van de conversie van prijsopgave "
+"naar order"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Previous"
+msgstr "Vorige"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Quotation"
+msgstr "Prijsopgave"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Quotations"
+msgstr "Prijsopgaven"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Recent Quotations"
+msgstr "Recente prijsopgaven"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Revenue"
+msgstr "Omzet"
+
+#. module: spreadsheet_quote_conversion_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_quote_conversion_oca/data/files/quote_conversion_dashboard.json:0
+msgid "Salesperson"
+msgstr "Verkoper"
+
+#. module: spreadsheet_quote_conversion_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_quote_conversion_oca
+msgid "Spreadsheet Quote-to-Order Conversion Dashboard"
+msgstr "Spreadsheet-dashboard voor conversie van prijsopgave naar order"

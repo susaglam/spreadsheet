@@ -1,0 +1,177 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * spreadsheet_campaign_roi_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-04-17 00:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: German (de)\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: spreadsheet_campaign_roi_oca
+#: model:ir.module.module,description:base.module_spreadsheet_campaign_roi_oca
+msgid ""
+".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
+"   :target: https://odoo-community.org/page/development-status\n"
+"   :alt: Alpha\n"
+".. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png\n"
+"   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"   :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/version-saas~19.4-blue.png\n"
+"   :target: https://github.com/OCA/spreadsheet/tree/saas-19.4/spreadsheet_campaign_roi_oca\n"
+"   :alt: OCA/spreadsheet\n"
+"\n"
+"Campaign ROI Dashboard\n"
+"======================\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"Marketing campaign performance tracking (sent/delivered/opened/clicked).\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* Campaign performance scorecards\n"
+"* Monthly delivery trend\n"
+"* Recent campaigns list\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"After installation, the dashboard appears under **Dashboards**.\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"Auto-installs with ``mass_mailing``.\n"
+"\n"
+"Dependencies\n"
+"============\n"
+"\n"
+"* ``spreadsheet_dashboard``\n"
+"* ``mass_mailing``\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"* ROI calculation with sale attribution\n"
+"* Coupon usage tracking\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Codesnap\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* Sukru Saglam <info@codesnap.nl>\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is part of the OCA/spreadsheet project on GitHub.\n"
+msgstr ""
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Campaign"
+msgstr "Kampagne"
+
+#. module: spreadsheet_campaign_roi_oca
+#: model:spreadsheet.dashboard,name:spreadsheet_campaign_roi_oca.spreadsheet_dashboard_campaign_roi
+msgid "Campaign Performance"
+msgstr "Kampagnenleistung"
+
+#. module: spreadsheet_campaign_roi_oca
+#: model:ir.module.module,summary:base.module_spreadsheet_campaign_roi_oca
+msgid "Campaign performance dashboard (sent/delivered/opened/clicked)"
+msgstr ""
+"Dashboard für Kampagnenleistung (gesendet/zugestellt/geöffnet/geklickt)"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Campaigns Sent"
+msgstr "Gesendete Kampagnen"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Clicked"
+msgstr "Geklickt"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Current"
+msgstr "Aktuell"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Delivered"
+msgstr "Zugestellt"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Delivered per Month"
+msgstr "Zugestellt pro Monat"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "KPI"
+msgstr "KPI"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Opened"
+msgstr "Geöffnet"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Period"
+msgstr "Zeitraum"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Previous"
+msgstr "Vorherige"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Recent Campaigns"
+msgstr "Letzte Kampagnen"
+
+#. module: spreadsheet_campaign_roi_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_campaign_roi_oca/data/files/campaign_roi_dashboard.json:0
+msgid "Sent"
+msgstr "Gesendet"
+
+#. module: spreadsheet_campaign_roi_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_campaign_roi_oca
+msgid "Spreadsheet Campaign Performance Dashboard"
+msgstr "Spreadsheet-Dashboard für Kampagnenleistung"

@@ -1,0 +1,190 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * spreadsheet_dashboard_crm_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-04-17 00:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: Dutch (nl)\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: spreadsheet_dashboard_crm_oca
+#: model:spreadsheet.dashboard,name:spreadsheet_dashboard_crm_oca.spreadsheet_dashboard_crm_pipeline
+msgid "CRM Pipeline"
+msgstr "CRM-pijplijn"
+
+#. module: spreadsheet_dashboard_crm_oca
+#: model:ir.module.module,description:base.module_spreadsheet_dashboard_crm_oca
+msgid ""
+".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
+"   :target: https://odoo-community.org/page/development-status\n"
+"   :alt: Alpha\n"
+".. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png\n"
+"   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"   :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/version-saas~19.4-blue.png\n"
+"   :target: https://github.com/OCA/spreadsheet/tree/saas-19.4/spreadsheet_dashboard_crm_oca\n"
+"   :alt: OCA/spreadsheet\n"
+"\n"
+"Spreadsheet Dashboard for CRM\n"
+"=============================\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"Pre-built CRM pipeline analytics dashboard.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* 4 KPI scorecards (Opportunities, Expected Revenue, Prorated Revenue, Won)\n"
+"* Monthly trend chart\n"
+"* Top opportunities list\n"
+"* Salesperson and team filters\n"
+"* Period-over-period comparison\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"After installation, the dashboard appears under **Dashboards** (spreadsheet_dashboard app).\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"Auto-installs when ``crm`` module is present.\n"
+"\n"
+"Dependencies\n"
+"============\n"
+"\n"
+"* ``spreadsheet_dashboard``\n"
+"* ``crm``\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"* Win/loss ratio trend\n"
+"* Conversion rate by stage\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Codesnap\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* Sukru Saglam <info@codesnap.nl>\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is part of the OCA/spreadsheet project on GitHub.\n"
+msgstr ""
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Current"
+msgstr "Huidige"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Customer"
+msgstr "Klant"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Expected Revenue"
+msgstr "Verwachte omzet"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "KPI"
+msgstr "KPI"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Opportunities"
+msgstr "Verkoopkansen"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Opportunity"
+msgstr "Verkoopkans"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Period"
+msgstr "Periode"
+
+#. module: spreadsheet_dashboard_crm_oca
+#: model:ir.module.module,summary:base.module_spreadsheet_dashboard_crm_oca
+msgid "Pre-built CRM pipeline dashboard"
+msgstr "Kant-en-klaar dashboard voor de CRM-pijplijn"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Previous"
+msgstr "Vorige"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Prorated Revenue"
+msgstr "Gewogen omzet"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Sales Team"
+msgstr "Verkoopteam"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Salesperson"
+msgstr "Verkoper"
+
+#. module: spreadsheet_dashboard_crm_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_dashboard_crm_oca
+msgid "Spreadsheet Dashboard for CRM"
+msgstr "Spreadsheet-dashboard voor CRM"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Stage"
+msgstr "Fase"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Top Opportunities"
+msgstr "Top verkoopkansen"
+
+#. module: spreadsheet_dashboard_crm_oca
+#. odoo-javascript
+#: code:addons/spreadsheet_dashboard_crm_oca/data/files/crm_pipeline_dashboard.json:0
+msgid "Won"
+msgstr "Gewonnen"
