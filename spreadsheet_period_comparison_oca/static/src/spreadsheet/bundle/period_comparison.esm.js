@@ -7,6 +7,9 @@ import {_t} from "@web/core/l10n/translation";
 // spreadsheet.helpers and functionRegistry in spreadsheet.registries.
 // Errors are returned as EvaluationError subclasses (like core DIVIDE): a plain Error
 // is reported as "An unexpected error occurred" and logged as a crash.
+// Odoo 20.0 / o-spreadsheet 20.0: compute() must return a function result object
+// ({value, format?}); the framework no longer wraps a bare number or string
+// (o_spreadsheet.js errorHandlingCompute, see spreadsheet/static/src/currency/formulas.js).
 const {DivisionByZeroError} = spreadsheet;
 const {functionRegistry} = spreadsheet.registries;
 const {arg, formatValue, toNumber} = spreadsheet.helpers;
@@ -28,14 +31,14 @@ functionRegistry.add("ODOO.PERCENT_CHANGE", {
         const curr = toNumber(current, this.locale);
         const prev = toNumber(previous, this.locale);
         if (prev === 0) {
-            if (curr === 0) return 0;
+            if (curr === 0) return {value: 0};
             return new DivisionByZeroError(
                 _t(
                     "[[FUNCTION_NAME]] cannot compute a percentage change because the previous value is 0. Use ODOO.VARIANCE for the absolute difference, or wrap the formula in IFERROR to show a fallback value."
                 )
             );
         }
-        return ((curr - prev) / Math.abs(prev)) * 100;
+        return {value: ((curr - prev) / Math.abs(prev)) * 100};
     },
 });
 
@@ -52,7 +55,9 @@ functionRegistry.add("ODOO.VARIANCE", {
     category: "Odoo",
     returns: ["NUMBER"],
     compute: function (current, previous) {
-        return toNumber(current, this.locale) - toNumber(previous, this.locale);
+        return {
+            value: toNumber(current, this.locale) - toNumber(previous, this.locale),
+        };
     },
 });
 
@@ -71,7 +76,7 @@ functionRegistry.add("ODOO.GROWTH_ARROW", {
     compute: function (current, previous) {
         const curr = toNumber(current, this.locale);
         const prev = toNumber(previous, this.locale);
-        if (prev === 0) return "—";
+        if (prev === 0) return {value: "—"};
         const change = (curr - prev) / Math.abs(prev);
         const arrow = change > 0 ? "▲" : change < 0 ? "▼" : "—";
         // The percentage uses the spreadsheet decimal separator (▲ 12,5% in nl/tr/de).
@@ -79,7 +84,7 @@ functionRegistry.add("ODOO.GROWTH_ARROW", {
             format: "0.0%",
             locale: this.locale,
         });
-        return `${arrow} ${percentage}`;
+        return {value: `${arrow} ${percentage}`};
     },
 });
 
@@ -99,13 +104,13 @@ functionRegistry.add("ODOO.YOY", {
         const curr = toNumber(current, this.locale);
         const prev = toNumber(lastYear, this.locale);
         if (prev === 0) {
-            if (curr === 0) return 0;
+            if (curr === 0) return {value: 0};
             return new DivisionByZeroError(
                 _t(
                     "[[FUNCTION_NAME]] cannot compute a year-over-year change because last year's value is 0. Use ODOO.VARIANCE for the absolute difference, or wrap the formula in IFERROR to show a fallback value."
                 )
             );
         }
-        return ((curr - prev) / Math.abs(prev)) * 100;
+        return {value: ((curr - prev) / Math.abs(prev)) * 100};
     },
 });

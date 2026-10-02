@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet Period Comparison OCA",
     "summary": "Period-over-period comparison spreadsheet functions",
-    "version": "saas~19.4.1.0.2",
+    "version": "20.0.1.0.2",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

@@ -3,7 +3,10 @@
 import * as spreadsheet from "@odoo/o-spreadsheet";
 import {_t} from "@web/core/l10n/translation";
 
-// In o-spreadsheet, arg lives in spreadsheet.helpers, not registries
+// In o-spreadsheet, arg lives in spreadsheet.helpers, not registries.
+// Odoo 20.0 / o-spreadsheet 20.0: compute() must return a function result object
+// ({value, format?}); the framework no longer wraps a bare number or string
+// (o_spreadsheet.js errorHandlingCompute, see spreadsheet/static/src/currency/formulas.js).
 const {EvaluationError} = spreadsheet;
 const {functionRegistry} = spreadsheet.registries;
 const {arg, isEvaluationError, isNumber, toNumber} = spreadsheet.helpers;
@@ -176,7 +179,7 @@ functionRegistry.add("ODOO.FORECAST", {
                 )
             );
         }
-        return line.slope * x + line.intercept;
+        return {value: line.slope * x + line.intercept};
     },
 });
 
@@ -203,9 +206,9 @@ functionRegistry.add("ODOO.TREND", {
         const x = toNumber(newX, this.locale);
         const line = fitLine(xs, ys);
         if (!line) {
-            return ys.reduce((a, b) => a + b, 0) / ys.length;
+            return {value: ys.reduce((a, b) => a + b, 0) / ys.length};
         }
-        return line.slope * x + line.intercept;
+        return {value: line.slope * x + line.intercept};
     },
 });
 
@@ -250,6 +253,6 @@ functionRegistry.add("ODOO.MOVING_AVG", {
             );
         }
         const slice = values.slice(-Math.min(size, values.length));
-        return slice.reduce((a, b) => a + b, 0) / slice.length;
+        return {value: slice.reduce((a, b) => a + b, 0) / slice.length};
     },
 });
