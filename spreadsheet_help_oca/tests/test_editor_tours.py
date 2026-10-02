@@ -39,7 +39,7 @@ class TestEditorTours(HttpCase):
     def test_save_template_tour(self):
         """File > Save as Template: the wizard creates the template."""
         tutorial = self._require_tutorial("spreadsheet_help_oca.tutorial_template_save")
-        admin, sheet = self._admin_sheet("Monthly Sales")
+        admin, _sheet = self._admin_sheet("Monthly Sales")
         # File > Save as Template is only shown to template managers
         # (TOUR_REQUIRED_GROUPS in models/spreadsheet_tutorial.py).
         admin.group_ids = [

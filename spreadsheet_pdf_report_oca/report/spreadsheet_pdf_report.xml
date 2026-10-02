@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Codesnap
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -102,7 +102,7 @@
                 <!-- Header -->
                 <div class="report-header">
                     <div class="company-info">
-                        <div class="company-logo" t-if="company and company.logo">
+                        <div t-if="company and company.logo" class="company-logo">
                             <img
                                 t-att-src="image_data_uri(company.logo)"
                                 alt="Company Logo"

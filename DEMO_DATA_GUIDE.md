@@ -280,19 +280,19 @@ DEMO verilerini silmek icin Odoo shell'de:
 env["spreadsheet.spreadsheet"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.template"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.kpi.alert"].search([("name", "like", "DEMO%")]).unlink()
-env["spreadsheet.version"].search([("name", "like", "DEMO%") ]).unlink()
+env["spreadsheet.version"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.refresh.schedule"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.email.report"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.public.share"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.api.token"].search([("name", "like", "DEMO%")]).unlink()
 env["spreadsheet.contract"].search([("name", "like", "DEMO%")]).unlink()
-env["spreadsheet.vendor.scorecard"].search([
-    ("partner_id.name", "=", "DEMO Tedarikci Ltd.")
-]).unlink()
+env["spreadsheet.vendor.scorecard"].search(
+    [("partner_id.name", "=", "DEMO Tedarikci Ltd.")]
+).unlink()
 env["spreadsheet.dashboard.rule"].search([("name", "like", "DEMO%")]).unlink()
-env["spreadsheet.portal.dashboard"].search([
-    ("partner_ids.name", "=", "DEMO Bayi AB")
-]).unlink()
+env["spreadsheet.portal.dashboard"].search(
+    [("partner_ids.name", "=", "DEMO Bayi AB")]
+).unlink()
 env["res.partner"].search([("name", "like", "DEMO%")]).unlink()
 ```
 

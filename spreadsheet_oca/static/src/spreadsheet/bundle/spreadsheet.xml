@@ -114,10 +114,10 @@
             >
                 <label for="list_rows">Rows:</label>
                 <input
-                    type="number"
-                    class="o_input"
-                    t-model.proxy="this.state.listRows"
                     id="list_rows"
+                    class="o_input"
+                    type="number"
+                    t-model.proxy="this.state.listRows"
                     min="1"
                     title="Total rows used when inserting list"
                 />
@@ -183,8 +183,8 @@
             </div>
         </div>
         <div
-            class="o_spreadsheet_oca_filter o_spreadsheet_oca_filter_default_date"
             t-if="this.state.type === 'date'"
+            class="o_spreadsheet_oca_filter o_spreadsheet_oca_filter_default_date"
         >
             <div class="spreadsheet_oca_filter_label">Default value</div>
             <div class="spreadsheet_oca_filter_value">
@@ -195,8 +195,8 @@
             </div>
         </div>
         <div
-            class="o_spreadsheet_oca_filter o_spreadsheet_oca_filter_default_text"
             t-if="this.state.type === 'text'"
+            class="o_spreadsheet_oca_filter o_spreadsheet_oca_filter_default_text"
         >
             <div class="spreadsheet_oca_filter_label">Default value</div>
             <div class="spreadsheet_oca_filter_value">
@@ -234,8 +234,8 @@
                 >
                     <div class="spreadsheet_oca_filter_label">Default value</div>
                     <div
-                        class="spreadsheet_oca_filter_value"
                         t-if="!this.isCurrentUserDefault"
+                        class="spreadsheet_oca_filter_value"
                     >
                         <MultiRecordSelector
                             resModel="this.state.modelData.technical"
@@ -247,8 +247,8 @@
                         />
                     </div>
                     <div
-                        class="spreadsheet_oca_filter_value"
                         t-if="this.state.modelData.technical === 'res.users'"
+                        class="spreadsheet_oca_filter_value"
                     >
                         <Checkbox
                             className="'mb-1'"
@@ -282,11 +282,11 @@
             </t>
         </t>
         <div
+            t-if="object.model"
             class="o_spreadsheet_oca_filter o_spreadsheet_oca_filter_field_matching"
             t-foreach="Object.values(this.state.objects)"
             t-as="object"
             t-key="object.id"
-            t-if="object.model"
             t-att-data-id="object.id"
         >
             <div class="spreadsheet_oca_filter_label">
@@ -307,7 +307,7 @@
                 </div>
             </div>
 
-            <div class="spreadsheet_oca_filter_value" t-if="this.state.type === 'date'">
+            <div t-if="this.state.type === 'date'" class="spreadsheet_oca_filter_value">
                 <select
                     t-on-change="(ev) => this.onChangeFieldMatchOffset(object, ev)"
                     class="o_input"
@@ -326,8 +326,8 @@
         <div class="o-sidePanelButtons justify-content-center">
             <button
                 t-if="this.filterId"
-                t-on-click="this.onRemove"
                 class="btn btn-danger"
+                t-on-click="this.onRemove"
             >Remove</button>
             <button t-on-click="this.onCancel" class="btn btn-warning">Cancel</button>
             <button
@@ -348,10 +348,10 @@
             t-att-readonly="this.props.isReadonly"
             t-on-change="this._onNameChanged"
         />
-        <i class="oi text-danger" data-icon="warning" t-if="! this.state.name" />
+        <i t-if="! this.state.name" class="oi text-danger" data-icon="warning" />
         <span
-            class="text-danger o_spreadsheet_oca_name_warning"
             t-if="! this.state.name"
+            class="text-danger o_spreadsheet_oca_name_warning"
         > name is required</span>
     </t>
 

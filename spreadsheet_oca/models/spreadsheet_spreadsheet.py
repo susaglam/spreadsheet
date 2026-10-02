@@ -23,7 +23,7 @@ XLSX_WORKBOOK_CONTENT_TYPES = (
 
 class SpreadsheetSpreadsheet(models.Model):
     _name = "spreadsheet.spreadsheet"
-    _inherit = ["spreadsheet.abstract", "mail.thread", "mail.activity.mixin"]
+    _inherit = ("spreadsheet.abstract", "mail.thread", "mail.activity.mixin")
     _description = "Spreadsheet"
 
     filename = fields.Char(compute="_compute_filename")

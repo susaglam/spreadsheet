@@ -1,26 +1,24 @@
 
-[![Runboat](https://img.shields.io/badge/runboat-Try%20me-875A7B.png)](https://runboat.odoo-community.org/builds?repo=OCA/spreadsheet&target_branch=19.0)
-[![Pre-commit Status](https://github.com/OCA/spreadsheet/actions/workflows/pre-commit.yml/badge.svg?branch=19.0)](https://github.com/OCA/spreadsheet/actions/workflows/pre-commit.yml?query=branch%3A19.0)
-[![Build Status](https://github.com/OCA/spreadsheet/actions/workflows/test.yml/badge.svg?branch=19.0)](https://github.com/OCA/spreadsheet/actions/workflows/test.yml?query=branch%3A19.0)
-[![codecov](https://codecov.io/gh/OCA/spreadsheet/branch/19.0/graph/badge.svg)](https://codecov.io/gh/OCA/spreadsheet)
-[![Translation Status](https://translation.odoo-community.org/widgets/spreadsheet-19-0/-/svg-badge.svg)](https://translation.odoo-community.org/engage/spreadsheet-19-0/?utm_source=widget)
+[![Support the OCA](https://odoo-community.org/readme-banner-image)](https://odoo-community.org/get-involved?utm_source=repo-readme)
+
+# spreadsheet
+[![Runboat](https://img.shields.io/badge/runboat-Try%20me-875A7B.png)](https://runboat.odoo-community.org/builds?repo=OCA/spreadsheet&target_branch=20.0)
+[![Pre-commit Status](https://github.com/OCA/spreadsheet/actions/workflows/pre-commit.yml/badge.svg?branch=20.0)](https://github.com/OCA/spreadsheet/actions/workflows/pre-commit.yml?query=branch%3A20.0)
+[![Build Status](https://github.com/OCA/spreadsheet/actions/workflows/test.yml/badge.svg?branch=20.0)](https://github.com/OCA/spreadsheet/actions/workflows/test.yml?query=branch%3A20.0)
+[![codecov](https://codecov.io/gh/OCA/spreadsheet/branch/20.0/graph/badge.svg)](https://codecov.io/gh/OCA/spreadsheet)
+[![Translation Status](https://translation.odoo-community.org/widgets/spreadsheet-20-0/-/svg-badge.svg)](https://translation.odoo-community.org/engage/spreadsheet-20-0/?utm_source=widget)
 
 <!-- /!\ do not modify above this line -->
 
-# spreadsheet
-
 spreadsheet
 
-## saas-19.4 branches
+## This fork
 
-The `saas-19.4` branch and its `saas-19.4-*` work branches target Odoo saas-19.4 only
-(OCA publishes no saas-19.4 branch). On these branches GitHub Actions is configured to
-run the pre-commit checks; on a fork, workflows stay disabled until they are enabled
-once in the repository's Actions tab. The `test` workflow is not enabled for them because the OCA CI
-images only exist for 19.0; the Python, tour and hoot tests are run on a saas-19.4
-test instance before each push, with a fresh install (`-i` with demo data) and an
-upgrade of a database installed from the previous state (`-u`), both with
-`--test-enable`.
+The `20.0` branch of this fork holds only the modules already ported to Odoo 20.0;
+the rest wait on `saas-19.4` until their port lands. The fork is checked out at
+`E:/odoo-modules/spreadsheet` and is mounted into the local Odoo 20.0 test server at
+`/mnt/ss`, where each module is proven with an install plus its tests and tours before
+it is committed. Translations (nl, tr, de) ship in the same commit as the strings.
 
 <!-- /!\ do not modify below this line -->
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Codesnap
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -97,8 +97,8 @@
                                 />
                             </div>
                             <p
-                                class="text-muted small"
                                 t-if="record.description and record.description.raw_value"
+                                class="text-muted small"
                             >
                                 <field name="description" />
                             </p>
@@ -120,17 +120,17 @@
                             <footer class="mt-2" invisible="not is_available">
                                 <button
                                     t-if="record.tour_name and record.tour_name.raw_value"
+                                    class="btn btn-sm btn-primary me-1"
                                     name="action_start_tour"
                                     type="object"
-                                    class="btn btn-sm btn-primary me-1"
                                 >
                                     🎬 Interactive Tour
                                 </button>
                                 <button
                                     t-if="record.guide_spreadsheet_id and record.guide_spreadsheet_id.raw_value"
+                                    class="btn btn-sm btn-secondary me-1"
                                     name="action_open_example"
                                     type="object"
-                                    class="btn btn-sm btn-secondary me-1"
                                 >
                                     📂 Open Example
                                 </button>

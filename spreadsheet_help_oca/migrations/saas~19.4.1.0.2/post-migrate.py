@@ -47,17 +47,21 @@ TUTORIAL_TEXTS = {
             "🚀 Quick Start — Create your first spreadsheet",
         ),
         "description": (
-            "Odoo Spreadsheets uygulamasinin tum "
-            "temelleri. Yeni bir spreadsheet "
-            "olusturma, veri girme, kaydetme, "
-            "template olarak kaydetme ve PDF olarak "
-            "indirme. Interactive tour ile hemen "
-            "baslayin!",
-            "All the basics of the Spreadsheets app: "
-            "create a new spreadsheet, enter data, "
-            "save it, save it as a template and "
-            "download it as PDF. Start right away "
-            "with the interactive tour!",
+            (
+                "Odoo Spreadsheets uygulamasinin tum "
+                "temelleri. Yeni bir spreadsheet "
+                "olusturma, veri girme, kaydetme, "
+                "template olarak kaydetme ve PDF olarak "
+                "indirme. Interactive tour ile hemen "
+                "baslayin!"
+            ),
+            (
+                "All the basics of the Spreadsheets app: "
+                "create a new spreadsheet, enter data, "
+                "save it, save it as a template and "
+                "download it as PDF. Start right away "
+                "with the interactive tour!"
+            ),
         ),
     },
     "tutorial_template_save": {
@@ -67,47 +71,59 @@ TUTORIAL_TEXTS = {
         ),
         "description": (
             (
-                "Sik kullandiginiz bir rapor sablonunu "
-                "kaydedip tek tikla yeniden olusturun. "
-                "'File > Save as Template' akisini "
-                "gosteren interactive tour.",
+                (
+                    "Sik kullandiginiz bir rapor sablonunu "
+                    "kaydedip tek tikla yeniden olusturun. "
+                    "'File > Save as Template' akisini "
+                    "gosteren interactive tour."
+                ),
+                (
+                    "Save a report layout you use often "
+                    "and recreate it in one click. "
+                    "Interactive tour showing the 'File > "
+                    "Save as Template' flow."
+                ),
+            ),
+            (
                 "Save a report layout you use often "
                 "and recreate it in one click. "
-                "Interactive tour showing the 'File > "
-                "Save as Template' flow.",
+                "Interactive tour of the 'File > Save "
+                "as Template' flow; it needs the "
+                "Template Manager access right and a "
+                "desktop-size screen."
             ),
-            "Save a report layout you use often "
-            "and recreate it in one click. "
-            "Interactive tour of the 'File > Save "
-            "as Template' flow; it needs the "
-            "Template Manager access right and a "
-            "desktop-size screen.",
         ),
     },
     "tutorial_kpi_alert": {
         "name": ("🔔 KPI Alert kurun", "🔔 Set up a KPI alert"),
         "description": (
             (
-                "Bir hucre belirli bir esigi astiginda "
-                "bildirim alin. Smart button uzerinden "
-                "alert olusturma, operator secimi, "
-                "bildirim alicilari ayarlama. Discuss "
-                "inbox ve chatter entegrasyonunu gosteren "
-                "tour.",
+                (
+                    "Bir hucre belirli bir esigi astiginda "
+                    "bildirim alin. Smart button uzerinden "
+                    "alert olusturma, operator secimi, "
+                    "bildirim alicilari ayarlama. Discuss "
+                    "inbox ve chatter entegrasyonunu gosteren "
+                    "tour."
+                ),
+                (
+                    "Get notified when a cell crosses a "
+                    "threshold. Create an alert from the "
+                    "spreadsheet's 'Data > KPI Alerts' menu, "
+                    "choose the operator and the notification "
+                    "recipients. Tour showing the Discuss "
+                    "inbox and chatter integration."
+                ),
+            ),
+            (
                 "Get notified when a cell crosses a "
                 "threshold. Create an alert from the "
                 "spreadsheet's 'Data > KPI Alerts' menu, "
                 "choose the operator and the notification "
-                "recipients. Tour showing the Discuss "
-                "inbox and chatter integration.",
+                "recipients. The tour needs a desktop-size "
+                "screen and ends by sending a test "
+                "notification to your Discuss inbox."
             ),
-            "Get notified when a cell crosses a "
-            "threshold. Create an alert from the "
-            "spreadsheet's 'Data > KPI Alerts' menu, "
-            "choose the operator and the notification "
-            "recipients. The tour needs a desktop-size "
-            "screen and ends by sending a test "
-            "notification to your Discuss inbox.",
         ),
     },
     "tutorial_public_share": {
@@ -116,55 +132,71 @@ TUTORIAL_TEXTS = {
             "🔗 Share a spreadsheet with a public link",
         ),
         "description": (
-            "Musterilere veya dis ekibe "
-            "spreadsheet'i read-only olarak "
-            "paylasin. Parola korumasi, suresi "
-            "dolma, indirme izni ayarlari.",
-            "Share a spreadsheet read-only with "
-            "customers or external teams. Password "
-            "protection, expiry date and download "
-            "permission settings.",
+            (
+                "Musterilere veya dis ekibe "
+                "spreadsheet'i read-only olarak "
+                "paylasin. Parola korumasi, suresi "
+                "dolma, indirme izni ayarlari."
+            ),
+            (
+                "Share a spreadsheet read-only with "
+                "customers or external teams. Password "
+                "protection, expiry date and download "
+                "permission settings."
+            ),
         ),
     },
     "tutorial_forecast": {
         "name": ("📈 Tahminleme fonksiyonlari", "📈 Forecasting functions"),
         "description": (
-            "ODOO.FORECAST, ODOO.TREND ve "
-            "ODOO.MOVING_AVG ile gecmis verilerden "
-            "gelecek tahminleri. Lineer regresyon ve "
-            "hareketli ortalama ornekleri.",
-            "Forecast future values from historical "
-            "data with ODOO.FORECAST, ODOO.TREND and "
-            "ODOO.MOVING_AVG. Linear regression and "
-            "moving average examples.",
+            (
+                "ODOO.FORECAST, ODOO.TREND ve "
+                "ODOO.MOVING_AVG ile gecmis verilerden "
+                "gelecek tahminleri. Lineer regresyon ve "
+                "hareketli ortalama ornekleri."
+            ),
+            (
+                "Forecast future values from historical "
+                "data with ODOO.FORECAST, ODOO.TREND and "
+                "ODOO.MOVING_AVG. Linear regression and "
+                "moving average examples."
+            ),
         ),
     },
     "tutorial_period_comparison": {
         "name": ("📊 Donem karsilastirma", "📊 Period comparison"),
         "description": (
-            "Bu ay vs gecen ay, YoY "
-            "(year-over-year), GROWTH_ARROW "
-            "ile gorsel yuzde degisim. "
-            "Dashboard'larda vazgecilmez "
-            "fonksiyonlar.",
-            "This month vs last month, YoY "
-            "(year-over-year) and a visual "
-            "percentage change with "
-            "GROWTH_ARROW. Essential functions "
-            "for dashboards.",
+            (
+                "Bu ay vs gecen ay, YoY "
+                "(year-over-year), GROWTH_ARROW "
+                "ile gorsel yuzde degisim. "
+                "Dashboard'larda vazgecilmez "
+                "fonksiyonlar."
+            ),
+            (
+                "This month vs last month, YoY "
+                "(year-over-year) and a visual "
+                "percentage change with "
+                "GROWTH_ARROW. Essential functions "
+                "for dashboards."
+            ),
         ),
     },
     "tutorial_contract": {
         "name": ("📝 Sozlesme ve SLA takibi", "📝 Contract and SLA tracking"),
         "description": (
-            "Yillik sozlesmeleri takip edin, SLA "
-            "metrikleri (uptime, response time) "
-            "kaydedin, yaklasan bitis tarihleri icin "
-            "otomatik email ve activity olusturun.",
-            "Track yearly contracts, record SLA metrics "
-            "(uptime, response time) and create "
-            "automatic emails and activities for "
-            "upcoming end dates.",
+            (
+                "Yillik sozlesmeleri takip edin, SLA "
+                "metrikleri (uptime, response time) "
+                "kaydedin, yaklasan bitis tarihleri icin "
+                "otomatik email ve activity olusturun."
+            ),
+            (
+                "Track yearly contracts, record SLA metrics "
+                "(uptime, response time) and create "
+                "automatic emails and activities for "
+                "upcoming end dates."
+            ),
         ),
     },
     "tutorial_version_history": {
@@ -173,25 +205,33 @@ TUTORIAL_TEXTS = {
             "📸 Version backups and rollback",
         ),
         "description": (
-            "Spreadsheet'in periyodik "
-            "snapshot'lari. 'New Snapshot' "
-            "butonu, versiyonlar arasi gorsel "
-            "cell-level diff, rollback.",
-            "Periodic snapshots of a "
-            "spreadsheet: the 'New Snapshot' "
-            "button, a visual cell-level diff "
-            "between versions and rollback.",
+            (
+                "Spreadsheet'in periyodik "
+                "snapshot'lari. 'New Snapshot' "
+                "butonu, versiyonlar arasi gorsel "
+                "cell-level diff, rollback."
+            ),
+            (
+                "Periodic snapshots of a "
+                "spreadsheet: the 'New Snapshot' "
+                "button, a visual cell-level diff "
+                "between versions and rollback."
+            ),
         ),
     },
     "tutorial_api": {
         "name": ("🔑 REST API ile entegrasyon", "🔑 Integrate with the REST API"),
         "description": (
-            "Spreadsheet verisine dis sistemlerden (Power "
-            "BI, Google Sheets, webhook'lar) erisim. Bearer "
-            "token, rate limit, webhook delivery log.",
-            "Access spreadsheet data from external systems "
-            "(Power BI, Google Sheets, webhooks). Bearer "
-            "token, rate limit, webhook delivery log.",
+            (
+                "Spreadsheet verisine dis sistemlerden (Power "
+                "BI, Google Sheets, webhook'lar) erisim. Bearer "
+                "token, rate limit, webhook delivery log."
+            ),
+            (
+                "Access spreadsheet data from external systems "
+                "(Power BI, Google Sheets, webhooks). Bearer "
+                "token, rate limit, webhook delivery log."
+            ),
         ),
     },
     "tutorial_portal": {
@@ -200,138 +240,170 @@ TUTORIAL_TEXTS = {
             "👥 Dealer dashboards through the portal",
         ),
         "description": (
-            "Portal kullanicilarinin (bayi/distributor) "
-            "kendi verilerine ait read-only dashboard "
-            "gorebilmesi. Record rule filter ile her "
-            "bayiye kendi siparislerini gosterme.",
-            "Let portal users (dealers/distributors) see "
-            "a read-only dashboard of their own data. A "
-            "record rule filter shows each dealer only "
-            "their own orders.",
+            (
+                "Portal kullanicilarinin (bayi/distributor) "
+                "kendi verilerine ait read-only dashboard "
+                "gorebilmesi. Record rule filter ile her "
+                "bayiye kendi siparislerini gosterme."
+            ),
+            (
+                "Let portal users (dealers/distributors) see "
+                "a read-only dashboard of their own data. A "
+                "record rule filter shows each dealer only "
+                "their own orders."
+            ),
         ),
     },
     "tutorial_consolidation": {
         "name": ("🏢 Multi-company konsolidasyon", "🏢 Multi-company consolidation"),
         "description": (
-            "Birden cok sirketin bilancolarini tek "
-            "bir konsolide rapora birlestirin. "
-            "Currency conversion, inter-company "
-            "elimination.",
-            "Combine the balance sheets of several "
-            "companies into one consolidated "
-            "report. Currency conversion, "
-            "inter-company elimination.",
+            (
+                "Birden cok sirketin bilancolarini tek "
+                "bir konsolide rapora birlestirin. "
+                "Currency conversion, inter-company "
+                "elimination."
+            ),
+            (
+                "Combine the balance sheets of several "
+                "companies into one consolidated "
+                "report. Currency conversion, "
+                "inter-company elimination."
+            ),
         ),
     },
     "tutorial_email_report": {
         "name": ("📧 Zamanli email raporlari", "📧 Scheduled email reports"),
         "description": (
-            "Haftalik/aylik otomatik XLSX "
-            "raporlarini ekibinize email ile "
-            "gonderin. Mail template, cron tabanli "
-            "delivery, send-now butonu.",
-            "Email weekly or monthly reports to "
-            "your team automatically, attached as "
-            "spreadsheet data (JSON) that opens in "
-            "the Spreadsheets app. Mail template, "
-            "scheduled (cron) delivery and a Send "
-            "Now button.",
+            (
+                "Haftalik/aylik otomatik XLSX "
+                "raporlarini ekibinize email ile "
+                "gonderin. Mail template, cron tabanli "
+                "delivery, send-now butonu."
+            ),
+            (
+                "Email weekly or monthly reports to "
+                "your team automatically, attached as "
+                "spreadsheet data (JSON) that opens in "
+                "the Spreadsheets app. Mail template, "
+                "scheduled (cron) delivery and a Send "
+                "Now button."
+            ),
         ),
     },
     "tutorial_dashboard_sale": {
         "name": ("📈 Satis analiz dashboard'u", "📈 Sales analysis dashboard"),
         "description": (
-            "Satis ekibi performansini tek "
-            "bakista gorun: Ciro, Siparis, "
-            "Satilan Adet, Ortalama Siparis "
-            "Degeri (onceki donemle "
-            "karsilastirmali), aylik ciro trendi "
-            "ve son siparisler. Satis temsilcisi "
-            "ve urun kategorisi filtreleri. "
-            "Dashboards > Sales altinda otomatik "
-            "cikar.",
-            "See sales team performance at a "
-            "glance: Revenue, Orders, Units Sold, "
-            "Average Order Value (compared with "
-            "the previous period), the monthly "
-            "revenue trend and the latest orders. "
-            "Salesperson and product category "
-            "filters. Appears automatically under "
-            "Dashboards > Sales.",
+            (
+                "Satis ekibi performansini tek "
+                "bakista gorun: Ciro, Siparis, "
+                "Satilan Adet, Ortalama Siparis "
+                "Degeri (onceki donemle "
+                "karsilastirmali), aylik ciro trendi "
+                "ve son siparisler. Satis temsilcisi "
+                "ve urun kategorisi filtreleri. "
+                "Dashboards > Sales altinda otomatik "
+                "cikar."
+            ),
+            (
+                "See sales team performance at a "
+                "glance: Revenue, Orders, Units Sold, "
+                "Average Order Value (compared with "
+                "the previous period), the monthly "
+                "revenue trend and the latest orders. "
+                "Salesperson and product category "
+                "filters. Appears automatically under "
+                "Dashboards > Sales."
+            ),
         ),
     },
     "tutorial_dashboard_crm": {
         "name": ("📊 CRM pipeline dashboard'u", "📊 CRM pipeline dashboard"),
         "description": (
-            "Acik firsatlar, beklenen ve prorate "
-            "ciro, kazanilan anlasmalar; satis "
-            "temsilcisi ve satis ekibi "
-            "filtreleriyle. Satis yoneticisinin "
-            "ceyreklik pipeline'i izlemesi icin. "
-            "Dashboards > Sales.",
-            "Open opportunities, expected and "
-            "prorated revenue and won deals, with "
-            "salesperson and sales team filters. "
-            "Lets the sales manager follow the "
-            "quarterly pipeline. Dashboards > "
-            "Sales.",
+            (
+                "Acik firsatlar, beklenen ve prorate "
+                "ciro, kazanilan anlasmalar; satis "
+                "temsilcisi ve satis ekibi "
+                "filtreleriyle. Satis yoneticisinin "
+                "ceyreklik pipeline'i izlemesi icin. "
+                "Dashboards > Sales."
+            ),
+            (
+                "Open opportunities, expected and "
+                "prorated revenue and won deals, with "
+                "salesperson and sales team filters. "
+                "Lets the sales manager follow the "
+                "quarterly pipeline. Dashboards > "
+                "Sales."
+            ),
         ),
     },
     "tutorial_dashboard_stock": {
         "name": ("📦 Stok / envanter dashboard'u", "📦 Stock / inventory dashboard"),
         "description": (
-            "Stok hareketleri: tamamlanan "
-            "transferler, hareket eden adet, "
-            "ortalama tedarik suresi, aylik "
-            "hareket trendi ve son transferler; "
-            "depo ve urun kategorisi "
-            "filtreleriyle. Dashboards > "
-            "Logistics.",
-            "Stock moves: completed transfers, "
-            "quantity moved, average lead time, "
-            "the monthly movement trend and the "
-            "latest transfers, with warehouse "
-            "and product category filters. "
-            "Dashboards > Logistics.",
+            (
+                "Stok hareketleri: tamamlanan "
+                "transferler, hareket eden adet, "
+                "ortalama tedarik suresi, aylik "
+                "hareket trendi ve son transferler; "
+                "depo ve urun kategorisi "
+                "filtreleriyle. Dashboards > "
+                "Logistics."
+            ),
+            (
+                "Stock moves: completed transfers, "
+                "quantity moved, average lead time, "
+                "the monthly movement trend and the "
+                "latest transfers, with warehouse "
+                "and product category filters. "
+                "Dashboards > Logistics."
+            ),
         ),
     },
     "tutorial_dashboard_ecommerce": {
         "name": ("🛒 E-ticaret dashboard'u", "🛒 eCommerce dashboard"),
         "description": (
-            "Web magazasi (website) satis "
-            "KPI'lari: ciro, siparis sayisi, "
-            "ortalama sepet, musteri; onceki "
-            "donemle karsilastirma ve gunluk "
-            "ciro trendi. NOT: yalnizca "
-            "website siparislerini gosterir, "
-            "bayi/toptan siparisleri haric.",
-            "Web shop (website) sales KPIs: "
-            "revenue, number of orders, "
-            "average basket and customers, "
-            "compared with the previous "
-            "period, plus the daily revenue "
-            "trend. NOTE: only website "
-            "orders are shown; dealer and "
-            "wholesale orders are "
-            "excluded.",
+            (
+                "Web magazasi (website) satis "
+                "KPI'lari: ciro, siparis sayisi, "
+                "ortalama sepet, musteri; onceki "
+                "donemle karsilastirma ve gunluk "
+                "ciro trendi. NOT: yalnizca "
+                "website siparislerini gosterir, "
+                "bayi/toptan siparisleri haric."
+            ),
+            (
+                "Web shop (website) sales KPIs: "
+                "revenue, number of orders, "
+                "average basket and customers, "
+                "compared with the previous "
+                "period, plus the daily revenue "
+                "trend. NOTE: only website "
+                "orders are shown; dealer and "
+                "wholesale orders are "
+                "excluded."
+            ),
         ),
     },
     "tutorial_dashboard_hr": {
         "name": ("👤 Insan Kaynaklari dashboard'u", "👤 Human Resources dashboard"),
         "description": (
-            "Toplam calisan, yeni ise alim, "
-            "departman ve pozisyon dagilimi, "
-            "calisan rehberi; "
-            "donem/departman/sirket filtreleriyle. "
-            "Yalnizca Odoo IK modulu kullaniliyorsa "
-            "anlamli. Dashboards > HR.",
-            "Total employees, new hires, "
-            "distribution by department and job "
-            "position and an employee directory, "
-            "with period, department and company "
-            "filters. Only meaningful when the Odoo "
-            "Employees app is used. Dashboards > "
-            "HR.",
+            (
+                "Toplam calisan, yeni ise alim, "
+                "departman ve pozisyon dagilimi, "
+                "calisan rehberi; "
+                "donem/departman/sirket filtreleriyle. "
+                "Yalnizca Odoo IK modulu kullaniliyorsa "
+                "anlamli. Dashboards > HR."
+            ),
+            (
+                "Total employees, new hires, "
+                "distribution by department and job "
+                "position and an employee directory, "
+                "with period, department and company "
+                "filters. Only meaningful when the Odoo "
+                "Employees app is used. Dashboards > "
+                "HR."
+            ),
         ),
     },
     "tutorial_quote_conversion": {
@@ -340,115 +412,143 @@ TUTORIAL_TEXTS = {
             "🎯 Quotation → order conversion dashboard",
         ),
         "description": (
-            "Kac teklifin siparise dondugunu ve "
-            "donusum yuzdesini gorun. Satis "
-            "hunisini ve teklif basari oranini "
-            "izlemek icin bayi-satis odakli bir "
-            "gosterge.",
-            "See how many quotations turned "
-            "into orders and the conversion "
-            "percentage. A dealer-sales "
-            "indicator to follow the sales "
-            "funnel and the quotation success "
-            "rate.",
+            (
+                "Kac teklifin siparise dondugunu ve "
+                "donusum yuzdesini gorun. Satis "
+                "hunisini ve teklif basari oranini "
+                "izlemek icin bayi-satis odakli bir "
+                "gosterge."
+            ),
+            (
+                "See how many quotations turned "
+                "into orders and the conversion "
+                "percentage. A dealer-sales "
+                "indicator to follow the sales "
+                "funnel and the quotation success "
+                "rate."
+            ),
         ),
     },
     "tutorial_vendor_scorecard": {
         "name": ("🏭 Tedarikci performans karnesi", "🏭 Vendor performance scorecard"),
         "description": (
-            "Tedarikcileri teslimat, kalite ve "
-            "fiyat metrikleriyle puanlayin ve "
-            "karsilastirin. Toptanci/bayi "
-            "tedarik zincirinde hangi "
-            "tedarikcinin iyi performans "
-            "gosterdigini gormek icin.",
-            "Score and compare vendors on "
-            "delivery, quality and price "
-            "metrics, to see which vendors "
-            "perform well in a wholesale or "
-            "dealer supply chain.",
+            (
+                "Tedarikcileri teslimat, kalite ve "
+                "fiyat metrikleriyle puanlayin ve "
+                "karsilastirin. Toptanci/bayi "
+                "tedarik zincirinde hangi "
+                "tedarikcinin iyi performans "
+                "gosterdigini gormek icin."
+            ),
+            (
+                "Score and compare vendors on "
+                "delivery, quality and price "
+                "metrics, to see which vendors "
+                "perform well in a wholesale or "
+                "dealer supply chain."
+            ),
         ),
     },
     "tutorial_stock_sales_correlation": {
         "name": ("🔗 Stok - satis korelasyonu", "🔗 Stock - sales correlation"),
         "description": (
-            "Stok seviyesi ile satis "
-            "hizini yan yana koyarak "
-            "hangi urunlerde stok "
-            "fazlasi veya eksigi "
-            "oldugunu gorun — yeniden "
-            "siparis (reorder) kararlari "
-            "icin.",
-            "Put stock levels next to "
-            "sales velocity to see which "
-            "products are overstocked or "
-            "understocked — for reorder "
-            "decisions.",
+            (
+                "Stok seviyesi ile satis "
+                "hizini yan yana koyarak "
+                "hangi urunlerde stok "
+                "fazlasi veya eksigi "
+                "oldugunu gorun — yeniden "
+                "siparis (reorder) kararlari "
+                "icin."
+            ),
+            (
+                "Put stock levels next to "
+                "sales velocity to see which "
+                "products are overstocked or "
+                "understocked — for reorder "
+                "decisions."
+            ),
         ),
     },
     "tutorial_customer_segmentation": {
         "name": ("🧩 Musteri segmentasyonu", "🧩 Customer segmentation"),
         "description": (
-            "Son donemde kazanilan musteri "
-            "sayilari ve onceki donemle "
-            "karsilastirma, en iyi "
-            "musteriler listesi. NOT: "
-            "VIP/Yeni/Risk altinda "
-            "tile'lari su an ayni sayiyi "
-            "gosteriyor — gercek RFM/CLV "
-            "segmentasyonu henuz "
-            "gelistirme bekliyor.",
-            "Customer overview: total "
-            "customers, companies and "
-            "individual buyers, new "
-            "customers compared with the "
-            "previous period, a monthly "
-            "new-customer trend and a top "
-            "customers list, with a period "
-            "filter. NOTE: a real RFM/CLV "
-            "segmentation is not available "
-            "yet.",
+            (
+                "Son donemde kazanilan musteri "
+                "sayilari ve onceki donemle "
+                "karsilastirma, en iyi "
+                "musteriler listesi. NOT: "
+                "VIP/Yeni/Risk altinda "
+                "tile'lari su an ayni sayiyi "
+                "gosteriyor — gercek RFM/CLV "
+                "segmentasyonu henuz "
+                "gelistirme bekliyor."
+            ),
+            (
+                "Customer overview: total "
+                "customers, companies and "
+                "individual buyers, new "
+                "customers compared with the "
+                "previous period, a monthly "
+                "new-customer trend and a top "
+                "customers list, with a period "
+                "filter. NOTE: a real RFM/CLV "
+                "segmentation is not available "
+                "yet."
+            ),
         ),
     },
     "tutorial_campaign_roi": {
         "name": ("📣 E-posta kampanya performansi", "📣 Email campaign performance"),
         "description": (
-            "Tamamlanan e-posta kampanyalarinin "
-            "gonderilen/iletilen/acilan/tiklanan "
-            "sayilari ve aylik iletim trendi. NOT: "
-            "isim 'ROI' olsa da su an gercek "
-            "ciro/kupon atifi yok — sadece e-posta "
-            "etkilesimini olcer.",
-            "Sent, delivered, opened and clicked "
-            "counts of completed email campaigns "
-            "and the monthly delivery trend. NOTE: "
-            "despite the 'ROI' name there is no "
-            "real revenue or coupon attribution yet "
-            "— it only measures email engagement.",
+            (
+                "Tamamlanan e-posta kampanyalarinin "
+                "gonderilen/iletilen/acilan/tiklanan "
+                "sayilari ve aylik iletim trendi. NOT: "
+                "isim 'ROI' olsa da su an gercek "
+                "ciro/kupon atifi yok — sadece e-posta "
+                "etkilesimini olcer."
+            ),
+            (
+                "Sent, delivered, opened and clicked "
+                "counts of completed email campaigns "
+                "and the monthly delivery trend. NOTE: "
+                "despite the 'ROI' name there is no "
+                "real revenue or coupon attribution yet "
+                "— it only measures email engagement."
+            ),
         ),
     },
     "tutorial_loyalty_dashboard": {
         "name": ("🎁 Sadakat programi dashboard'u", "🎁 Loyalty program dashboard"),
         "description": (
-            "Sadakat programi analizi: puan, "
-            "kupon ve uye metrikleri. Yalnizca "
-            "Odoo Loyalty modulu aktif "
-            "kullaniliyorsa anlamli.",
-            "Loyalty program analysis: points, "
-            "coupon and member metrics. Only "
-            "meaningful when the Odoo Loyalty "
-            "app is actively used.",
+            (
+                "Sadakat programi analizi: puan, "
+                "kupon ve uye metrikleri. Yalnizca "
+                "Odoo Loyalty modulu aktif "
+                "kullaniliyorsa anlamli."
+            ),
+            (
+                "Loyalty program analysis: points, "
+                "coupon and member metrics. Only "
+                "meaningful when the Odoo Loyalty "
+                "app is actively used."
+            ),
         ),
     },
     "tutorial_pdf_report": {
         "name": ("📄 Profesyonel PDF export", "📄 Professional PDF export"),
         "description": (
-            "Bir spreadsheet'i sirket logolu, "
-            "profesyonel bir PDF olarak disa aktarin "
-            "— musteri veya yonetim sunumlari icin.",
-            "Export a spreadsheet as a professional "
-            "PDF with your company logo — for "
-            "customer or management presentations.",
+            (
+                "Bir spreadsheet'i sirket logolu, "
+                "profesyonel bir PDF olarak disa aktarin "
+                "— musteri veya yonetim sunumlari icin."
+            ),
+            (
+                "Export a spreadsheet as a professional "
+                "PDF with your company logo — for "
+                "customer or management presentations."
+            ),
         ),
     },
     "tutorial_record_rule": {
@@ -457,32 +557,40 @@ TUTORIAL_TEXTS = {
             "🔒 Per-user record rules for dashboards",
         ),
         "description": (
-            "Dashboard verisine kullanici bazli "
-            "kayit kurallari (record rule) uygulayin "
-            "— her kullanici yalnizca kendi verisini "
-            "gorsun. Ozellikle bayi izolasyonu (her "
-            "bayi kendi siparislerini) icin.",
-            "Apply per-user record rules to "
-            "dashboard data so that every user only "
-            "sees their own data. Especially useful "
-            "for dealer isolation (each dealer sees "
-            "only their own orders).",
+            (
+                "Dashboard verisine kullanici bazli "
+                "kayit kurallari (record rule) uygulayin "
+                "— her kullanici yalnizca kendi verisini "
+                "gorsun. Ozellikle bayi izolasyonu (her "
+                "bayi kendi siparislerini) icin."
+            ),
+            (
+                "Apply per-user record rules to "
+                "dashboard data so that every user only "
+                "sees their own data. Especially useful "
+                "for dealer isolation (each dealer sees "
+                "only their own orders)."
+            ),
         ),
     },
     "tutorial_scheduled_refresh": {
         "name": ("🔄 Zamanli veri yenileme", "🔄 Scheduled data refresh"),
         "description": (
-            "Spreadsheet revizyonunu periyodik "
-            "olarak artirarak dashboard "
-            "verilerini otomatik tazeleyin "
-            "(cron ile) — acilista her zaman "
-            "guncel veri.",
-            "Refresh dashboard data "
-            "automatically by periodically "
-            "bumping the spreadsheet revision "
-            "(with a scheduled action), so the "
-            "data is always up to date when "
-            "opened.",
+            (
+                "Spreadsheet revizyonunu periyodik "
+                "olarak artirarak dashboard "
+                "verilerini otomatik tazeleyin "
+                "(cron ile) — acilista her zaman "
+                "guncel veri."
+            ),
+            (
+                "Refresh dashboard data "
+                "automatically by periodically "
+                "bumping the spreadsheet revision "
+                "(with a scheduled action), so the "
+                "data is always up to date when "
+                "opened."
+            ),
         ),
     },
 }
@@ -527,22 +635,28 @@ SHIPPED_GUIDE_FINGERPRINTS = {
 TOUR_MESSAGES = {
     "tour_quick_start": (
         "Tebrikler!",
-        "<p><strong>🎉 Congratulations!</strong> You created your "
-        "first spreadsheet.</p><p>You can now enter data in the "
-        "cells, write formulas and turn it into a template with File "
-        "&gt; Save as Template.</p>",
+        (
+            "<p><strong>🎉 Congratulations!</strong> You created your "
+            "first spreadsheet.</p><p>You can now enter data in the "
+            "cells, write formulas and turn it into a template with File "
+            "&gt; Save as Template.</p>"
+        ),
     ),
     "tour_save_template": (
         "Harika!",
-        "<p><strong>📋 Great!</strong> You can now reuse this "
-        "spreadsheet as a template whenever you want.</p>",
+        (
+            "<p><strong>📋 Great!</strong> You can now reuse this "
+            "spreadsheet as a template whenever you want.</p>"
+        ),
     ),
     "tour_kpi_alert": (
         "izlenecek!",
-        "<p><strong>🔔 Your KPI is now being watched!</strong></p><p>A "
-        "scheduled action checks the thresholds every 15 minutes. When "
-        "a threshold is crossed, a notification arrives in your "
-        "Discuss inbox.</p>",
+        (
+            "<p><strong>🔔 Your KPI is now being watched!</strong></p><p>A "
+            "scheduled action checks the thresholds every 15 minutes. When "
+            "a threshold is crossed, a notification arrives in your "
+            "Discuss inbox.</p>"
+        ),
     ),
 }
 

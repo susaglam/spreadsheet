@@ -21,7 +21,7 @@ PERSISTED_REVISION_TYPES = (
 class SpreadsheetAbstract(models.AbstractModel):
     _name = "spreadsheet.abstract"
     _description = "Spreadsheet abstract for inheritance"
-    _inherit = ["bus.listener.mixin"]
+    _inherit = ("bus.listener.mixin",)
 
     name = fields.Char(required=True)
     active = fields.Boolean(default=True)

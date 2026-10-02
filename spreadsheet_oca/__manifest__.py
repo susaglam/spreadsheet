@@ -3,8 +3,7 @@
 
 {
     "name": "Spreadsheet Oca",
-    "summary": """
-        Allow to edit spreadsheets""",
+    "summary": "Allow to edit spreadsheets",
     "version": "20.0.1.0.3",
     "license": "AGPL-3",
     "author": "CreuBlanca,Odoo Community Association (OCA)",

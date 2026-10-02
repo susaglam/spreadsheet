@@ -87,11 +87,5 @@ docs/_build/
 # OCA rules
 !static/lib/
 
-# Node
+# Local tooling (prettier/eslint via npx)
 node_modules/
-
-# Environment / secrets
-.env
-.env.local
-*.pgdump
-*.pem
