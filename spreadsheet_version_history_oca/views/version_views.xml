@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="spreadsheet_version_view_list" model="ir.ui.view">
         <field name="name">spreadsheet.version.list</field>
@@ -15,7 +15,7 @@
                     name="action_restore"
                     type="object"
                     string="Restore"
-                    icon="fa-undo"
+                    icon="undo"
                     confirm="Restore this version? Current state will be overwritten."
                 />
             </list>
@@ -33,7 +33,7 @@
                         type="object"
                         string="Restore This Version"
                         class="btn-primary"
-                        icon="fa-undo"
+                        icon="undo"
                         confirm="Restore this version? Current state will be overwritten."
                     />
                 </header>
@@ -90,7 +90,7 @@
                     class="oe_stat_button"
                     type="object"
                     name="action_view_versions"
-                    icon="fa-history"
+                    icon="history"
                 >
                     <field name="version_count" string="Versions" widget="statinfo" />
                 </button>
@@ -98,7 +98,7 @@
                     class="oe_stat_button"
                     type="object"
                     name="action_create_snapshot"
-                    icon="fa-camera"
+                    icon="photo_camera"
                     string="New Snapshot"
                 />
             </xpath>

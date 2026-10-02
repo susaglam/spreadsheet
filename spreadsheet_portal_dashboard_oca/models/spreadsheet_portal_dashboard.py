@@ -6,6 +6,7 @@ import re
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
+from odoo.fields import Domain
 
 _logger = logging.getLogger(__name__)
 
@@ -221,8 +222,9 @@ class SpreadsheetPortalDashboard(models.Model):
         "portal immediately, without losing the partner selection.",
     )
     dashboard_id = fields.Many2one(
+        # No string=: "Dashboard" is what Odoo derives from dashboard_id, and
+        # pylint-odoo v10 rejects the redundant label (W8113).
         "spreadsheet.dashboard",
-        string="Dashboard",
         required=True,
         ondelete="cascade",
         help="The internal spreadsheet dashboard whose read-only view is "
@@ -350,6 +352,44 @@ class SpreadsheetPortalDashboard(models.Model):
         )
 
     @api.model
+    def _get_portal_dashboard_domain(self, user=None):
+        """Search domain for the assignments ``user`` may view on the portal.
+
+        The same scope as :meth:`_is_accessible_by_user`, written as a domain.
+        20.0 needs it: a /my card's counter is computed by the portal
+        controller itself with ``search_count`` over the model and domain that
+        ``_prepare_portal_counter_values`` returns
+        (``portal/controllers/portal.py`` ``counters``), where saas-19.4 let
+        each module count a Python-filtered recordset in
+        ``_prepare_home_portal_values``.
+
+        It must never be wider than :meth:`_is_accessible_by_user` (which stays
+        the authority for the pages themselves); ``test_counter_domain_matches_
+        python_filter`` holds the two together.
+        """
+        if user is None:
+            user = self.env.user
+        user = user.sudo()
+        if not user or user._is_public():
+            return Domain.FALSE
+        partner = user.partner_id
+        if user._is_portal():
+            # A portal user also reaches a dashboard shared with their company.
+            reachable = partner | partner.commercial_partner_id
+            scope = Domain("all_portal_users", "=", True) | Domain(
+                "partner_ids", "in", reachable.ids
+            )
+        else:
+            # Internal users: their own contact only (see the docstring of
+            # _is_accessible_by_user for why the company match is excluded).
+            scope = Domain("partner_ids", "in", partner.ids)
+        return (
+            Domain("active", "=", True)
+            & Domain("dashboard_id.active", "=", True)
+            & scope
+        )
+
+    @api.model
     def _get_portal_dashboards(self, user=None):
         """Return the active assignments ``user`` (default: current user) can
         view on the portal, as a sudo recordset."""
@@ -391,7 +431,8 @@ class SpreadsheetPortalDashboard(models.Model):
         dashboard = self.sudo().dashboard_id
         try:
             raw = dashboard.spreadsheet_raw or {}
-        except Exception:  # noqa: BLE001 - a corrupt file must not crash the page
+        # Broad on purpose: a corrupt file must not crash the portal page.
+        except Exception:
             _logger.warning(
                 "Portal dashboard %s: could not read the spreadsheet data of "
                 "dashboard %s; showing it as empty.",

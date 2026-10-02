@@ -187,8 +187,9 @@ class SpreadsheetPublicShare(models.Model):
     # ------------------------------------------------------------------
     # CRUD guards
     # ------------------------------------------------------------------
-    # These checks cannot be @api.constrains: in saas-19.4 _validate_fields()
-    # runs every constraint on self.sudo(), where has_access() is always True.
+    # These checks cannot be @api.constrains: _validate_fields() runs every
+    # constraint on self.sudo() (odoo/orm/models.py:1308 in 20.0, unchanged
+    # since saas-19.4), where has_access() is always True.
 
     @api.model_create_multi
     def create(self, vals_list):

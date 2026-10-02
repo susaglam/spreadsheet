@@ -16,9 +16,11 @@ from .test_cell_data import LINEAR_TIME_LIMIT, RUNS_PLAIN, RUNS_SQUISHED
 
 
 def _editor_workbook(cells, name="Sheet1"):
-    """A workbook as the saas-19.4 editor saves it (plain-string cells)."""
+    """A workbook as the Odoo 20.0 editor saves it (plain-string cells)."""
     return {
-        "version": "19.4.9",
+        # current data version of the 20.0 library
+        # (o_spreadsheet.js getCurrentVersion(), last migration step)
+        "version": "19.5.1",
         "sheets": [
             {
                 "id": "sheet1",
@@ -155,7 +157,7 @@ class TestVersionHistory(TransactionCase):
         self.assertIn("New Snapshot", html)  # how to fix it
         self.assertEqual(corrupt.cells_changed, 0)
 
-    # -- saas-19.4 editor format (plain-string, squished cells) ---------------
+    # -- current editor format (plain-string, squished cells) -----------------
 
     def test_build_cell_diff_string_cells(self):
         version_data = _editor_workbook({"A1": "x", "A2": "keep"})

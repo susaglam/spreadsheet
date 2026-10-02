@@ -233,6 +233,58 @@ class TestPortalDashboard(PortalDashboardCommon, TransactionCase):
         with self.assertRaises(AccessError):
             self.PortalDash.with_user(self.portal_user).search_read([], ["partner_ids"])
 
+    def test_counter_domain_matches_python_filter(self):
+        """20.0 counts the /my card with search_count over a domain, so the
+        domain must select exactly what _is_accessible_by_user allows - never
+        one assignment more."""
+        self.PortalDash.create(
+            {
+                "dashboard_id": self.dashboard.id,
+                "partner_ids": [(6, 0, [self.company_partner.id])],
+            }
+        )
+        self.PortalDash.create(
+            {
+                "dashboard_id": self.other_dashboard.id,
+                "partner_ids": [(6, 0, [self.stranger.id])],
+            }
+        )
+        self.PortalDash.create(
+            {"dashboard_id": self.restricted_dashboard.id, "all_portal_users": True}
+        )
+        self.PortalDash.create(
+            {
+                "dashboard_id": self.dashboard.id,
+                "partner_ids": [(6, 0, [self.child_partner.id])],
+                "active": False,
+            }
+        )
+        archived_dashboard = self.env["spreadsheet.dashboard"].create(
+            {
+                "name": "Archived Dashboard",
+                "dashboard_group_id": self.dashboard.dashboard_group_id.id,
+                "active": False,
+            }
+        )
+        self.PortalDash.create(
+            {
+                "dashboard_id": archived_dashboard.id,
+                "partner_ids": [(6, 0, [self.child_partner.id])],
+            }
+        )
+        for user in (
+            self.portal_user,
+            self.internal_user,
+            self.dashboard_manager,
+            self.env.ref("base.public_user"),
+        ):
+            with self.subTest(user=user.login):
+                allowed = self.PortalDash._get_portal_dashboards(user)
+                counted = self.PortalDash.sudo().search(
+                    self.PortalDash._get_portal_dashboard_domain(user)
+                )
+                self.assertEqual(counted, allowed)
+
     # ------------------------------------------------------------------
     # Payload builder: never reachable over RPC, guarded for direct calls
     # ------------------------------------------------------------------
@@ -545,6 +597,17 @@ class TestPortalDashboardHttp(PortalDashboardCommon, HttpCase):
         response = self.url_open("/my/dashboards")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Sales Dashboard", response.text)
+        # 20.0 ships no Font Awesome: icons are Material Symbols drawn by the
+        # `.oi` rule of web/static/src/webclient/icons.scss, which this page
+        # only gets through web.assets_frontend (it includes web.icons_fonts -
+        # web/__manifest__.py), and the standalone renderer builds its own
+        # icons the same way.
+        self.assertIn('data-icon="bar_chart"', response.text)
+        self.assertIn("web.assets_frontend", response.text)
+
+        detail = self.url_open(f"/my/dashboards/{assignment.id}")
+        self.assertEqual(detail.status_code, 200)
+        self.assertIn(f'data-dashboard-id="{assignment.id}"', detail.text)
 
     def test_archived_assignment_data_denied(self):
         assignment = self.PortalDash.create(
@@ -566,7 +629,12 @@ class TestPortalDashboardHttp(PortalDashboardCommon, HttpCase):
 
     def test_my_home_dashboards_card(self):
         """/my renders (the pre-19.4 card inherit crashed it) and the
-        portal.entry card gets its counter from /my/counters."""
+        portal.entry card gets its counter from /my/counters.
+
+        20.0 passes ``counters`` as a mapping of counter name -> card category
+        (``portal/static/src/interactions/portal_home_counters.js``), not the
+        list saas-19.4 sent.
+        """
         entry = self.env.ref(f"{MODULE}.portal_entry_dashboards")
         self.assertEqual(entry.url, "/my/dashboards")
         self.assertEqual(entry.placeholder_count, "portal_dashboard_count")
@@ -580,10 +648,13 @@ class TestPortalDashboardHttp(PortalDashboardCommon, HttpCase):
         response = self.url_open("/my")
         self.assertEqual(response.status_code, 200)
         self.assertIn('href="/my/dashboards"', response.text)
-        counters = self.make_jsonrpc_request(
-            "/my/counters", {"counters": ["portal_dashboard_count"]}
-        )
+        payload = {"counters": {"portal_dashboard_count": entry.category}}
+        counters = self.make_jsonrpc_request("/my/counters", payload)
         self.assertEqual(counters.get("portal_dashboard_count"), 1)
+        # A user nothing is shared with gets no card.
+        self.authenticate(self.internal_user.login, self.internal_user.login)
+        counters = self.make_jsonrpc_request("/my/counters", payload)
+        self.assertEqual(counters.get("portal_dashboard_count"), 0)
 
     def test_internal_user_outside_group_denied_with_all_portal_users(self):
         assignment = self.PortalDash.create(

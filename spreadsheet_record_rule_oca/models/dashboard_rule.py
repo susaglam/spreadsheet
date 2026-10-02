@@ -14,8 +14,8 @@ _logger = logging.getLogger(__name__)
 #: The only names an Additional Domain may reference. They are PLAIN values
 #: (ints, lists of ints/strings) on purpose: a recordset, ``env`` or model in
 #: the evaluation context exposes methods such as ``sudo()`` / ``write()``,
-#: and ``env.user`` is already a superuser record in saas-19.4, so a rule
-#: author could run writes as superuser on every dashboard view.
+#: and the rules are evaluated for a dashboard viewer from a sudo recordset,
+#: so a rule author could run writes as superuser on every dashboard view.
 EVAL_CONTEXT_NAMES = (
     "user_id",
     "partner_id",
@@ -231,9 +231,7 @@ class SpreadsheetDashboardRule(models.Model):
             else:
                 problem = rule._get_domain_problem(eval_context)
             rule.evaluation_error = (
-                "\n\n".join((problem, rule._get_fail_closed_hint()))
-                if problem
-                else False
+                f"{problem}\n\n{rule._get_fail_closed_hint()}" if problem else False
             )
 
     @api.constrains("domain_extension", "model_name")
@@ -242,9 +240,10 @@ class SpreadsheetDashboardRule(models.Model):
         for rec in self:
             problem = rec._get_domain_problem(eval_context)
             if problem:
-                raise ValidationError(
-                    "\n\n".join((problem, rec._get_fail_closed_hint()))
-                )
+                # Both halves are already translated (env._ inside the
+                # helpers), so the message must NOT be wrapped in env._ again.
+                message = f"{problem}\n\n{rec._get_fail_closed_hint()}"
+                raise ValidationError(message)
 
     # ------------------------------------------------------------------
     # Application
@@ -282,7 +281,8 @@ class SpreadsheetDashboardRule(models.Model):
         try:
             # Values of the REAL user, with the company checks of a non-sudo env.
             eval_context = self.sudo(False)._get_eval_context()
-        except Exception:  # noqa: BLE001 - fail closed, never crash the view
+        # Broad on purpose: fail closed, never crash the dashboard view.
+        except Exception:
             _logger.warning(
                 "Dashboard data filter rules %s: the evaluation values for user "
                 "id %s could not be computed. Failing closed: the matching data "

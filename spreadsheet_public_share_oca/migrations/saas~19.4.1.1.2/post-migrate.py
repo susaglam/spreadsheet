@@ -71,7 +71,8 @@ def migrate(cr, version):
             "Hashed %s public share password(s) and dropped the plain-text column.",
             count,
         )
-    except Exception:  # noqa: BLE001 - an upgrade must never be aborted here
+    # Broad on purpose: an upgrade must never be aborted here.
+    except Exception:
         _logger.exception(
             "Could not hash the public share passwords; the plain-text column "
             "spreadsheet_public_share.password was kept."
@@ -87,7 +88,8 @@ def migrate(cr, version):
                     "and reactivate it.",
                     archived,
                 )
-        except Exception:  # noqa: BLE001
+        # Broad on purpose: an upgrade must never be aborted here.
+        except Exception:
             _logger.exception(
                 "Could not archive the unmigrated password-protected share links; "
                 "review them in Spreadsheet > Configuration > Public Share Links."

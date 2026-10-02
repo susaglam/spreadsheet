@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!-- Public spreadsheet view -->
     <template id="public_spreadsheet_view" name="Public Spreadsheet View">
@@ -12,22 +12,25 @@
                             class="d-flex align-items-center justify-content-between flex-wrap"
                         >
                             <h3>
-                                <i class="fa fa-table me-2 text-primary" />
+                                <i
+                                    class="oi me-2 text-primary"
+                                    data-icon="table_chart"
+                                />
                                 <t t-out="spreadsheet.name" />
                             </h3>
                             <div>
                                 <a
                                     t-if="share.allow_download"
-                                    t-attf-href="/spreadsheet/public/{{ share.token }}/download"
                                     class="btn btn-sm btn-primary"
+                                    t-attf-href="/spreadsheet/public/{{ share.token }}/download"
                                 >
-                                    <i class="fa fa-download me-1" />
+                                    <i class="oi me-1" data-icon="download" />
                                     <span>Download data (JSON)</span>
                                 </a>
                             </div>
                         </div>
                         <p class="text-muted small">
-                            <i class="fa fa-eye me-1" />
+                            <i class="oi me-1" data-icon="visibility" />
                             <span>Read-only shared view.</span>
                             <t t-out="share.view_count" />
                             <span>views.</span>
@@ -36,7 +39,7 @@
                             class="alert alert-info d-flex align-items-center"
                             role="alert"
                         >
-                            <i class="fa fa-info-circle me-2" />
+                            <i class="oi me-2" data-icon="info" />
                             <span>This is a lightweight preview showing the sheet
                             layout and labels. Live formula results are calculated
                             when you open the full spreadsheet in Odoo.</span>
@@ -45,14 +48,14 @@
                 </div>
 
                 <p t-if="not sheets" class="text-muted">
-                    <i class="fa fa-info-circle me-1" />
+                    <i class="oi me-1" data-icon="info" />
                     <span>There is nothing to preview in this spreadsheet.</span>
                 </p>
                 <t t-foreach="sheets" t-as="sheet">
                     <div class="card mb-3 shadow-sm">
                         <div class="card-header bg-light">
                             <h5 class="mb-0">
-                                <i class="fa fa-file-text-o me-2 text-muted" />
+                                <i class="oi me-2 text-muted" data-icon="article" />
                                 <t t-out="sheet['name']" />
                             </h5>
                         </div>
@@ -101,7 +104,7 @@
                                 class="alert alert-warning small mb-0 rounded-0 border-0"
                                 role="alert"
                             >
-                                <i class="fa fa-exclamation-triangle me-1" />
+                                <i class="oi me-1" data-icon="warning" />
                                 <span>This sheet could not be displayed in the
                                 preview.</span>
                             </div>
@@ -110,7 +113,7 @@
                                 class="alert alert-warning small mb-0 rounded-0 border-0"
                                 role="alert"
                             >
-                                <i class="fa fa-scissors me-1" />
+                                <i class="oi me-1" data-icon="content_cut" />
                                 <span>Preview limited to the first 100 rows and 26
                                 columns. Download the data for the full
                                 sheet.</span>
@@ -142,14 +145,14 @@
                 <div class="card">
                     <div class="card-body">
                         <h4>
-                            <i class="fa fa-lock me-2" />
+                            <i class="oi me-2" data-icon="lock" />
                             <span>Password Required</span>
                         </h4>
                         <p
                             class="text-muted"
                         >This shared spreadsheet is password-protected.</p>
                         <div t-if="error" class="alert alert-danger py-2" role="alert">
-                            <i class="fa fa-exclamation-circle me-1" />
+                            <i class="oi me-1" data-icon="error" />
                             <span>Incorrect password. Please try again.</span>
                         </div>
                         <div
@@ -157,7 +160,7 @@
                             class="alert alert-warning py-2"
                             role="alert"
                         >
-                            <i class="fa fa-clock-o me-1" />
+                            <i class="oi me-1" data-icon="schedule" />
                             <span>Too many incorrect passwords. For security, this
                             link is locked for up to 15 minutes. Please try again
                             later.</span>
@@ -177,7 +180,7 @@
                                 />
                             </div>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-unlock me-1" />
+                                <i class="oi me-1" data-icon="lock_open" />
                                 <span>Access</span>
                             </button>
                         </form>
@@ -195,7 +198,8 @@
             <div class="container mt-5" style="max-width: 500px;">
                 <div class="alert alert-danger text-center">
                     <h4><i
-                        class="fa fa-exclamation-triangle me-2"
+                        class="oi me-2"
+                        data-icon="warning"
                     />Invalid or Expired Link</h4>
                     <p
                     >This share link is no longer valid. Please contact the sender for a new link.</p>

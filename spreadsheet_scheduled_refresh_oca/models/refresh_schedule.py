@@ -132,7 +132,7 @@ class SpreadsheetRefreshSchedule(models.Model):
                 # rollback also discards a failing schedule's partial writes.
                 with self.env.cr.savepoint():
                     schedule._refresh_spreadsheet()
-            except Exception:  # noqa: BLE001 - one bad schedule must not stop the batch
+            except Exception:
                 _logger.exception(
                     "Scheduled spreadsheet refresh %s failed and was skipped. "
                     "The other due schedules are still processed; this one stays "

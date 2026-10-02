@@ -1,10 +1,10 @@
-/** @odoo-module **/
-
 import * as spreadsheet from "@odoo/o-spreadsheet";
-import {proxy, useSubEnv} from "@odoo/owl";
+
 import {SpreadsheetRenderer} from "@spreadsheet_oca/spreadsheet/bundle/spreadsheet_renderer.esm";
 import {_t} from "@web/core/l10n/translation";
 import {patch} from "@web/core/utils/patch";
+import {proxy} from "@odoo/owl";
+import {useSubEnv} from "@web/owl2/utils";
 import {user} from "@web/core/user";
 
 const {topbarMenuRegistry} = spreadsheet.registries;

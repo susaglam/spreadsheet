@@ -328,9 +328,9 @@ class TestSpreadsheetApiWebhook(SpreadsheetApiCommonMixin, TransactionCase):
                 autospec=True,
                 side_effect=RuntimeError("stop"),
             ) as post,
+            self.assertRaises(RuntimeError),
         ):
-            with self.assertRaises(RuntimeError):
-                webhook_tools.post_webhook("https://hooks.example.com/in", "{}")
+            webhook_tools.post_webhook("https://hooks.example.com/in", "{}")
         kwargs = post.call_args.kwargs
         self.assertIs(kwargs["allow_redirects"], False)
         self.assertTrue(kwargs["timeout"])

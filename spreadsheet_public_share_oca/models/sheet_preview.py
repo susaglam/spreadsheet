@@ -36,11 +36,13 @@ _REF_RE = re.compile(r"^\$?([A-Z]{1,4})\$?(\d{1,7})$", re.IGNORECASE)
 _T_LITERAL_RE = re.compile(r'^=_t\(\s*(["\'])(.*?)\1\s*\)$', re.DOTALL)
 _INTEGER_LITERAL_RE = re.compile(r"^\s*([+-]?\d{1,15})(?:\.0*)?\s*$")
 _OFFSET_RE = re.compile(r"^\s*[+-]?\d{1,15}(?:\.\d+)?\s*$")
-_HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$", re.I)
+_HEX_COLOR_RE = re.compile(
+    r"^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$", re.IGNORECASE
+)
 _RGB_COLOR_RE = re.compile(
     r"^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*"
     r"(?:,\s*(?:0|1|0?\.\d{1,4})\s*)?\)$",
-    re.I,
+    re.IGNORECASE,
 )
 _NUMBER_STRING_RE = re.compile(r"^\s*\d{1,6}(?:\.\d{1,4})?\s*$")
 

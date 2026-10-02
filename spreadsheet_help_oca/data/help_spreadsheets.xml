@@ -11,8 +11,8 @@
          Existing databases are fixed by migrations/saas~19.4.1.0.2, which also
          reloads the English workbooks while a guide still holds the Turkish
          one shipped before (and nobody edited it).
-         type="bytes" stores the JSON file as is (type="base64" is deprecated
-         since saas-19.4, odoo/tools/convert.py).
+         type="bytes" stores the JSON file as is; type="base64" is deprecated
+         since 20.0 (odoo/tools/convert.py warns and stores the same bytes).
          Because they are shared, the guides also show in the regular
          Spreadsheets views: guides whose formulas come from an optional module
          (GUIDE_REQUIRED_MODULES in models/spreadsheet_tutorial.py) refuse to

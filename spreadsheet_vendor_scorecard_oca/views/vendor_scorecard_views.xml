@@ -74,7 +74,7 @@
                         name="action_open_vendor_orders"
                         type="object"
                         string="View Orders"
-                        icon="fa-shopping-cart"
+                        icon="shopping_cart"
                     />
                 </header>
                 <sheet>

@@ -88,9 +88,12 @@ class TestRefreshSchedule(TransactionCase):
 
     def test_interval_must_be_positive(self):
         """The CHECK constraint blocks non-positive intervals."""
-        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"):
-            with self.cr.savepoint():
-                self._make(interval_number=0, interval_type="hours")
+        with (
+            self.assertRaises(IntegrityError),
+            mute_logger("odoo.sql_db"),
+            self.cr.savepoint(),
+        ):
+            self._make(interval_number=0, interval_type="hours")
 
     def test_default_interval_from_config(self):
         """Omitting the interval seeds it from the config parameter (hours)."""

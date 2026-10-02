@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Codesnap
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -15,7 +15,7 @@
                     name="action_generate_report"
                     type="object"
                     string="Generate"
-                    icon="fa-play"
+                    icon="play_arrow"
                     class="btn-primary"
                 />
             </list>
@@ -34,7 +34,7 @@
                         type="object"
                         string="Generate Consolidated Report"
                         class="btn-primary"
-                        icon="fa-play"
+                        icon="play_arrow"
                     />
                 </header>
                 <sheet>

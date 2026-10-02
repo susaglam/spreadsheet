@@ -24,7 +24,7 @@ OLD_DEFAULT_MARKERS = (
     "{{ object.name }}",
 )
 _TAG_SPLIT = re.compile(r"(<[^>]*>)")
-_INLINE_EXPR = re.compile(r"\{\{\s*(.+?)\s*\}\}", re.S)
+_INLINE_EXPR = re.compile(r"\{\{\s*(.+?)\s*\}\}", re.DOTALL)
 
 
 def _has_text_placeholder(body):

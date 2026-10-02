@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server saas~19.4\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-17 00:00+0000\n"
-"PO-Revision-Date: 2026-09-17 00:00+0000\n"
+"POT-Creation-Date: 2026-10-02 15:06+0000\n"
+"PO-Revision-Date: 2026-10-02 15:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,9 +16,173 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: spreadsheet_public_share_oca
+#: model:ir.module.module,description:base.module_spreadsheet_public_share_oca
+msgid ""
+".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
+"   :target: https://odoo-community.org/page/development-status\n"
+"   :alt: Alpha\n"
+".. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png\n"
+"   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"   :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/version-saas~19.4-blue.png\n"
+"   :target: https://github.com/OCA/spreadsheet/tree/saas-19.4/spreadsheet_public_share_oca\n"
+"   :alt: OCA/spreadsheet\n"
+"\n"
+"Spreadsheet Public Share\n"
+"========================\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"Create token-based read-only public share links for external users.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* Secure token generation (URL-safe, 32-byte)\n"
+"* Optional password protection: the password is stored as a salted PBKDF2 hash\n"
+"  (the same passlib context as user passwords) and can never be read back\n"
+"* Brute-force protection: after 5 wrong passwords from the same IP address for\n"
+"  the same link, the prompt is locked for up to 15 minutes (counted from the\n"
+"  first wrong password)\n"
+"* The password is only accepted from the form (HTTP POST), never from the\n"
+"  address bar, so it does not end up in proxy logs, browser history or\n"
+"  ``Referer`` headers\n"
+"* Optional expiry date\n"
+"* Optional JSON download (re-imports losslessly)\n"
+"* View count and last-viewed tracking\n"
+"* HTML rendering with merge cells, styles, borders, for both the current\n"
+"  o-spreadsheet format (``exportData()``: string cells, per-sheet style maps,\n"
+"  squished ranges) and the legacy format (cell objects)\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"1. Go to **Spreadsheets** > **Configuration** > **Public Share Links**\n"
+"2. Create a share: pick spreadsheet, optional password, expiry, download permission\n"
+"3. Click **Show Link** to get the URL\n"
+"4. Share with external users — no login required\n"
+"5. Revoke by setting ``active = False`` or regenerating the token\n"
+"\n"
+"Who can share what\n"
+"~~~~~~~~~~~~~~~~~~\n"
+"\n"
+"* You can only create a link for a spreadsheet you are allowed to **edit**\n"
+"  (its owner, a contributor, or a Spreadsheet manager). Readers cannot publish\n"
+"  a spreadsheet.\n"
+"* Spreadsheet users only see and manage the links they created; Spreadsheet\n"
+"  managers see every link.\n"
+"* A link only opens while its creator is still allowed to edit the\n"
+"  spreadsheet. When the creator is removed as contributor, or the spreadsheet\n"
+"  changes owner, the link shows \"Invalid or Expired Link\". Links created before\n"
+"  this rule existed on spreadsheets their creator cannot edit stop opening\n"
+"  after the upgrade as well.\n"
+"* Only a Spreadsheet manager can hand a link over to another user (change\n"
+"  *Created By*) or set its token by hand; everybody else uses\n"
+"  **Regenerate Link** for a new random token.\n"
+"* Duplicating a password-protected link keeps its password.\n"
+"\n"
+"What visitors see\n"
+"~~~~~~~~~~~~~~~~~\n"
+"\n"
+"* **Preview** – visible sheets only, limited to the first 100 rows and 26\n"
+"  columns. Hidden sheets, the dashboards' ``Data`` helper sheet, hidden rows\n"
+"  and columns, and folded row/column groups are never shown. The server has no\n"
+"  spreadsheet engine: formula results appear as a dash, plain values, labels\n"
+"  and styles are shown as stored.\n"
+"* **Download (JSON)** – only when *Allow Download* is ticked. The file is the\n"
+"  **complete workbook**, including hidden sheets, hidden rows and columns, and\n"
+"  helper sheets such as ``Data``: formulas on the visible sheets read from\n"
+"  them, so removing them would break the file. Only enable the download when\n"
+"  the whole workbook may be published.\n"
+"* A password-protected link asks for the password once per browser session;\n"
+"  the download button then works without asking again.\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"Requires the base URL to be set in **Settings** > **General Settings** > **Website URL**.\n"
+"\n"
+"Dependencies\n"
+"============\n"
+"\n"
+"* ``spreadsheet_oca``\n"
+"* ``portal``\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"* The password attempt counter lives in each worker process's memory: with\n"
+"  several workers an attacker gets the limit per worker, and a restart resets\n"
+"  it.\n"
+"* View-only iframe embed\n"
+"* One-time-use links\n"
+"* Watermarks\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Codesnap\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* Sukru Saglam <info@codesnap.nl>\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is part of the OCA/spreadsheet project on GitHub.\n"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"content_cut\"/>\n"
+"                                <span>Preview limited to the first 100 rows and 26\n"
+"                                columns. Download the data for the full\n"
+"                                sheet.</span>"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"download\"/>\n"
+"                                    <span>Download data (JSON)</span>"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_password_prompt
 msgid ""
-"<i class=\"fa fa-clock-o me-1\"/>\n"
+"<i class=\"oi me-1\" data-icon=\"error\"/>\n"
+"                            <span>Incorrect password. Please try again.</span>"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"info\"/>\n"
+"                    <span>There is nothing to preview in this spreadsheet.</span>"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_password_prompt
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"lock_open\"/>\n"
+"                                <span>Access</span>"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_password_prompt
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"schedule\"/>\n"
 "                            <span>Too many incorrect passwords. For security, this\n"
 "                            link is locked for up to 15 minutes. Please try again\n"
 "                            later.</span>"
@@ -27,48 +191,22 @@ msgstr ""
 #. module: spreadsheet_public_share_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
 msgid ""
-"<i class=\"fa fa-download me-1\"/>\n"
-"                                    <span>Download data (JSON)</span>"
-msgstr ""
-
-#. module: spreadsheet_public_share_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_password_prompt
-msgid ""
-"<i class=\"fa fa-exclamation-circle me-1\"/>\n"
-"                            <span>Incorrect password. Please try again.</span>"
-msgstr ""
-
-#. module: spreadsheet_public_share_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
-msgid ""
-"<i class=\"fa fa-exclamation-triangle me-1\"/>\n"
-"                                <span>This sheet could not be displayed in the\n"
-"                                preview.</span>"
-msgstr ""
-
-#. module: spreadsheet_public_share_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_share_invalid
-msgid "<i class=\"fa fa-exclamation-triangle me-2\"/>Invalid or Expired Link"
-msgstr ""
-
-#. module: spreadsheet_public_share_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
-msgid ""
-"<i class=\"fa fa-eye me-1\"/>\n"
+"<i class=\"oi me-1\" data-icon=\"visibility\"/>\n"
 "                            <span>Read-only shared view.</span>"
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
 msgid ""
-"<i class=\"fa fa-info-circle me-1\"/>\n"
-"                    <span>There is nothing to preview in this spreadsheet.</span>"
+"<i class=\"oi me-1\" data-icon=\"warning\"/>\n"
+"                                <span>This sheet could not be displayed in the\n"
+"                                preview.</span>"
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
 msgid ""
-"<i class=\"fa fa-info-circle me-2\"/>\n"
+"<i class=\"oi me-2\" data-icon=\"info\"/>\n"
 "                            <span>This is a lightweight preview showing the sheet\n"
 "                            layout and labels. Live formula results are calculated\n"
 "                            when you open the full spreadsheet in Odoo.</span>"
@@ -77,24 +215,13 @@ msgstr ""
 #. module: spreadsheet_public_share_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_password_prompt
 msgid ""
-"<i class=\"fa fa-lock me-2\"/>\n"
+"<i class=\"oi me-2\" data-icon=\"lock\"/>\n"
 "                            <span>Password Required</span>"
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_spreadsheet_view
-msgid ""
-"<i class=\"fa fa-scissors me-1\"/>\n"
-"                                <span>Preview limited to the first 100 rows and 26\n"
-"                                columns. Download the data for the full\n"
-"                                sheet.</span>"
-msgstr ""
-
-#. module: spreadsheet_public_share_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_password_prompt
-msgid ""
-"<i class=\"fa fa-unlock me-1\"/>\n"
-"                                <span>Access</span>"
+#: model_terms:ir.ui.view,arch_db:spreadsheet_public_share_oca.public_share_invalid
+msgid "<i class=\"oi me-2\" data-icon=\"warning\"/>Invalid or Expired Link"
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
@@ -163,6 +290,11 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
+#: model:ir.model,name:spreadsheet_public_share_oca.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
 #: model_terms:ir.actions.act_window,help:spreadsheet_public_share_oca.public_share_act_window
 msgid "Create your first public share link"
 msgstr ""
@@ -193,6 +325,7 @@ msgid "Default expiry in days for new share links (0 = no expiry)."
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
+#: model:ir.model.fields,field_description:spreadsheet_public_share_oca.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:spreadsheet_public_share_oca.field_spreadsheet_public_share__display_name
 msgid "Display Name"
 msgstr ""
@@ -213,6 +346,7 @@ msgid "How many times the public link has been opened so far."
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
+#: model:ir.model.fields,field_description:spreadsheet_public_share_oca.field_res_config_settings__id
 #: model:ir.model.fields,field_description:spreadsheet_public_share_oca.field_spreadsheet_public_share__id
 msgid "ID"
 msgstr ""
@@ -372,6 +506,11 @@ msgid "Spreadsheet"
 msgstr ""
 
 #. module: spreadsheet_public_share_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_public_share_oca
+msgid "Spreadsheet Public Share OCA"
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
 #: model:ir.model.fields,help:spreadsheet_public_share_oca.field_spreadsheet_public_share__spreadsheet_id
 msgid ""
 "Spreadsheet whose read-only preview is exposed at the public URL. You can "
@@ -451,6 +590,11 @@ msgstr ""
 #. module: spreadsheet_public_share_oca
 #: model:ir.model.constraint,message:spreadsheet_public_share_oca.constraint_spreadsheet_public_share_token_unique
 msgid "Token must be unique."
+msgstr ""
+
+#. module: spreadsheet_public_share_oca
+#: model:ir.module.module,summary:base.module_spreadsheet_public_share_oca
+msgid "Token-based read-only public share links for external users"
 msgstr ""
 
 #. module: spreadsheet_public_share_oca

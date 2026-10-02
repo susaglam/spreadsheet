@@ -124,6 +124,13 @@ class TestPublicShareController(HttpCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Quarter", response.text)
         self.assertIn("background-color:#875a7b;", response.text)
+        # 20.0 ships no Font Awesome: the icons are Material Symbols drawn by
+        # the `.oi` rule of web/static/src/webclient/icons.scss, which this
+        # page only gets through web.assets_frontend (it includes
+        # web.icons_fonts - web/__manifest__.py). An icon-less page is the
+        # trap of a standalone template that skips web.frontend_layout.
+        self.assertIn('data-icon="table_chart"', response.text)
+        self.assertIn("web.assets_frontend", response.text)
         # Hidden sheets, helper sheets and hidden rows never reach the preview.
         self.assertNotIn("internal only", response.text)
         self.assertNotIn("confidential row", response.text)

@@ -26,9 +26,10 @@ MAX_WARNING_SHEETS = 10
 
 
 def _bin_content(value):
-    """saas-19.4: reading a Binary(attachment=True) field returns a
-    BinaryValueAttachment wrapper whose bytes() is the raw (already
-    base64-decoded) content. Fall back to base64-decoding a legacy str/bytes."""
+    """saas-19.4 and Odoo 20.0: reading a Binary(attachment=True) field returns
+    a BinaryValueAttachment wrapper whose bytes() is the raw (already
+    base64-decoded) content (odoo/tools/binary.py BinaryValue.__bytes__). Fall
+    back to base64-decoding a legacy str/bytes."""
     if not value:
         return b""
     if isinstance(value, (bytes, bytearray, str)):
@@ -112,8 +113,9 @@ class SpreadsheetVersion(models.Model):
     # reading needs read access to it, creating or editing needs write access
     # (owner, contributor, manager). The checks below add what those rules
     # cannot express, with messages that explain the refusal. They are not
-    # @api.constrains methods: saas-19.4 runs constraints as sudo
-    # (BaseModel._validate_fields), where every access check passes.
+    # @api.constrains methods: Odoo still runs constraints as sudo
+    # (odoo/orm/models.py BaseModel._validate_fields, "run constrains just as
+    # sudoed computed-stored fields"), where every access check passes.
 
     def _spreadsheet_label(self, spreadsheet):
         """Name a spreadsheet in an error message without revealing the name
@@ -213,6 +215,14 @@ class SpreadsheetVersion(models.Model):
                     _bin_content(rec.spreadsheet_data).decode("utf-8")
                 )
             except Exception:
+                # Any stored blob can be unreadable (bad base64, truncated
+                # JSON, wrong encoding); the form must still open so a manager
+                # can delete the snapshot. The traceback goes to the log.
+                _logger.warning(
+                    "Unreadable stored data on spreadsheet version %s",
+                    rec.id,
+                    exc_info=True,
+                )
                 rec.diff_html = '<p class="text-danger">{}</p>'.format(
                     self.env._(
                         "This snapshot's stored data is unreadable (corrupted or "
@@ -262,7 +272,7 @@ class SpreadsheetVersion(models.Model):
 
         Both workbook layouts are accepted: legacy object cells
         (``{"content": ...}``) and the plain-string, squished cells the
-        saas-19.4 editor saves (see ``tools/cell_data.py``). Only contents
+        Odoo 20.0 editor saves (see ``tools/cell_data.py``). Only contents
         (values and formulas) are compared, not formatting. Each side gets
         its own expansion budget, and at most ``MAX_DIFF_ROWS`` rows are
         listed (the counters include every difference).

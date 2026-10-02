@@ -171,7 +171,7 @@ class SpreadsheetDashboard(models.Model):
         if isinstance(d1, str):
             try:
                 return SpreadsheetDashboard._merge_domain_string(d1, d2)
-            except (SyntaxError, ValueError, RecursionError) as error:
+            except (SyntaxError, TypeError, ValueError, RecursionError) as error:
                 _logger.warning(
                     "Dashboard data filter: cannot combine data source domain %r "
                     "with rule domain %r (%s). Failing closed.",
@@ -203,7 +203,7 @@ class SpreadsheetDashboard(models.Model):
         source = source.strip()
         tree = ast.parse(source, mode="eval")
         if not isinstance(tree.body, ast.List):
-            raise ValueError("the domain string is not a list literal")
+            raise TypeError("the domain string is not a list literal")
         items = [ast.get_source_segment(source, elt) for elt in tree.body.elts]
         if any(item is None for item in items):
             raise ValueError("the domain string could not be split into items")

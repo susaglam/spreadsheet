@@ -453,21 +453,26 @@ function createEl(tag, className, text) {
     return el;
 }
 
-function createIcon(iconClass) {
-    const icon = createEl("i", `fa ${iconClass} me-2`);
+function createIcon(iconName) {
+    // 20.0 dropped Font Awesome: an icon is a Material Symbols ligature named
+    // by data-icon and drawn by the `.oi` rule of
+    // web/static/src/webclient/icons.scss, which web.assets_frontend includes
+    // through web.icons_fonts (web/__manifest__.py).
+    const icon = createEl("i", "oi me-2");
+    icon.setAttribute("data-icon", iconName);
     icon.setAttribute("aria-hidden", "true");
     return icon;
 }
 
-function buildAlert(level, iconClass, message) {
+function buildAlert(level, iconName, message) {
     const alert = createEl("div", `alert alert-${level} d-flex align-items-center m-3`);
     alert.setAttribute("role", "alert");
-    alert.append(createIcon(iconClass), createEl("span", "", message));
+    alert.append(createIcon(iconName), createEl("span", "", message));
     return alert;
 }
 
-function showAlert(container, level, iconClass, message) {
-    container.replaceChildren(buildAlert(level, iconClass, message));
+function showAlert(container, level, iconName, message) {
+    container.replaceChildren(buildAlert(level, iconName, message));
 }
 
 function computedPlaceholder(className) {
@@ -558,7 +563,7 @@ function renderSheet(sheet, raw) {
     const section = createEl("div", "portal-sheet-section p-3");
     const title = createEl("h5", "portal-sheet-title mb-3");
     title.append(
-        createIcon("fa-table"),
+        createIcon("table_chart"),
         document.createTextNode(String(sheet.name || ""))
     );
     section.append(title);
@@ -585,7 +590,7 @@ function renderFigures(sheet) {
     const section = createEl("div", "portal-figures-info p-3 border-top");
     const heading = createEl("h6", "text-muted mb-2");
     heading.append(
-        createIcon("fa-pie-chart"),
+        createIcon("pie_chart"),
         document.createTextNode(_t("Charts & KPIs"))
     );
     section.append(heading);
@@ -611,12 +616,7 @@ function renderFigures(sheet) {
 function renderDashboard(container, data) {
     const raw = data.spreadsheet_raw;
     if (!raw || !Array.isArray(raw.sheets)) {
-        showAlert(
-            container,
-            "info",
-            "fa-info-circle",
-            _t("This dashboard has no data yet.")
-        );
+        showAlert(container, "info", "info", _t("This dashboard has no data yet."));
         return;
     }
 
@@ -640,7 +640,7 @@ function renderDashboard(container, data) {
         showAlert(
             container,
             "info",
-            "fa-info-circle",
+            "info",
             _t("Dashboard loaded but no displayable content found.")
         );
         return;
@@ -651,7 +651,7 @@ function renderDashboard(container, data) {
     container.replaceChildren(
         buildAlert(
             "info",
-            "fa-info-circle",
+            "info",
             _t(
                 "This preview shows the dashboard layout and labels. Calculated figures, such as KPIs and pivot values, are not shown here. Ask your contact person if you need the latest figures."
             )
@@ -673,13 +673,13 @@ async function loadDashboard(container, dashboardId) {
         showAlert(
             container,
             "warning",
-            "fa-exclamation-triangle",
+            "warning",
             _t("Unable to load dashboard data. Please try again later.")
         );
         return;
     }
     if (data && data.error) {
-        showAlert(container, "danger", "fa-exclamation-triangle", String(data.error));
+        showAlert(container, "danger", "warning", String(data.error));
         return;
     }
     try {
@@ -690,7 +690,7 @@ async function loadDashboard(container, dashboardId) {
         showAlert(
             container,
             "warning",
-            "fa-exclamation-triangle",
+            "warning",
             _t("Unable to load dashboard data. Please try again later.")
         );
     }

@@ -8,6 +8,9 @@ from unittest.mock import patch
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user, tagged
+from odoo.tools import mute_logger
+
+MODEL_LOGGER = "odoo.addons.spreadsheet_email_report_oca.models.email_report"
 
 
 @tagged("post_install", "-at_install")
@@ -137,6 +140,7 @@ class TestSpreadsheetEmailReport(TransactionCase):
         result = report.action_send_now()
         self.assertEqual(result["params"]["type"], "success")
 
+    @mute_logger(MODEL_LOGGER)
     def test_cron_isolates_failing_report(self):
         good = self._make_report(name="Good")
         bad = self._make_report(name="Bad")

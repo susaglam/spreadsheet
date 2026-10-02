@@ -9,14 +9,25 @@ from odoo.addons.portal.controllers.portal import CustomerPortal
 
 
 class SpreadsheetPortalDashboardController(CustomerPortal):
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
-        if "portal_dashboard_count" in counters:
-            dashboards = request.env[
-                "spreadsheet.portal.dashboard"
-            ]._get_portal_dashboards(request.env.user)
-            values["portal_dashboard_count"] = len(dashboards)
-        return values
+    def _prepare_portal_counter_values(self, counter):
+        """20.0: a /my card's badge is counted by the portal controller.
+
+        saas-19.4 asked each module for the numbers
+        (``_prepare_home_portal_values(counters)``). 20.0 removed that hook and
+        asks for ``(model, domain, access)`` instead, then runs the
+        ``search_count`` itself (``portal/controllers/portal.py`` lines 193-227
+        of Odoo 20.0). ``'sudo'`` because portal users have no ORM access to
+        the assignments (``security/ir.access.csv``) - the domain is what keeps
+        the count to the dashboards shared with them.
+        """
+        if counter == "portal_dashboard_count":
+            PortalDash = request.env["spreadsheet.portal.dashboard"]
+            return (
+                PortalDash._name,
+                PortalDash._get_portal_dashboard_domain(request.env.user),
+                "sudo",
+            )
+        return super()._prepare_portal_counter_values(counter)
 
     def _get_accessible_portal_dashboard(self, dashboard_id):
         """Return the sudo assignment if the current user may view it.

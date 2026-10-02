@@ -41,7 +41,9 @@ class SpreadsheetSpreadsheet(models.Model):
             )
 
         # Binary(attachment=True) expects a base64 *str* on write (matching
-        # spreadsheet_oca's canonical saas-19.4 format); b64encode returns bytes.
+        # spreadsheet_oca's canonical format; Odoo 20.0 still accepts a base64
+        # str, odoo/orm/fields_binary.py Binary.convert_to_cache); b64encode
+        # returns bytes.
         encoded = base64.b64encode(json.dumps(raw, default=str).encode("utf-8")).decode(
             "ascii"
         )

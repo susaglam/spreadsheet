@@ -27,7 +27,7 @@ def _record_id(value):
 
 class SpreadsheetEmailReport(models.Model):
     _name = "spreadsheet.email.report"
-    _inherit = ["mail.thread"]
+    _inherit = ("mail.thread",)
     _description = "Scheduled Spreadsheet Email Report"
 
     name = fields.Char(
@@ -172,22 +172,25 @@ class SpreadsheetEmailReport(models.Model):
     @api.constrains("owner_id", "spreadsheet_id")
     def _check_owner_can_read_spreadsheet(self):
         for report in self:
-            if report.owner_id and report.spreadsheet_id:
-                if not report._owner_can_read_spreadsheet():
-                    raise ValidationError(
-                        self.env._(
-                            "%(owner)s cannot open the spreadsheet "
-                            "'%(spreadsheet)s', so they cannot own the scheduled "
-                            "report '%(report)s'. Reports are sent with their "
-                            "owner's access rights, and emailing a workbook the "
-                            "owner may not read would leak data. Share the "
-                            "spreadsheet with %(owner)s (as reader or "
-                            "contributor) or choose another owner.",
-                            owner=report.owner_id.display_name,
-                            spreadsheet=report.spreadsheet_id.display_name,
-                            report=report.name,
-                        )
+            if (
+                report.owner_id
+                and report.spreadsheet_id
+                and not report._owner_can_read_spreadsheet()
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "%(owner)s cannot open the spreadsheet "
+                        "'%(spreadsheet)s', so they cannot own the scheduled "
+                        "report '%(report)s'. Reports are sent with their "
+                        "owner's access rights, and emailing a workbook the "
+                        "owner may not read would leak data. Share the "
+                        "spreadsheet with %(owner)s (as reader or "
+                        "contributor) or choose another owner.",
+                        owner=report.owner_id.display_name,
+                        spreadsheet=report.spreadsheet_id.display_name,
+                        report=report.name,
                     )
+                )
 
     @api.constrains("interval_number")
     def _check_interval_number(self):
@@ -371,7 +374,7 @@ class SpreadsheetEmailReport(models.Model):
                         report_in_lang._skip_blocked_occurrence(blocker)
                         continue
                     report._send_report()
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - one report must not stop the batch
                 _logger.error(
                     "Failed to send spreadsheet email report '%s': %s", report.name, e
                 )

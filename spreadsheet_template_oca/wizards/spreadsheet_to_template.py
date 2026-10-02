@@ -32,7 +32,7 @@ class SpreadsheetToTemplate(models.TransientModel):
     )
     category_id = fields.Many2one(
         "spreadsheet.template.category",
-        string="Category",
+        # no string=: Odoo derives "Category" from the field name
         help="Optional grouping (Sales, Finance, HR...) used to organise "
         "templates in the gallery search panel.",
     )

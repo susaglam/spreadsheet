@@ -4,7 +4,7 @@
         <field name="name">Vendor Performance</field>
         <field
             name="spreadsheet_binary_data"
-            type="base64"
+            type="bytes"
             file="spreadsheet_vendor_scorecard_oca/data/files/vendor_scorecard_dashboard.json"
         />
         <field

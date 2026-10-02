@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Codesnap
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -40,7 +40,7 @@
                 class="alert alert-warning d-flex mt-3"
                 role="alert"
             >
-                <i class="fa fa-exclamation-triangle me-2 mt-1" aria-hidden="true" />
+                <i class="oi me-2 mt-1" data-icon="warning" aria-hidden="true" />
                 <p class="mb-0">
                     The dashboard you tried to open is no longer available. It may have been archived or is no longer shared with you. Ask your contact person if you still need it.
                 </p>
@@ -61,12 +61,15 @@
                             <div class="card h-100 shadow-sm">
                                 <div class="card-body">
                                     <h5 class="card-title">
-                                        <i class="fa fa-bar-chart text-primary me-2" />
+                                        <i
+                                            class="oi text-primary me-2"
+                                            data-icon="bar_chart"
+                                        />
                                         <t t-out="dash.name" />
                                     </h5>
                                     <p
-                                        class="card-text text-muted"
                                         t-if="dash.description"
+                                        class="card-text text-muted"
                                     >
                                         <t t-out="dash.description" />
                                     </p>
@@ -76,7 +79,7 @@
                                         t-attf-href="/my/dashboards/#{dash.id}"
                                         class="btn btn-primary btn-sm"
                                     >
-                                        <i class="fa fa-eye me-1" />
+                                        <i class="oi me-1" data-icon="visibility" />
                                         View Dashboard
                                     </a>
                                 </div>
@@ -98,11 +101,11 @@
                             class="d-flex align-items-center justify-content-between mb-3"
                         >
                             <h3 class="mb-0">
-                                <i class="fa fa-bar-chart text-primary me-2" />
+                                <i class="oi text-primary me-2" data-icon="bar_chart" />
                                 <t t-out="dashboard.name" />
                             </h3>
                             <a href="/my/dashboards" class="btn btn-secondary btn-sm">
-                                <i class="fa fa-arrow-left me-1" />
+                                <i class="oi me-1" data-icon="arrow_back" />
                                 Back to Dashboards
                             </a>
                         </div>
@@ -124,14 +127,17 @@
                                 style="min-height: 600px;"
                             >
                                 <div class="text-center text-muted">
-                                    <i class="fa fa-spinner fa-spin fa-3x mb-3" />
+                                    <i
+                                        class="oi oi-spin oi-3x mb-3"
+                                        data-icon="progress_activity"
+                                    />
                                     <p>Loading dashboard...</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="text-muted small mt-2">
-                            <i class="fa fa-info-circle me-1" />
+                            <i class="oi me-1" data-icon="info" />
                             This dashboard is read-only. Reload the page to see the latest version.
                         </div>
                     </div>

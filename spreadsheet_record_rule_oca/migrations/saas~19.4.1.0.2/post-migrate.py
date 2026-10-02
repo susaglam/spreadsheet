@@ -128,7 +128,8 @@ def migrate(cr, version):
             try:
                 with cr.savepoint():
                     _migrate_rule(env, rule, eval_context)
-            except Exception:  # noqa: BLE001 - never block the upgrade
+            # Broad on purpose: never block the upgrade.
+            except Exception:
                 _logger.warning(
                     "Dashboard data filter rule id %s could not be reviewed during "
                     "the upgrade; it is left unchanged and fails closed if it "
@@ -136,7 +137,8 @@ def migrate(cr, version):
                     rule.id,
                     exc_info=True,
                 )
-    except Exception:  # noqa: BLE001 - never block the upgrade
+    # Broad on purpose: never block the upgrade.
+    except Exception:
         _logger.warning(
             "spreadsheet_record_rule_oca: reviewing existing dashboard data filter "
             "rules failed; they are left unchanged. Rules still using the removed "

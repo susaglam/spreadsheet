@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="email_report_view_list" model="ir.ui.view">
         <field name="name">spreadsheet.email.report.list</field>
@@ -19,7 +19,7 @@
                     name="action_send_now"
                     type="object"
                     string="Send Now"
-                    icon="fa-paper-plane"
+                    icon="send"
                 />
             </list>
         </field>
@@ -36,7 +36,7 @@
                         type="object"
                         string="Send Now"
                         class="btn-primary"
-                        icon="fa-paper-plane"
+                        icon="send"
                     />
                 </header>
                 <sheet>

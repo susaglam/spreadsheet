@@ -65,22 +65,27 @@ def migrate(cr, version):
     steps = (
         (
             _archive_old_home_card,
-            "could not archive the obsolete portal home card view(s) with key "
-            f"{OLD_CARD_VIEW_KEY}. The portal may show a duplicated card on "
-            "/my. Fix: in Settings > Technical > Views, search for that key "
-            "and archive the views.",
+            (
+                "could not archive the obsolete portal home card view(s) with "
+                f"key {OLD_CARD_VIEW_KEY}. The portal may show a duplicated "
+                "card on /my. Fix: in Settings > Technical > Views, search for "
+                "that key and archive the views."
+            ),
         ),
         (
             _remove_portal_orm_grant,
-            f"could not remove the portal ORM read grant {OLD_PORTAL_GRANT_XMLID}. "
-            "Portal users may still read assignment details through RPC. Fix: "
-            "in Settings > Technical > Security > Access, search for "
-            "'Portal Dashboard: Portal user read access' and delete it.",
+            (
+                "could not remove the portal ORM read grant "
+                f"{OLD_PORTAL_GRANT_XMLID}. Portal users may still read "
+                "assignment details through RPC. Fix: in Settings > Technical "
+                "> Security > Access, search for 'Portal Dashboard: Portal "
+                "user read access' and delete it."
+            ),
         ),
     )
     for step, failure_hint in steps:
         try:
             with cr.savepoint():
                 step(env)
-        except Exception:  # noqa: BLE001 - a migration must never abort the upgrade
+        except Exception:
             _logger.warning("%s: %s", MODULE, failure_hint, exc_info=True)

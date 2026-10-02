@@ -14,7 +14,7 @@ _logger = logging.getLogger(__name__)
 class SpreadsheetContract(models.Model):
     _name = "spreadsheet.contract"
     _description = "Contract Tracker"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ("mail.thread", "mail.activity.mixin")
     _order = "date_end"
 
     name = fields.Char(

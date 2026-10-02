@@ -99,14 +99,17 @@ class TestSpreadsheetTemplate(TransactionCase):
 
         from odoo.tools import mute_logger
 
-        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"):
-            with self.env.cr.savepoint():
-                # Duplicate of the category created in setUpClass -> guaranteed
-                # UNIQUE(name) violation without depending on shipped data.
-                self.env["spreadsheet.template.category"].create(
-                    {"name": "Test Sales (unit)"}
-                )
-                self.env.flush_all()
+        with (
+            self.assertRaises(IntegrityError),
+            mute_logger("odoo.sql_db"),
+            self.env.cr.savepoint(),
+        ):
+            # Duplicate of the category created in setUpClass -> guaranteed
+            # UNIQUE(name) violation without depending on shipped data.
+            self.env["spreadsheet.template.category"].create(
+                {"name": "Test Sales (unit)"}
+            )
+            self.env.flush_all()
 
     def test_group_user_cannot_write_template(self):
         user = new_test_user(

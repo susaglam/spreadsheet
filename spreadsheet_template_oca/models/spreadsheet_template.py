@@ -6,7 +6,7 @@ from odoo import fields, models
 
 class SpreadsheetTemplate(models.Model):
     _name = "spreadsheet.template"
-    _inherit = ["spreadsheet.abstract"]
+    _inherit = ("spreadsheet.abstract",)
     _description = "Spreadsheet Template"
     _order = "sequence, name"
 
@@ -22,7 +22,7 @@ class SpreadsheetTemplate(models.Model):
     )
     category_id = fields.Many2one(
         "spreadsheet.template.category",
-        string="Category",
+        # no string=: Odoo derives "Category" from the field name
         ondelete="set null",
         index=True,
         help="Optional grouping (Sales, Finance, HR...) shown in the kanban "

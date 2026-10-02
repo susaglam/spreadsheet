@@ -4,7 +4,7 @@
         <field name="name">Stock vs Sales</field>
         <field
             name="spreadsheet_binary_data"
-            type="base64"
+            type="bytes"
             file="spreadsheet_stock_sales_correlation_oca/data/files/stock_sales_dashboard.json"
         />
         <field

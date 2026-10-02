@@ -126,9 +126,11 @@ class TestDashboardRule(DashboardRuleCommon):
             "env['res.users'].sudo().search([]) and []",
             "__import__('os').system('true') or []",
         ):
-            with self.subTest(payload=payload):
-                with self.assertRaises(ValidationError):
-                    self.create_rule(payload)
+            with (
+                self.subTest(payload=payload),
+                self.assertRaises(ValidationError),
+            ):
+                self.create_rule(payload)
 
     @mute_logger(RULE_LOGGER)
     def test_legacy_sudo_write_expression_is_never_executed(self):

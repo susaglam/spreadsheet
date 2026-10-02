@@ -6,7 +6,7 @@ Two storage layouts reach the version history:
 
 * legacy (o-spreadsheet < 18.1, older snapshots, hand-written demo JSON):
   ``sheet["cells"]["A1"]`` is an object ``{"content": "...", "style": 3}``;
-* current (what the saas-19.4 editor saves through ``model.exportData()``):
+* current (what the Odoo 20.0 editor saves through ``model.exportData()``):
   ``sheet["cells"]`` maps a cell, or a vertical run such as ``"B2:B9"``, to a
   bare string. Formatting lives in per-sheet zone maps (``sheet["styles"]``,
   ``sheet["formats"]``, ``sheet["borders"]``), not in the cells. The export is
@@ -17,7 +17,8 @@ Two storage layouts reach the version history:
 :func:`workbook_cell_contents` turns both layouts into plain
 ``{"A1": "content"}`` maps. The squished part mirrors the ``Unsquisher``,
 tokenizer and reference helpers of the o-spreadsheet library shipped with Odoo
-saas-19.4 (``addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js``).
+20.0 (``addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js``, library
+version 20.0.0).
 A cell that cannot be expanded exactly is returned in its stored form and its
 sheet is reported as partial, so callers can warn instead of crashing.
 
@@ -32,6 +33,7 @@ worker either.
 
 import json
 import logging
+import math
 import re
 from decimal import Decimal
 
@@ -50,7 +52,7 @@ MAX_EXPANSION_WORK = 10000000
 # work. At 16 the most expensive shape costs about the same per unit, so the
 # whole budget stays in the order of 1.5 s of CPU per workbook whatever it
 # is spent on, and it still covers about 600 KB of stored formulas (the
-# largest dashboard shipped with saas-19.4 holds 28 KB).
+# largest dashboard shipped with Odoo 20.0 holds 28 KB).
 _TOKENIZE_WORK_PER_CHAR = 16
 
 _MAX_ROW = 9999998  # o-spreadsheet: toCartesian() rejects row > 9999998
@@ -76,7 +78,7 @@ _RANGE_REFERENCE = re.compile(
 )
 _COL_REFERENCE = re.compile(_SHEET_PREFIX + r"\$?([A-Z]{1,3})\Z", re.IGNORECASE)
 _ROW_REFERENCE = re.compile(_SHEET_PREFIX + r"\$?([0-9]{1,7})\Z", re.IGNORECASE)
-_SINGLE_CELL_REFERENCE = re.compile(r"^\$?([A-Z]{1,3})\$?([0-9]{1,7})\Z", re.I)
+_SINGLE_CELL_REFERENCE = re.compile(r"^\$?([A-Z]{1,3})\$?([0-9]{1,7})\Z", re.IGNORECASE)
 # The library writes these as ([A-Z]{1,3})+ / ([0-9]{1,7})+, which accept
 # exactly the same strings; the flat form avoids exponential backtracking.
 _COL_HEADER = re.compile(r"^\$?[A-Z]+\Z", re.IGNORECASE)
@@ -385,7 +387,7 @@ def js_number_to_string(value):
         value = float(value)
     except (OverflowError, TypeError, ValueError):
         return str(value)
-    if value != value:
+    if math.isnan(value):  # JS writes this as value !== value
         return "NaN"
     if value in (float("inf"), float("-inf")):
         return "Infinity" if value > 0 else "-Infinity"
@@ -396,7 +398,7 @@ def js_number_to_string(value):
     # the ".0" of an integral float differs. Fast path for the common case.
     text = repr(value)
     if "e" not in text:
-        return text[:-2] if text.endswith(".0") else text
+        return text.removesuffix(".0")
     # Shortest round-trip digits (same as the JS algorithm), then JS layout:
     # 12345678901234567890.0 -> "12345678901234567000", 1e21 -> "1e+21".
     sign = "-" if value < 0 else ""
@@ -433,7 +435,7 @@ def _js_truthy(value):
     if value is None or value is False:
         return False
     if isinstance(value, int | float):
-        return value == value and value != 0
+        return not math.isnan(value) and value != 0
     if isinstance(value, str):
         return value != ""
     return True
@@ -509,9 +511,12 @@ def _parse_reference(text):
         "bottom": max(rows),
         "fixed": fixed,
     }
-    if len(fixed) == 2 and reference["left"] == reference["right"]:
-        if reference["top"] == reference["bottom"]:
-            reference["fixed"] = fixed[:1]
+    if (
+        len(fixed) == 2
+        and reference["left"] == reference["right"]
+        and reference["top"] == reference["bottom"]
+    ):
+        reference["fixed"] = fixed[:1]
     return reference
 
 
@@ -950,8 +955,6 @@ def sheet_cell_contents(sheet, budget=None):
     entries = []
     for key, raw in cells.items():
         value = _plain_value(raw, budget)
-        if value is None or value == "":
-            continue
         bounds = _parse_key(key)
         order = bounds[:2] if bounds else (float("inf"), float("inf"))
         entries.append((order, str(key), bounds, value))
@@ -961,6 +964,15 @@ def sheet_cell_contents(sheet, budget=None):
     partial = False
     unsquisher = _Unsquisher()
     for _order, key, bounds, value in entries:
+        if value is None or value == "":
+            # Odoo 20.0 rebases the unsquisher on an empty entry and forgets
+            # the strategy, so a run cannot continue across one; saas-19.4
+            # skipped the entry and kept the state (o_spreadsheet.js
+            # Unsquisher.unsquishSheet). Mirror 20.0: an offset that follows
+            # an empty entry has no base cell and is shown as stored.
+            unsquisher.rebase()
+            unsquisher.strategy = None
+            continue
         if bounds is None or not budget.take(cells=_key_size(bounds)):
             # Invalid key, or too many cells: keep the entry as stored. A run
             # continuing it cannot be rebuilt either.
@@ -994,9 +1006,12 @@ def _charge_formula_parse(value, budget):
     whatever the size of its key. Raises :class:`Unresolvable` (the entry is
     then kept as stored) when the budget cannot pay for it.
     """
-    if isinstance(value, str) and value.startswith("="):
-        if not budget.take(work=len(value) * _TOKENIZE_WORK_PER_CHAR):
-            raise Unresolvable("expansion budget exhausted")
+    if (
+        isinstance(value, str)
+        and value.startswith("=")
+        and not budget.take(work=len(value) * _TOKENIZE_WORK_PER_CHAR)
+    ):
+        raise Unresolvable("expansion budget exhausted")
 
 
 def _expand_entry(unsquisher, positions, value, budget):
@@ -1026,7 +1041,9 @@ def _stored_entries(cells, budget):
                 continue
             contents[str(key)] = stored_repr(value)
         except Exception as error:  # one bad entry must not hide the whole sheet
-            _logger.debug("Skipped unreadable stored cell %r: %s", key, error)
+            _logger.debug(
+                "Skipped unreadable stored cell %r: %s", key, error, exc_info=True
+            )
     return contents
 
 
@@ -1054,6 +1071,7 @@ def workbook_cell_contents(data, budget=None):
                 "Could not expand the cells of sheet %r; showing stored values: %s",
                 name,
                 error,
+                exc_info=True,
             )
             contents = _stored_entries(sheet.get("cells"), budget)
             is_partial = True

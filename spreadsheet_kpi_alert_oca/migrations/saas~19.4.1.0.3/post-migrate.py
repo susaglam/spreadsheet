@@ -94,7 +94,7 @@ def migrate(cr, version):
                 MODULE,
                 TEMPLATE_XMLID,
             )
-    except Exception:  # noqa: BLE001 - a migration must never abort the upgrade
+    except Exception:
         # The database was rolled back to the savepoint; make sure no template
         # value cached during the failed reload is flushed later in the upgrade.
         with contextlib.suppress(Exception):

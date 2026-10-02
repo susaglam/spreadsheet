@@ -4,14 +4,164 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server saas~19.4\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-02 14:50+0000\n"
+"PO-Revision-Date: 2026-10-02 14:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: spreadsheet_api_oca
+#: model:ir.module.module,description:base.module_spreadsheet_api_oca
+msgid ""
+".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
+"   :target: https://odoo-community.org/page/development-status\n"
+"   :alt: Alpha\n"
+".. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png\n"
+"   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"   :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/version-saas~19.4-blue.png\n"
+"   :target: https://github.com/OCA/spreadsheet/tree/saas-19.4/spreadsheet_api_oca\n"
+"   :alt: OCA/spreadsheet\n"
+"\n"
+"Spreadsheet REST API\n"
+"====================\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"REST API for external integrations with rate limiting and webhook delivery.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* Bearer token authentication (only a SHA-256 hash of each token is stored)\n"
+"* Rate limiting (per-minute, configurable per token) and a per-IP throttle on\n"
+"  failed authentication attempts\n"
+"* Webhook delivery on spreadsheet creation, change and deletion, signed with\n"
+"  HMAC-SHA256\n"
+"* Webhook retry (up to 3 attempts) with logging\n"
+"* Read endpoints: list, get, cells\n"
+"* Token-scoped access to specific spreadsheets\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"1. Create a token via **Spreadsheets** > **Configuration** > **API Tokens**\n"
+"   and click **Generate Token**. Copy the secret from the dialog: it is shown\n"
+"   only once (regenerate it if lost).\n"
+"2. Optionally restrict to specific spreadsheets, set rate limit, add webhook URL\n"
+"3. Call the API with the token in the ``Authorization`` header::\n"
+"\n"
+"    curl -H \"Authorization: Bearer YOUR_TOKEN\" \\\n"
+"      https://your-odoo.example.com/api/spreadsheet/list\n"
+"\n"
+"4. Webhooks POST to your URL when a spreadsheet the token user can read is\n"
+"   created, changed or deleted. Verify the ``X-Spreadsheet-Signature`` header:\n"
+"   ``sha256=`` + HMAC-SHA256 of the raw body, keyed with\n"
+"   ``sha256(YOUR_TOKEN).hexdigest()``.\n"
+"\n"
+"Security\n"
+"========\n"
+"\n"
+"* API calls run with the token user's access rights. Spreadsheet users can only\n"
+"  create tokens for themselves; managers may choose another active internal\n"
+"  user; only administrators may create, change or regenerate a token that runs\n"
+"  as an administrator. The superuser, portal/public users and archived users\n"
+"  are always refused.\n"
+"* Tokens in the URL query string (``?token=``) are refused by default because\n"
+"  URLs leak into logs. Set the system parameter\n"
+"  ``spreadsheet_api_oca.allow_query_token`` to ``True`` only if a client cannot\n"
+"  send headers.\n"
+"* Failed authentications are throttled per client address (IPv6 per /64). A\n"
+"  valid token is never refused because of someone else's failures on the same\n"
+"  address; it is only subject to its own rate limit. Behind a reverse proxy,\n"
+"  start Odoo with ``proxy_mode = True``, otherwise every client shares the\n"
+"  proxy's address.\n"
+"* Webhook targets must be public http(s) endpoints. The host is resolved again\n"
+"  at every delivery, private/loopback/link-local/reserved addresses are\n"
+"  refused, the connection is pinned to the checked IP, redirects are not\n"
+"  followed and each call is stopped after 10 seconds in total. Webhooks connect\n"
+"  directly: ``HTTP_PROXY``/``HTTPS_PROXY`` environment variables are ignored,\n"
+"  because a proxy could reach internal addresses on the server's behalf. The\n"
+"  response excerpt is visible to Spreadsheet managers only, and nobody can\n"
+"  create or edit delivery events by hand.\n"
+"* Events are only sent for tokens that have a secret (click **Generate Token**\n"
+"  first), so every call can be signed.\n"
+"\n"
+"Errors\n"
+"======\n"
+"\n"
+"Every error response is JSON with a stable shape::\n"
+"\n"
+"    {\"error\": \"Not found\", \"code\": \"not_found\", \"message\": \"...\"}\n"
+"\n"
+"``error`` keeps the labels of earlier versions, ``code`` is meant for programs\n"
+"(``missing_token``, ``query_token_disabled``, ``invalid_token``,\n"
+"``rate_limited``, ``forbidden_scope``, ``not_found``) and ``message`` explains\n"
+"what failed and how to fix it.\n"
+"\n"
+"Upgrading from 1.0.2\n"
+"====================\n"
+"\n"
+"* Existing tokens are converted to hashes automatically and keep working.\n"
+"* The ``X-Spreadsheet-Token`` webhook header (which exposed the secret) is\n"
+"  replaced by ``X-Spreadsheet-Signature``; update webhook receivers.\n"
+"* Clients that pass the token as ``?token=`` now get HTTP 401. Switch them to\n"
+"  the ``Authorization: Bearer <token>`` header. As a temporary workaround an\n"
+"  administrator can set ``spreadsheet_api_oca.allow_query_token`` to ``True``;\n"
+"  refused query tokens are logged with the token id so you can find the client.\n"
+"* Undelivered webhook events about spreadsheets the token user cannot read are\n"
+"  deleted during the upgrade.\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"* Webhook cron runs every 2 minutes (configurable)\n"
+"* Rate limits are enforced in-process (per Odoo worker)\n"
+"* ``spreadsheet_api_oca.failed_auth_per_minute`` (system parameter, default 20):\n"
+"  failed authentications allowed per client IP per minute; 0 disables the\n"
+"  throttle\n"
+"\n"
+"Dependencies\n"
+"============\n"
+"\n"
+"* ``spreadsheet_oca``\n"
+"* ``requests`` (Python library)\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"* Write endpoints (create/update)\n"
+"* OAuth2 support\n"
+"* Power BI / Google Sheets connectors\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Codesnap\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* Sukru Saglam <info@codesnap.nl>\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is part of the OCA/spreadsheet project on GitHub.\n"
+msgstr ""
 
 #. module: spreadsheet_api_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
@@ -50,37 +200,6 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_api_oca
-#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__active
-msgid "Active"
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__spreadsheet_ids
-#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
-msgid "Allowed Spreadsheets"
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
-msgid ""
-"Always send the token in the\n"
-"                                    <code>Authorization</code>\n"
-"                                    header. A\n"
-"                                    <code>?token=</code>\n"
-"                                    query parameter is refused by default because URLs end up in server and proxy logs."
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_token__user_id
-msgid ""
-"API calls run with this user's access rights, so the integration sees "
-"exactly the spreadsheets this user can read. Spreadsheet users can only "
-"create tokens for themselves; managers can pick another active internal "
-"user, and only administrators can pick an administrator. The superuser, "
-"portal/public users and archived users are not allowed."
-msgstr ""
-
-#. module: spreadsheet_api_oca
 #. odoo-python
 #: code:addons/spreadsheet_api_oca/models/api_token.py:0
 msgid "API Token Ready"
@@ -100,6 +219,37 @@ msgstr ""
 #. module: spreadsheet_api_oca
 #: model:ir.model,name:spreadsheet_api_oca.model_spreadsheet_api_webhook_event
 msgid "API Webhook Delivery Event"
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_token__user_id
+msgid ""
+"API calls run with this user's access rights, so the integration sees "
+"exactly the spreadsheets this user can read. Spreadsheet users can only "
+"create tokens for themselves; managers can pick another active internal "
+"user, and only administrators can pick an administrator. The superuser, "
+"portal/public users and archived users are not allowed."
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__active
+msgid "Active"
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__spreadsheet_ids
+#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
+msgid "Allowed Spreadsheets"
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
+msgid ""
+"Always send the token in the\n"
+"                                    <code>Authorization</code>\n"
+"                                    header. A\n"
+"                                    <code>?token=</code>\n"
+"                                    query parameter is refused by default because URLs end up in server and proxy logs."
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -154,6 +304,11 @@ msgid "Default API Rate Limit (per minute)"
 msgstr ""
 
 #. module: spreadsheet_api_oca
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_res_config_settings__api_token_default_expiry_days
+msgid "Default Token Expiry (days, 0 = no expiry)"
+msgstr ""
+
+#. module: spreadsheet_api_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.res_config_settings_view_form_spreadsheet_api
 msgid "Default expiry for new API tokens (0 = no expiry)."
 msgstr ""
@@ -161,11 +316,6 @@ msgstr ""
 #. module: spreadsheet_api_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.res_config_settings_view_form_spreadsheet_api
 msgid "Default rate limit for new API tokens."
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_res_config_settings__api_token_default_expiry_days
-msgid "Default Token Expiry (days, 0 = no expiry)"
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -179,9 +329,11 @@ msgid "Delivered"
 msgstr ""
 
 #. module: spreadsheet_api_oca
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__display_name
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token_show__display_name
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__display_name
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_spreadsheet__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -219,11 +371,6 @@ msgstr ""
 
 #. module: spreadsheet_api_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
-msgid "Generate Token"
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
 msgid ""
 "GET /api/spreadsheet/list\n"
 "  Authorization: Bearer YOUR_TOKEN\n"
@@ -236,6 +383,11 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_api_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
+msgid "Generate Token"
+msgstr ""
+
+#. module: spreadsheet_api_oca
 #: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__response_status
 msgid ""
 "HTTP status code returned by the webhook endpoint on the last attempt. 0 "
@@ -243,14 +395,11 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_api_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
-msgid "https://example.com/hook"
-msgstr ""
-
-#. module: spreadsheet_api_oca
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_res_config_settings__id
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__id
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token_show__id
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__id
+#: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_spreadsheet__id
 msgid "ID"
 msgstr ""
 
@@ -262,13 +411,6 @@ msgid ""
 "redirects are not followed. Each call carries an X-Spreadsheet-Signature "
 "header (HMAC-SHA256 of the body) so the receiver can check it really comes "
 "from this server."
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
-msgid ""
-"key = sha256(TOKEN).hexdigest()\n"
-"expected = \"sha256=\" + hmac_sha256(key, raw_body).hexdigest()"
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -366,6 +508,16 @@ msgid "Payload"
 msgstr ""
 
 #. module: spreadsheet_api_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.res_config_settings_view_form_spreadsheet_api
+msgid "REST API"
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.module.module,summary:base.module_spreadsheet_api_oca
+msgid "REST API for spreadsheets — enable Power BI, Google Sheets, webhooks"
+msgstr ""
+
+#. module: spreadsheet_api_oca
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__rate_limit_per_minute
 msgid "Rate Limit (per minute)"
 msgstr ""
@@ -408,18 +560,8 @@ msgid "Response Status"
 msgstr ""
 
 #. module: spreadsheet_api_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.res_config_settings_view_form_spreadsheet_api
-msgid "REST API"
-msgstr ""
-
-#. module: spreadsheet_api_oca
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__retry_count
 msgid "Retry Count"
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__delivered
-msgid "Set once the endpoint answered with a 2xx status code."
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -428,6 +570,11 @@ msgid ""
 "SHA-256 fingerprint of the secret token. Only this fingerprint is stored, so"
 " the secret itself cannot be read back from the database; incoming API calls"
 " are matched against it."
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__delivered
+msgid "Set once the endpoint answered with a 2xx status code."
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -449,6 +596,11 @@ msgstr ""
 #. module: spreadsheet_api_oca
 #: model:ir.actions.server,name:spreadsheet_api_oca.ir_cron_deliver_webhooks_ir_actions_server
 msgid "Spreadsheet API: Deliver Webhooks"
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_api_oca
+msgid "Spreadsheet REST API OCA"
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -487,6 +639,11 @@ msgid "The API token whose webhook URL receives this event."
 msgstr ""
 
 #. module: spreadsheet_api_oca
+#: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__payload
+msgid "The JSON body sent to the webhook URL."
+msgstr ""
+
+#. module: spreadsheet_api_oca
 #: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__response_body
 msgid ""
 "The first 500 characters returned by the endpoint, or the error message of "
@@ -500,11 +657,6 @@ msgid ""
 "an integration uses. The full token is shown only once, right after you "
 "click Generate Token. Lost it? Generate a new one and update the "
 "integration."
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#: model:ir.model.fields,help:spreadsheet_api_oca.field_spreadsheet_api_webhook_event__payload
-msgid "The JSON body sent to the webhook URL."
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -530,14 +682,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/spreadsheet_api_oca/models/api_token.py:0
 msgid ""
-"The webhook host %(host)s could not be resolved. Check the URL and that the "
-"host is reachable from this server."
-msgstr ""
-
-#. module: spreadsheet_api_oca
-#. odoo-python
-#: code:addons/spreadsheet_api_oca/models/api_token.py:0
-msgid ""
 "The webhook URL %(url)s has no valid host or port. Use a full URL such as "
 "https://example.com/hook."
 msgstr ""
@@ -556,6 +700,14 @@ msgstr ""
 msgid ""
 "The webhook URL resolves to an internal/private address (%(ip)s), which is "
 "not allowed for security reasons. Use a public endpoint instead."
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#. odoo-python
+#: code:addons/spreadsheet_api_oca/models/api_token.py:0
+msgid ""
+"The webhook host %(host)s could not be resolved. Check the URL and that the "
+"host is reachable from this server."
 msgstr ""
 
 #. module: spreadsheet_api_oca
@@ -656,6 +808,18 @@ msgid ""
 "\"%(token)s\" runs as %(user)s. The secret grants that user's access rights,"
 " so this requires the Spreadsheet Manager role. Ask a manager to generate "
 "it."
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
+msgid "https://example.com/hook"
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_api_oca.api_token_view_form
+msgid ""
+"key = sha256(TOKEN).hexdigest()\n"
+"expected = \"sha256=\" + hmac_sha256(key, raw_body).hexdigest()"
 msgstr ""
 
 #. module: spreadsheet_api_oca

@@ -24,8 +24,9 @@ from ..tools.cell_data import (
     xc_sort_key,
 )
 
-# Regexes of the o-spreadsheet library shipped with saas-19.4, copied verbatim
-# (o_spreadsheet.js: getFormulaNumberRegex(".") and helpers/references.ts).
+# Regexes of the o-spreadsheet library shipped with Odoo 20.0, copied verbatim
+# (o_spreadsheet.js: getFormulaNumberRegex(".") and helpers/references.ts;
+# byte-identical to the saas-19.4 library).
 # Python's backtracking engine gives the same matches as JS for them; the
 # helper replaces them with linear-time equivalents, checked against these.
 LIBRARY_FORMULA_NUMBER = re.compile(
@@ -43,17 +44,21 @@ LIBRARY_REFERENCES = (
             re.IGNORECASE,
         ),
     ),
-    (_COL_REFERENCE, re.compile(_LIBRARY_PREFIX + r"\$?([A-Z]{1,3})\Z", re.I)),
-    (_ROW_REFERENCE, re.compile(_LIBRARY_PREFIX + r"\$?([0-9]{1,7})\Z", re.I)),
+    (_COL_REFERENCE, re.compile(_LIBRARY_PREFIX + r"\$?([A-Z]{1,3})\Z", re.IGNORECASE)),
+    (_ROW_REFERENCE, re.compile(_LIBRARY_PREFIX + r"\$?([0-9]{1,7})\Z", re.IGNORECASE)),
 )
 # A quadratic pattern needs tens of seconds on the inputs of the timing tests
 # below; a linear one needs milliseconds. The bound leaves room for slow CI.
 LINEAR_TIME_LIMIT = 2.0
 
 # The *_SQUISHED dicts below are real ``model.exportData()`` output of the
-# o-spreadsheet library shipped with saas-19.4 (o_spreadsheet.js 19.4.9), i.e.
-# exactly what the editor saves into ``spreadsheet_raw``. The *_PLAIN dicts are
-# the same workbooks exported by that library without squishing.
+# o-spreadsheet library (captured with 19.4.9), i.e. exactly what the editor
+# saves into ``spreadsheet_raw``. The *_PLAIN dicts are the same workbooks
+# exported by that library without squishing. The 20.0 library (20.0.0) reads
+# them the same way: its Squisher/Unsquisher, tokenizer, range tokenizer and
+# range helpers are byte-identical except that a number run now also breaks on
+# a format change (fewer squished runs out, same expansion in) and that an
+# empty entry resets the state (mirrored in sheet_cell_contents()).
 RUNS_SQUISHED = {
     "A1": "1",
     "A2:A5": {"N": "+1"},
@@ -200,6 +205,27 @@ class TestCellData(TransactionCase):
         self.assertEqual(contents["C1:C9999999"], "too many cells")
         self.assertNotIn("C2", contents)  # the huge key was never expanded
 
+    def test_empty_entry_breaks_a_run_like_the_20_library(self):
+        """An empty entry resets the unsquisher (Odoo 20.0).
+
+        ``Unsquisher.unsquishSheet`` calls ``rebase()`` and forgets the
+        strategy on an entry whose value is empty, so an offset that follows
+        one has no base cell and the library throws; saas-19.4 skipped the
+        entry and kept the state. The offset is therefore shown as stored and
+        its sheet reported as partial, instead of being expanded against a
+        cell the editor no longer considers its base.
+        """
+        contents, partial = self._contents({"A1": "1", "A2": "", "A3": {"N": "+1"}})
+        self.assertTrue(partial)
+        self.assertEqual(contents, {"A1": "1", "A3": '{"N": "+1"}'})
+        self.assertIsInstance(contents["A3"], CompressedCell)
+        # without the empty entry the same run still expands
+        contents, partial = self._contents(
+            {"A1": "1", "A2": {"N": "+1"}, "A3": {"N": "+1"}}
+        )
+        self.assertFalse(partial)
+        self.assertEqual(contents, {"A1": "1", "A2": "2", "A3": "3"})
+
     def test_malformed_workbooks_never_raise(self):
         for data in (None, [], {}, {"sheets": None}, {"sheets": ["junk", 3]}):
             sheets, partial = workbook_cell_contents(data)
@@ -241,7 +267,8 @@ class TestCellData(TransactionCase):
     def test_single_cell_reference_parts_collapse_like_library(self):
         """createRange() drops the second part of a range covering one cell,
         whatever its $ markers (o_spreadsheet.js, helpers/range.ts): the
-        19.4.9 library exports "=$A$1:A1" as "=$A$1"."""
+        library exports "=$A$1:A1" as "=$A$1" (range.ts is byte-identical in
+        saas-19.4 and 20.0)."""
         contents, _partial = self._contents(
             {
                 "A1": "=$A$1:A1",
@@ -346,8 +373,9 @@ class TestCellData(TransactionCase):
     # -- crafted payloads: bounded work, linear-time patterns ------------------
 
     def test_legacy_formula_dependencies_follow_library_migration(self):
-        """Expected contents come from the 19.4.9 library loading these
-        version-8 cells: its migration 0.9 replaces every "|i|" marker with
+        """Expected contents come from the library loading these version-8
+        cells (migration steps are unchanged in 20.0): its migration 0.9
+        replaces every "|i|" marker with
         dependency i, one dependency after the other, through a JS string
         replacement in which "$$" and "$&" are special."""
         contents, partial = self._contents(
@@ -400,7 +428,7 @@ class TestCellData(TransactionCase):
         # a dependency list that only makes the scans long is bounded too
         cell = {"formula": {"text": "=" + "x" * 100000, "dependencies": ["y"] * 100000}}
         budget = ExpansionBudget()
-        contents, partial = sheet_cell_contents({"cells": {"A1": cell}}, budget)
+        _contents, partial = sheet_cell_contents({"cells": {"A1": cell}}, budget)
         self.assertTrue(partial)
         self.assertTrue(budget.exhausted)
 

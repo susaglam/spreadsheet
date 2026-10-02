@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server saas~19.4\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-17 11:46+0000\n"
-"PO-Revision-Date: 2026-09-17 11:46+0000\n"
+"POT-Creation-Date: 2026-10-02 15:08+0000\n"
+"PO-Revision-Date: 2026-10-02 15:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,24 +16,137 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: spreadsheet_portal_dashboard_oca
+#: model:ir.module.module,description:base.module_spreadsheet_portal_dashboard_oca
+msgid ""
+".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
+"   :target: https://odoo-community.org/page/development-status\n"
+"   :alt: Alpha\n"
+".. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png\n"
+"   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"   :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/version-saas~19.4-blue.png\n"
+"   :target: https://github.com/OCA/spreadsheet/tree/saas-19.4/spreadsheet_portal_dashboard_oca\n"
+"   :alt: OCA/spreadsheet\n"
+"\n"
+"Spreadsheet Portal Dashboard\n"
+"============================\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"Share spreadsheet dashboards with portal users (dealers, distributors) as a\n"
+"read-only preview of the dashboard layout and labels.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* Assign dashboards to specific portal partners (a company includes the portal\n"
+"  users of all its contacts) or to all portal users\n"
+"* Portal users see a \"Dashboards\" card on ``/my`` and their list at\n"
+"  ``/my/dashboards``\n"
+"* Read-only HTML preview with style, merged cell and border support\n"
+"* Server-side sanitized payload: no revisions, pivot/list definitions, hidden or\n"
+"  ``Data`` sheets, or formula sources ever reach the browser. Calculated values\n"
+"  are shown as an em dash, not computed.\n"
+"* Archived assignments or dashboards stop being shared immediately\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"Creating and editing assignments requires the **Dashboard: Admin**\n"
+"right (``spreadsheet_dashboard.group_dashboard_manager``). You can only share\n"
+"dashboards you are allowed to open yourself.\n"
+"\n"
+"1. Go to **Dashboards** > **Configuration** > **Portal Dashboards** (also\n"
+"   available under **Spreadsheets** > **Configuration** for dashboard\n"
+"   administrators)\n"
+"2. Create a new assignment: pick a dashboard and select portal partners, or\n"
+"   tick **All Portal Users**\n"
+"3. Portal users see their dashboards at ``/my/dashboards`` in the portal\n"
+"4. Click any dashboard to view the read-only preview\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"* **All Portal Users** only covers portal (external) users. An internal\n"
+"  employee only gets access when their own contact is listed in\n"
+"  **Portal Partners**; their company is not enough.\n"
+"* The preview shows the stored dashboard file, not live figures: it does not\n"
+"  evaluate formulas, so record rules do not filter it per portal user.\n"
+"\n"
+"Changelog\n"
+"=========\n"
+"\n"
+"saas~19.4.1.1.2\n"
+"~~~~~~~~~~~~~~~\n"
+"\n"
+"* Security: only Dashboard administrators can create, edit or delete portal\n"
+"  assignments (Spreadsheet users keep read access), and only for dashboards\n"
+"  they can open themselves. Review assignments created earlier by other users.\n"
+"* Security: the preview payload is built server-side from a sanitized snapshot\n"
+"  and cannot be called over RPC; portal users no longer receive the\n"
+"  spreadsheet bus channel (live revisions) nor ORM read access to assignments.\n"
+"* Security: ``All Portal Users`` no longer grants internal users access, and a\n"
+"  company match only applies to portal users.\n"
+"* The ``/my`` card is now a ``portal.entry`` record.\n"
+"* The preview supports the saas-19.4 spreadsheet file format and no longer\n"
+"  waits for an event that never fires on lazy-loaded frontend assets.\n"
+"\n"
+"Dependencies\n"
+"============\n"
+"\n"
+"* ``spreadsheet_dashboard_oca``\n"
+"* ``portal``\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"* Full o-spreadsheet read-only viewer\n"
+"* Export to PDF from portal\n"
+"* Time-limited share links\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Codesnap\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* Sukru Saglam <info@codesnap.nl>\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is part of the OCA/spreadsheet project on GitHub.\n"
+msgstr ""
+
+#. module: spreadsheet_portal_dashboard_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_portal_dashboard_oca.portal_dashboard_detail
 msgid ""
-"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"<i class=\"oi me-1\" data-icon=\"arrow_back\"/>\n"
 "                                Back to Dashboards"
+msgstr ""
+
+#. module: spreadsheet_portal_dashboard_oca
+#: model_terms:ir.ui.view,arch_db:spreadsheet_portal_dashboard_oca.portal_dashboard_detail
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"info\"/>\n"
+"                            This dashboard is read-only. Reload the page to see the latest version."
 msgstr ""
 
 #. module: spreadsheet_portal_dashboard_oca
 #: model_terms:ir.ui.view,arch_db:spreadsheet_portal_dashboard_oca.portal_dashboards_list
 msgid ""
-"<i class=\"fa fa-eye me-1\"/>\n"
+"<i class=\"oi me-1\" data-icon=\"visibility\"/>\n"
 "                                        View Dashboard"
-msgstr ""
-
-#. module: spreadsheet_portal_dashboard_oca
-#: model_terms:ir.ui.view,arch_db:spreadsheet_portal_dashboard_oca.portal_dashboard_detail
-msgid ""
-"<i class=\"fa fa-info-circle me-1\"/>\n"
-"                            This dashboard is read-only. Reload the page to see the latest version."
 msgstr ""
 
 #. module: spreadsheet_portal_dashboard_oca
@@ -120,6 +233,8 @@ msgid "Description"
 msgstr ""
 
 #. module: spreadsheet_portal_dashboard_oca
+#: model:ir.model.fields,field_description:spreadsheet_portal_dashboard_oca.field_ir_http__display_name
+#: model:ir.model.fields,field_description:spreadsheet_portal_dashboard_oca.field_ir_websocket__display_name
 #: model:ir.model.fields,field_description:spreadsheet_portal_dashboard_oca.field_spreadsheet_portal_dashboard__display_name
 msgid "Display Name"
 msgstr ""
@@ -138,6 +253,13 @@ msgid "Empty sheet"
 msgstr ""
 
 #. module: spreadsheet_portal_dashboard_oca
+#: model:ir.model,name:spreadsheet_portal_dashboard_oca.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: spreadsheet_portal_dashboard_oca
+#: model:ir.model.fields,field_description:spreadsheet_portal_dashboard_oca.field_ir_http__id
+#: model:ir.model.fields,field_description:spreadsheet_portal_dashboard_oca.field_ir_websocket__id
 #: model:ir.model.fields,field_description:spreadsheet_portal_dashboard_oca.field_spreadsheet_portal_dashboard__id
 msgid "ID"
 msgstr ""
@@ -214,6 +336,11 @@ msgid "Sequence"
 msgstr ""
 
 #. module: spreadsheet_portal_dashboard_oca
+#: model:ir.module.module,summary:base.module_spreadsheet_portal_dashboard_oca
+msgid "Share spreadsheet dashboards with portal users (dealers/distributors)"
+msgstr ""
+
+#. module: spreadsheet_portal_dashboard_oca
 #: model:ir.model.fields,help:spreadsheet_portal_dashboard_oca.field_spreadsheet_portal_dashboard__all_portal_users
 msgid ""
 "Share this dashboard with every portal user (external users such as dealers "
@@ -227,6 +354,11 @@ msgstr ""
 msgid ""
 "Short explanation shown under the dashboard title in the portal, e.g. 'Your "
 "orders and deliveries of the current year'."
+msgstr ""
+
+#. module: spreadsheet_portal_dashboard_oca
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_portal_dashboard_oca
+msgid "Spreadsheet Portal Dashboard OCA"
 msgstr ""
 
 #. module: spreadsheet_portal_dashboard_oca
@@ -305,4 +437,9 @@ msgid ""
 "with your account, and its figures may only be shown to the partners it is "
 "shared with. Open your dashboards from /my/dashboards, or ask the person who"
 " shared it to add your contact again."
+msgstr ""
+
+#. module: spreadsheet_portal_dashboard_oca
+#: model:ir.model,name:spreadsheet_portal_dashboard_oca.model_ir_websocket
+msgid "websocket message handling"
 msgstr ""

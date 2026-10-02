@@ -247,7 +247,7 @@ class SpreadsheetApiWebhookEvent(models.Model):
                         error, token.webhook_url
                     )[:500],
                 )
-            except Exception as error:  # network errors come in many types
+            except Exception as error:  # noqa: BLE001 - network errors vary
                 _logger.warning("Webhook %s delivery failed: %s", self.id, error)
                 values.update(response_status=0, response_body=str(error)[:500])
         self.sudo().write(values)

@@ -10,7 +10,7 @@ class SpreadsheetFromTemplate(models.TransientModel):
 
     template_id = fields.Many2one(
         "spreadsheet.template",
-        string="Template",
+        # no string=: Odoo derives "Template" from the field name
         required=True,
         readonly=True,
         help="The template whose contents will be copied into the new spreadsheet.",

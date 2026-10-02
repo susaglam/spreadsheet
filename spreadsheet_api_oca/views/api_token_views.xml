@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="api_token_view_list" model="ir.ui.view">
         <field name="name">spreadsheet.api.token.list</field>
@@ -27,7 +27,7 @@
                         type="object"
                         string="Generate Token"
                         class="btn-primary"
-                        icon="fa-key"
+                        icon="key"
                         invisible="token_hint"
                     />
                     <button
@@ -35,7 +35,7 @@
                         type="object"
                         string="Regenerate Token"
                         class="btn-warning"
-                        icon="fa-refresh"
+                        icon="refresh"
                         invisible="not token_hint"
                         confirm="Regenerating invalidates the current token immediately: every integration using it stops working until you give it the new one. Continue?"
                     />
