@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet Oca",
     "summary": "Allow to edit spreadsheets",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "license": "AGPL-3",
     "author": "CreuBlanca,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",
