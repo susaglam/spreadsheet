@@ -7,17 +7,18 @@ domain it names still exists. When one does not, the user gets ``#ERROR`` cells
 or an empty chart instead of numbers, and no test fails. This case walks the
 workbook and asserts each of those against the live registry.
 
-Mix ``DashboardContract`` in and the three generic checks run against every
+Subclass it and the three generic checks run against every
 ``spreadsheet.dashboard`` the module under test declares - no xml-id to list::
 
     @tagged("post_install", "-at_install")
-    class TestSaleDashboard(DashboardContract, DashboardDataCase):
+    class TestSaleDashboard(DashboardDataCase):
         pass
 
-``DashboardDataCase`` itself carries helpers only, and ``DashboardContract`` is
-not a ``TestCase``: that is deliberate. Odoo's loader collects every
-``TestCase`` in a test module's namespace, imported ones included, so a base
-holding ``test_*`` methods would run them a second time in each importer.
+``allow_inherited_tests_method`` is what makes that work and is not optional:
+Odoo's loader reads ``cls.__dict__`` only, so a subclass with an empty body runs
+ZERO tests without it, silently (odoo/tests/loader.py, get_module_test_cases).
+The same function skips a ``TestCase`` whose ``__module__`` is not the test
+module being loaded, so importing this base does not run its tests twice.
 
 Both workbook generations are understood, because the repository ships both: a
 chart is an Odoo chart either through ``dataSource`` (19.3 onwards, also inside a
@@ -38,6 +39,9 @@ EQ_OPERATORS = ("=", "!=", "in", "not in")
 
 
 class DashboardDataCase(TransactionCase):
+    # Without this a subclass runs none of the test_ methods of this class and
+    # reports nothing at all: see the module docstring.
+    allow_inherited_tests_method = True
     DASHBOARD_XMLIDS = ()
     # Module whose dashboards are checked when DASHBOARD_XMLIDS is empty.
     # Defaults to the addon the subclass lives in.
@@ -361,12 +365,9 @@ class DashboardDataCase(TransactionCase):
         # the core constraint checks fields and menus in test mode
         (dashboard or self.dashboard)._check_spreadsheet_data()
 
-
-class DashboardContract:
-    """The generic checks, run for every dashboard the module declares.
-
-    A plain mixin, not a ``TestCase``: see the module docstring.
-    """
+    # ------------------------------------------------------------------
+    # The generic contract, run for every dashboard the module declares
+    # ------------------------------------------------------------------
 
     def test_module_ships_a_dashboard(self):
         self.assertTrue(

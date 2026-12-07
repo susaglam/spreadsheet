@@ -368,13 +368,13 @@
           "content": "=FORMAT.LARGE.NUMBER(C2)"
         },
         "A3": {
-          "content": "=_t(\"Total Points\")"
+          "content": "=_t(\"Net Points\")"
         },
         "B3": {
-          "content": "=ODOO.PIVOT(10,\"points\")"
+          "content": "=ODOO.PIVOT(12,\"issued\")-ODOO.PIVOT(12,\"used\")"
         },
         "C3": {
-          "content": "=ODOO.PIVOT(11,\"points\")"
+          "content": "=ODOO.PIVOT(13,\"issued\")-ODOO.PIVOT(13,\"used\")"
         },
         "D3": {
           "style": 15,
@@ -485,9 +485,6 @@
       "measures": [
         {
           "field": "__count"
-        },
-        {
-          "field": "points"
         }
       ],
       "model": "loyalty.card",
@@ -507,9 +504,6 @@
       "measures": [
         {
           "field": "__count"
-        },
-        {
-          "field": "points"
         }
       ],
       "model": "loyalty.card",
@@ -520,9 +514,53 @@
         "measure": "__count",
         "order": "desc"
       }
+    },
+    "12": {
+      "colGroupBys": [],
+      "context": {},
+      "domain": [],
+      "measures": [
+        {
+          "field": "issued"
+        },
+        {
+          "field": "used"
+        }
+      ],
+      "model": "loyalty.history",
+      "rowGroupBys": [],
+      "sortedColumn": {
+        "groupId": [[], []],
+        "measure": "issued",
+        "order": "desc"
+      },
+      "id": "12",
+      "name": "Points moved - current"
+    },
+    "13": {
+      "colGroupBys": [],
+      "context": {},
+      "domain": [],
+      "measures": [
+        {
+          "field": "issued"
+        },
+        {
+          "field": "used"
+        }
+      ],
+      "model": "loyalty.history",
+      "rowGroupBys": [],
+      "sortedColumn": {
+        "groupId": [[], []],
+        "measure": "issued",
+        "order": "desc"
+      },
+      "id": "13",
+      "name": "Points moved - previous"
     }
   },
-  "pivotNextId": 12,
+  "pivotNextId": 14,
   "globalFilters": [
     {
       "id": "date-loyalty",
@@ -539,6 +577,16 @@
         },
         "11": {
           "field": "create_date",
+          "type": "datetime",
+          "offset": -1
+        },
+        "12": {
+          "field": "points_changed_date",
+          "type": "datetime",
+          "offset": 0
+        },
+        "13": {
+          "field": "points_changed_date",
           "type": "datetime",
           "offset": -1
         }

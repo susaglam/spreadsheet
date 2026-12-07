@@ -16,11 +16,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: spreadsheet_loyalty_dashboard_oca
-#: model:spreadsheet.dashboard,name:spreadsheet_loyalty_dashboard_oca.spreadsheet_dashboard_loyalty
-msgid "Loyalty Program"
-msgstr "Sadakat Programı"
-
-#. module: spreadsheet_loyalty_dashboard_oca
 #: model:ir.module.module,description:base.module_spreadsheet_loyalty_dashboard_oca
 msgid ""
 ".. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png\n"
@@ -130,6 +125,16 @@ msgid "KPI"
 msgstr "KPI"
 
 #. module: spreadsheet_loyalty_dashboard_oca
+#: model:spreadsheet.dashboard,name:spreadsheet_loyalty_dashboard_oca.spreadsheet_dashboard_loyalty
+msgid "Loyalty Program"
+msgstr "Sadakat Programı"
+
+#. module: spreadsheet_loyalty_dashboard_oca
+#: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
+msgid "Net Points"
+msgstr "Net Puan"
+
+#. module: spreadsheet_loyalty_dashboard_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
 msgid "Period"
@@ -168,9 +173,3 @@ msgstr "Spreadsheet Sadakat Panosu"
 #: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
 msgid "Top Members"
 msgstr "En İyi Üyeler"
-
-#. module: spreadsheet_loyalty_dashboard_oca
-#. odoo-javascript
-#: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
-msgid "Total Points"
-msgstr "Toplam Puan"

@@ -15,14 +15,11 @@ bug (the removed ``won_count`` measure was one), because the user sees it as
 
 from odoo.tests import tagged
 
-from odoo.addons.spreadsheet_dashboard_oca.tests.common import (
-    DashboardContract,
-    DashboardDataCase,
-)
+from odoo.addons.spreadsheet_dashboard_oca.tests.common import DashboardDataCase
 
 
 @tagged("post_install", "-at_install")
-class TestCrmPipelineDashboard(DashboardContract, DashboardDataCase):
+class TestCrmPipelineDashboard(DashboardDataCase):
     DASHBOARD_XMLIDS = (
         "spreadsheet_dashboard_crm_oca.spreadsheet_dashboard_crm_pipeline",
     )

@@ -130,6 +130,11 @@ msgid "Loyalty Program"
 msgstr ""
 
 #. module: spreadsheet_loyalty_dashboard_oca
+#: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
+msgid "Net Points"
+msgstr ""
+
+#. module: spreadsheet_loyalty_dashboard_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
 msgid "Period"
@@ -167,10 +172,4 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
 msgid "Top Members"
-msgstr ""
-
-#. module: spreadsheet_loyalty_dashboard_oca
-#. odoo-javascript
-#: code:addons/spreadsheet_loyalty_dashboard_oca/data/files/loyalty_dashboard.json:0
-msgid "Total Points"
 msgstr ""

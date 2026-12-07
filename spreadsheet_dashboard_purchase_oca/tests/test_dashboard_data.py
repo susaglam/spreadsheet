@@ -3,17 +3,15 @@
 
 from odoo.tests import new_test_user, tagged
 
-from odoo.addons.spreadsheet_dashboard_oca.tests.common import DashboardContract
-
 from .common import PURCHASES_SECTION_XMLID, DashboardDataCase
 
 
 @tagged("post_install", "-at_install")
-class TestVendorsDashboardData(DashboardContract, DashboardDataCase):
+class TestVendorsDashboardData(DashboardDataCase):
     """The "Vendors" dashboard OCA ships on its 20.0 branch.
 
-    The workbook checks come from DashboardContract; what is here is what only
-    this dashboard can assert - its section, its models and who may read it.
+    The workbook checks are inherited from DashboardDataCase; what is here is
+    what only this dashboard can assert - its section, its models, its readers.
     """
 
     DASHBOARD_XMLID = "spreadsheet_dashboard_purchase_oca.spreadsheet_dashboard_vendors"

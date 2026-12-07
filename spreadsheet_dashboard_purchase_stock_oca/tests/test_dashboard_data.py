@@ -3,7 +3,6 @@
 
 from odoo.tests import new_test_user, tagged
 
-from odoo.addons.spreadsheet_dashboard_oca.tests.common import DashboardContract
 from odoo.addons.spreadsheet_dashboard_purchase_oca.tests.common import (
     DashboardDataCase,
 )
@@ -12,7 +11,7 @@ KPI_REPORT_MODELS = ("purchase.report", "vendor.delay.report")
 
 
 @tagged("post_install", "-at_install")
-class TestPurchaseReceiptsDashboardData(DashboardContract, DashboardDataCase):
+class TestPurchaseReceiptsDashboardData(DashboardDataCase):
     """The shipped "Purchase Receipts" dashboard (OCA 19.0) works on saas-19.4.
 
     Access note: upstream restricts the dashboard to ``stock.group_stock_manager``
