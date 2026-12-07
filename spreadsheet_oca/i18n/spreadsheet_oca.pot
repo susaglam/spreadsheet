@@ -224,6 +224,22 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_oca
+#: model_terms:ir.actions.act_window,help:spreadsheet_oca.spreadsheet_spreadsheet_act_window
+msgid ""
+"A spreadsheet here is a workbook whose figures come from Odoo:\n"
+"                open any report, insert it as a pivot or a list, and it\n"
+"                refreshes with your data instead of going stale."
+msgstr ""
+
+#. module: spreadsheet_oca
+#: model_terms:ir.actions.act_window,help:spreadsheet_oca.spreadsheet_spreadsheet_tags_act_window
+msgid ""
+"A tag groups spreadsheets so colleagues can find them: Monthly,\n"
+"                Board, Sales. A spreadsheet can carry several, and the\n"
+"                Spreadsheets list can be filtered by them."
+msgstr ""
+
+#. module: spreadsheet_oca
 #: model:ir.model.constraint,message:spreadsheet_oca.constraint_spreadsheet_spreadsheet_tag_name_uniq
 msgid "A tag with the same name already exists."
 msgstr ""
@@ -430,6 +446,11 @@ msgstr ""
 #. module: spreadsheet_oca
 #: model:spreadsheet.spreadsheet.import.mode,name:spreadsheet_oca.spreadsheet_import_mode_new
 msgid "Create spreadsheet"
+msgstr ""
+
+#. module: spreadsheet_oca
+#: model_terms:ir.actions.act_window,help:spreadsheet_oca.spreadsheet_spreadsheet_act_window
+msgid "Create your first spreadsheet"
 msgstr ""
 
 #. module: spreadsheet_oca
@@ -871,6 +892,11 @@ msgid "No Access"
 msgstr ""
 
 #. module: spreadsheet_oca
+#: model_terms:ir.actions.act_window,help:spreadsheet_oca.spreadsheet_spreadsheet_tags_act_window
+msgid "No tags yet"
+msgstr ""
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet/bundle/spreadsheet.xml:0
 msgid "None"
@@ -1218,6 +1244,14 @@ msgstr ""
 msgid ""
 "This pivot has %(cells)s cells, too many to insert as static values. Re-"
 "insert it as dynamic, or remove row or column groups first."
+msgstr ""
+
+#. module: spreadsheet_oca
+#: model_terms:ir.actions.act_window,help:spreadsheet_oca.spreadsheet_spreadsheet_act_window
+msgid ""
+"This view starts on the spreadsheets you own. If you expected a\n"
+"                sheet a colleague shared with you, remove the \"My Sheets\"\n"
+"                filter."
 msgstr ""
 
 #. module: spreadsheet_oca
