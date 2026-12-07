@@ -502,6 +502,15 @@ msgid "Has Message"
 msgstr ""
 
 #. module: spreadsheet_contract_sla_oca
+#: model:ir.model.fields,help:spreadsheet_contract_sla_oca.field_res_config_settings__contract_default_reminder_days
+msgid ""
+"How many days before a contract's end date its renewal reminder goes out. "
+"Example: 30 warns you a month ahead, in time to renegotiate. Each contract "
+"can override it on its own form - this is only what new contracts start "
+"with."
+msgstr ""
+
+#. module: spreadsheet_contract_sla_oca
 #: model:ir.model.fields,help:spreadsheet_contract_sla_oca.field_spreadsheet_contract__name
 msgid ""
 "Human-readable label for this contract. Example: 'Acme Cloud Hosting 2026'."

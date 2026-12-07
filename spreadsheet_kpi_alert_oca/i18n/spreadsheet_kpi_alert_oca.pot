@@ -281,6 +281,14 @@ msgid "Greater than (>)"
 msgstr ""
 
 #. module: spreadsheet_kpi_alert_oca
+#: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_res_config_settings__kpi_alert_default_cooldown_hours
+msgid ""
+"How long an alert stays quiet after it has fired, so one bad figure does not"
+" send a message on every refresh. Example: 24 means at most one warning a "
+"day per alert. 0 sends one on every check."
+msgstr ""
+
+#. module: spreadsheet_kpi_alert_oca
 #: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_spreadsheet_kpi_alert__operator
 msgid ""
 "How the cell value is compared to the threshold. Example: 'Less than (<)' "
@@ -610,6 +618,14 @@ msgstr ""
 msgid ""
 "When this alert last sent a notification. The cooldown is counted from this "
 "moment; empty means the alert has never fired."
+msgstr ""
+
+#. module: spreadsheet_kpi_alert_oca
+#: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_res_config_settings__kpi_alert_default_send_email
+msgid ""
+"Whether a new alert also mails its followers, on top of the in-app "
+"notification. Leave it off while you are still tuning thresholds, then turn "
+"it on per alert once the figures are trustworthy."
 msgstr ""
 
 #. module: spreadsheet_kpi_alert_oca

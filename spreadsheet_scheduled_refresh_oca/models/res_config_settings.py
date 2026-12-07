@@ -10,5 +10,10 @@ class ResConfigSettings(models.TransientModel):
     refresh_default_interval_hours = fields.Integer(
         string="Default Refresh Interval (hours)",
         config_parameter="spreadsheet_scheduled_refresh.default_interval_hours",
+        help=(
+            "How often a newly scheduled refresh recomputes its spreadsheet's Odoo "
+            "data. Example: 24 refreshes a report once a night, 1 suits a dashboard "
+            "watched through the day. Each schedule can be set on its own form."
+        ),
         default=24,
     )

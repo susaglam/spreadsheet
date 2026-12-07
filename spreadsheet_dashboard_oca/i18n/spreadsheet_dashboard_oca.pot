@@ -226,6 +226,14 @@ msgid "New dashboard"
 msgstr ""
 
 #. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_to_dashboard__group_ids
+msgid ""
+"Only members of these groups see the dashboard. Keep the default to match "
+"what new dashboards normally allow, or name one group - Sales / "
+"Administrator, say - to keep it inside a single team."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
 #. odoo-python
 #: code:addons/spreadsheet_dashboard_oca/models/spreadsheet_dashboard.py:0
 msgid "Search operation not supported"
@@ -270,6 +278,43 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_spreadsheet_import__dashboard_id
+msgid ""
+"The dashboard this data is added to. Leave it empty to have a new dashboard "
+"created for it instead."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_to_dashboard__name
+msgid ""
+"The name shown on the Dashboards menu. It starts as the spreadsheet's own "
+"name; change it when the dashboard should read differently from the working "
+"file - 'Sales - Monthly' for a spreadsheet called 'sales_wip'."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_to_dashboard__dashboard_group_id
+msgid ""
+"The section the dashboard is filed under in the Dashboards menu, such as "
+"Sales or Purchases. Add one under Dashboards > Configuration > Dashboard "
+"Sections if none fits."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_spreadsheet_import__dashboard_group_id
+msgid ""
+"The section the new dashboard is filed under in the Dashboards menu, such as"
+" Sales or Purchases. Only used when a new dashboard is created."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_to_dashboard__spreadsheet_id
+msgid ""
+"The spreadsheet this dashboard is built from. The dashboard gets a copy of "
+"it, so editing the spreadsheet afterwards does not change the dashboard."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
 #. odoo-python
 #: code:addons/spreadsheet_dashboard_oca/models/spreadsheet_dashboard.py:0
 msgid "The value has to be a boolean"
@@ -281,6 +326,22 @@ msgid "To dashboard"
 msgstr ""
 
 #. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_dashboard__active
+msgid ""
+"Unticked, the dashboard leaves the Dashboards menu for everyone but keeps "
+"its figures and its history. Use it to retire a dashboard you may want back,"
+" instead of deleting it."
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
 #: model:ir.model.fields,field_description:spreadsheet_dashboard_oca.field_spreadsheet_to_dashboard__group_ids
 msgid "User Groups"
+msgstr ""
+
+#. module: spreadsheet_dashboard_oca
+#: model:ir.model.fields,help:spreadsheet_dashboard_oca.field_spreadsheet_dashboard__can_edit
+msgid ""
+"Whether this dashboard may be edited and saved. A dashboard that a module "
+"ships is read-only, because the next update of that module would overwrite "
+"your changes - duplicate it and edit the copy."
 msgstr ""

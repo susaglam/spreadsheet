@@ -395,6 +395,32 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_api_oca
+#: model:ir.model.fields,help:spreadsheet_api_oca.field_res_config_settings__api_token_default_expiry_days
+msgid ""
+"How long a new API token stays valid, counted from the day it is created. "
+"Example: 90 makes a key stop working after three months, so one that leaks "
+"expires on its own. 0 means it never expires - fine for a server you run, "
+"risky for a key you hand out."
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.model.fields,help:spreadsheet_api_oca.field_res_config_settings__api_default_rate_limit
+msgid ""
+"How many requests one API token may make per minute. The budget is per "
+"token, so two integrations never eat into each other's. Example: 60 lets a "
+"dashboard poll once a second. A token can be given its own limit on its form"
+" - this is only what new tokens start with."
+msgstr ""
+
+#. module: spreadsheet_api_oca
+#: model:ir.model.fields,help:spreadsheet_api_oca.field_res_config_settings__api_webhook_retry_max
+msgid ""
+"How many times a failed webhook delivery is tried again before it is given "
+"up and logged. Example: 3 gives the receiver four attempts in all. Set 0 to "
+"deliver once and never retry."
+msgstr ""
+
+#. module: spreadsheet_api_oca
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_res_config_settings__id
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token__id
 #: model:ir.model.fields,field_description:spreadsheet_api_oca.field_spreadsheet_api_token_show__id

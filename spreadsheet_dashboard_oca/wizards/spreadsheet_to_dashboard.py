@@ -17,19 +17,41 @@ class SpreadsheetToDashboard(models.TransientModel):
         store=True,
         readonly=False,
         precompute=True,
+        help=(
+            "The name shown on the Dashboards menu. It starts as the spreadsheet's own "
+            "name; change it when the dashboard should read differently from the "
+            "working file - 'Sales - Monthly' for a spreadsheet called 'sales_wip'."
+        ),
     )
     spreadsheet_id = fields.Many2one(
         "spreadsheet.spreadsheet",
         readonly=True,
         required=True,
+        help=(
+            "The spreadsheet this dashboard is built from. The dashboard gets a copy "
+            "of it, so editing the spreadsheet afterwards does not change the "
+            "dashboard."
+        ),
     )
     dashboard_group_id = fields.Many2one(
-        "spreadsheet.dashboard.group", string="Dashboard Section", required=True
+        "spreadsheet.dashboard.group",
+        string="Dashboard Section",
+        required=True,
+        help=(
+            "The section the dashboard is filed under in the Dashboards menu, such as "
+            "Sales or Purchases. Add one under Dashboards > Configuration > Dashboard "
+            "Sections if none fits."
+        ),
     )
     group_ids = fields.Many2many(
         "res.groups",
         default=lambda self: self._default_group_ids(),
         string="User Groups",
+        help=(
+            "Only members of these groups see the dashboard. Keep the default to match "
+            "what new dashboards normally allow, or name one group - Sales / "
+            "Administrator, say - to keep it inside a single team."
+        ),
     )
 
     def _default_group_ids(self):

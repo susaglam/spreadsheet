@@ -9,8 +9,23 @@ class SpreadsheetDashboard(models.Model):
     _name = "spreadsheet.dashboard"
     _inherit = ("spreadsheet.dashboard", "spreadsheet.abstract")
 
-    active = fields.Boolean(default=True)
-    can_edit = fields.Boolean(compute="_compute_can_edit", search="_search_can_edit")
+    active = fields.Boolean(
+        default=True,
+        help=(
+            "Unticked, the dashboard leaves the Dashboards menu for everyone but keeps "
+            "its figures and its history. Use it to retire a dashboard you may want "
+            "back, instead of deleting it."
+        ),
+    )
+    can_edit = fields.Boolean(
+        compute="_compute_can_edit",
+        search="_search_can_edit",
+        help=(
+            "Whether this dashboard may be edited and saved. A dashboard that a module "
+            "ships is read-only, because the next update of that module would "
+            "overwrite your changes - duplicate it and edit the copy."
+        ),
+    )
 
     def _compute_can_edit(self):
         """We can edit if the record doesn't have XML-ID, or the XML-ID is noupdate=1"""

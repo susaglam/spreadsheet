@@ -7,8 +7,20 @@ from odoo import fields, models
 class SpreadsheetSpreadsheetImport(models.TransientModel):
     _inherit = "spreadsheet.spreadsheet.import"
 
-    dashboard_id = fields.Many2one("spreadsheet.dashboard")
-    dashboard_group_id = fields.Many2one("spreadsheet.dashboard.group")
+    dashboard_id = fields.Many2one(
+        "spreadsheet.dashboard",
+        help=(
+            "The dashboard this data is added to. Leave it empty to have a new "
+            "dashboard created for it instead."
+        ),
+    )
+    dashboard_group_id = fields.Many2one(
+        "spreadsheet.dashboard.group",
+        help=(
+            "The section the new dashboard is filed under in the Dashboards menu, such "
+            "as Sales or Purchases. Only used when a new dashboard is created."
+        ),
+    )
 
     def _create_spreadsheet_dashboard_vals(self):
         return {

@@ -168,6 +168,14 @@ msgid "Hours"
 msgstr ""
 
 #. module: spreadsheet_scheduled_refresh_oca
+#: model:ir.model.fields,help:spreadsheet_scheduled_refresh_oca.field_res_config_settings__refresh_default_interval_hours
+msgid ""
+"How often a newly scheduled refresh recomputes its spreadsheet's Odoo data. "
+"Example: 24 refreshes a report once a night, 1 suits a dashboard watched "
+"through the day. Each schedule can be set on its own form."
+msgstr ""
+
+#. module: spreadsheet_scheduled_refresh_oca
 #: model:ir.model.fields,help:spreadsheet_scheduled_refresh_oca.field_spreadsheet_refresh_schedule__interval_number
 msgid ""
 "How often to refresh, combined with the interval type. Example: 6 with Hours"
