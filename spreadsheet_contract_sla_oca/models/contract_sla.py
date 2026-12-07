@@ -30,7 +30,6 @@ class SpreadsheetContract(models.Model):
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="Partner",
         required=True,
         tracking=True,
         help="Customer or vendor this contract is signed with. "
@@ -86,7 +85,6 @@ class SpreadsheetContract(models.Model):
     )
     responsible_id = fields.Many2one(
         "res.users",
-        string="Responsible",
         default=lambda self: self.env.user,
         tracking=True,
         help="User who owns this contract and receives the renewal reminder "

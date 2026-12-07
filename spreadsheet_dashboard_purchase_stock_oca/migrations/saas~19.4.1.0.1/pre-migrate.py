@@ -60,7 +60,8 @@ def migrate(cr, version):
     try:
         with cr.savepoint():
             _ensure_purchase_section(Environment(cr, SUPERUSER_ID, {}))
-    except Exception:  # noqa: BLE001 - a migration must never abort the upgrade
+    except Exception:
+        # A migration must never abort the upgrade.
         _logger.warning(
             "%s: could not create the 'Purchases' dashboard section. The update "
             "will stop on 'External ID not found: %s.%s'. Fix: update %s first "

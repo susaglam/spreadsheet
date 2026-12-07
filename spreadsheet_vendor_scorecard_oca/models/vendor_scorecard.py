@@ -106,7 +106,8 @@ class VendorScorecard(models.Model):
             try:
                 with self.env.cr.savepoint():
                     self._compute_vendor_scorecard(vendor, period_start, period_end)
-            except Exception:  # noqa: BLE001 - isolate one vendor's failure
+            except Exception:
+                # Isolate one vendor's failure.
                 _logger.warning(
                     "Vendor scorecard skipped for vendor %s (id %s); the other "
                     "vendors are still computed. Fix the cause below and run the "

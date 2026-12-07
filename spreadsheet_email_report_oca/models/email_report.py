@@ -49,7 +49,6 @@ class SpreadsheetEmailReport(models.Model):
     )
     owner_id = fields.Many2one(
         "res.users",
-        string="Owner",
         required=True,
         default=lambda self: self.env.user,
         index=True,

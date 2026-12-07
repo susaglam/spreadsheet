@@ -245,26 +245,33 @@ def migrate(cr, version):
     steps = (
         (
             _sync_name,
-            "could not update the dashboard name and its translations. Users "
-            "may still see the old translated name. Fix: Dashboards > "
-            "Configuration > Dashboards, open 'Purchase Receipts' and set the "
-            "name in each language.",
+            (
+                "could not update the dashboard name and its translations. Users "
+                "may still see the old translated name. Fix: Dashboards > "
+                "Configuration > Dashboards, open 'Purchase Receipts' and set the "
+                "name in each language."
+            ),
         ),
         (
             _sync_section,
-            "could not move the dashboard to the 'Purchases' section. Fix: "
-            "Dashboards > Configuration > Dashboards, open 'Purchase Receipts' "
-            "and set Dashboard Section = Purchases.",
+            (
+                "could not move the dashboard to the 'Purchases' section. Fix: "
+                "Dashboards > Configuration > Dashboards, open 'Purchase Receipts' "
+                "and set Dashboard Section = Purchases."
+            ),
         ),
         (
             _sync_workbook,
-            "could not replace the dashboard workbook. It may show #ERROR. "
-            "Fix: delete the dashboard and update this module to get it back.",
+            (
+                "could not replace the dashboard workbook. It may show #ERROR. "
+                "Fix: delete the dashboard and update this module to get it back."
+            ),
         ),
     )
     for step, failure_hint in steps:
         try:
             with cr.savepoint():
                 step(env, dashboard)
-        except Exception:  # noqa: BLE001 - a migration must never abort the upgrade
+        except Exception:
+            # A migration must never abort the upgrade.
             _logger.warning("%s: %s", MODULE, failure_hint, exc_info=True)

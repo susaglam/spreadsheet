@@ -52,7 +52,8 @@ def migrate(cr, version):
                     MODULE,
                     len(rows),
                 )
-    except Exception:  # noqa: BLE001 - a migration must never abort the upgrade
+    except Exception:
+        # A migration must never abort the upgrade.
         _logger.warning(
             "%s: could not mark the vendor scorecard cron as noupdate; the cron "
             "still works, but a later upgrade may reset admin changes to it. "
