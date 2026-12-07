@@ -26,8 +26,22 @@ class SpreadsheetSpreadsheet(models.Model):
     _inherit = ("spreadsheet.abstract", "mail.thread", "mail.activity.mixin")
     _description = "Spreadsheet"
 
-    filename = fields.Char(compute="_compute_filename")
-    badge_image = fields.Image("Badge Background", max_width=1024, max_height=1024)
+    filename = fields.Char(
+        compute="_compute_filename",
+        help=(
+            "The name the Excel download is saved under, built from the spreadsheet's "
+            "own name. Rename the spreadsheet to change it."
+        ),
+    )
+    badge_image = fields.Image(
+        "Badge Background",
+        max_width=1024,
+        max_height=1024,
+        help=(
+            "Optional picture behind this spreadsheet's card in the gallery, so people "
+            "recognise it at a glance. Leave it empty for the plain card."
+        ),
+    )
     owner_id = fields.Many2one(
         "res.users",
         required=True,
@@ -85,7 +99,13 @@ class SpreadsheetSpreadsheet(models.Model):
     )
 
     spreadsheet_tag_ids = fields.Many2many(
-        string="Tags", comodel_name="spreadsheet.spreadsheet.tag"
+        string="Tags",
+        comodel_name="spreadsheet.spreadsheet.tag",
+        help=(
+            "Tags group spreadsheets so colleagues can find them: Monthly, Board, "
+            "Sales. Manage the list under Spreadsheets > Configuration > Spreadsheets "
+            "Tags."
+        ),
     )
 
     @api.depends("name")

@@ -34,9 +34,21 @@ class SpreadsheetTemplateCategory(models.Model):
         "is displayed.",
     )
     template_ids = fields.One2many(
-        "spreadsheet.template", "category_id", string="Templates"
+        "spreadsheet.template",
+        "category_id",
+        string="Templates",
+        help=(
+            "The templates filed under this category. A template sits in one category "
+            "at a time; move it on the template itself."
+        ),
     )
-    template_count = fields.Integer(compute="_compute_template_count")
+    template_count = fields.Integer(
+        compute="_compute_template_count",
+        help=(
+            "How many templates are filed under this category, shown on its chip in "
+            "the gallery's search panel."
+        ),
+    )
 
     _name_uniq = models.Constraint(
         "unique (name)",

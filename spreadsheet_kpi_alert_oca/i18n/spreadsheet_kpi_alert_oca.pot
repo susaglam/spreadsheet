@@ -289,6 +289,11 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_kpi_alert_oca
+msgid ""
+"How many alerts watch this spreadsheet, shown on the button that opens them."
+msgstr ""
+
+#. module: spreadsheet_kpi_alert_oca
 #: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_spreadsheet_kpi_alert__operator
 msgid ""
 "How the cell value is compared to the threshold. Example: 'Less than (<)' "
@@ -521,6 +526,12 @@ msgid ""
 "Test notification for %(name)s sent to you only. You cannot edit this "
 "spreadsheet, so a test does not post in its discussion or notify the other "
 "users; the alert itself still does when its condition is met."
+msgstr ""
+
+#. module: spreadsheet_kpi_alert_oca
+msgid ""
+"The alerts watching cells of this spreadsheet. Each one has its own "
+"threshold, its own followers and its own quiet time after it fires."
 msgstr ""
 
 #. module: spreadsheet_kpi_alert_oca

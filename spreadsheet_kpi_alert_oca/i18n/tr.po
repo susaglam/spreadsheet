@@ -342,6 +342,12 @@ msgstr ""
 " bir bildirim demektir. 0 her kontrolde bir tane gönderir."
 
 #. module: spreadsheet_kpi_alert_oca
+msgid ""
+"How many alerts watch this spreadsheet, shown on the button that opens them."
+msgstr ""
+"Bu hesap tablosunu kaç uyarının izlediği; onları açan düğmede görünür."
+
+#. module: spreadsheet_kpi_alert_oca
 #: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_spreadsheet_kpi_alert__operator
 msgid ""
 "How the cell value is compared to the threshold. Example: 'Less than (<)' "
@@ -593,6 +599,14 @@ msgstr ""
 "düzenleyemediğiniz için test, e-tablonun sohbet alanına mesaj yazmaz ve "
 "diğer kullanıcılara bildirim göndermez; koşulu sağlandığında uyarının "
 "kendisi bunu yine yapar."
+
+#. module: spreadsheet_kpi_alert_oca
+msgid ""
+"The alerts watching cells of this spreadsheet. Each one has its own "
+"threshold, its own followers and its own quiet time after it fires."
+msgstr ""
+"Bu hesap tablosunun hücrelerini izleyen uyarılar. Her birinin kendi eşiği, "
+"kendi takipçileri ve tetiklendikten sonraki kendi sessiz süresi vardır."
 
 #. module: spreadsheet_kpi_alert_oca
 #: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_spreadsheet_kpi_alert__threshold_value

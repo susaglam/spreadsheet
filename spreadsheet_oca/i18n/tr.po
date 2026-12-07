@@ -406,6 +406,14 @@ msgstr ""
 "gereken aylık satış pivot tablosu için işaretli bırakın."
 
 #. module: spreadsheet_oca
+msgid ""
+"Checked: the inserted formula keeps following new records, so the table "
+"grows by itself and the number below is only the size it starts at."
+msgstr ""
+"İşaretliyse eklenen formül yeni kayıtları izlemeye devam eder; tablo "
+"kendiliğinden büyür ve aşağıdaki sayı yalnızca başlangıç boyudur."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_spreadsheet_oca_revision__client_id
 msgid "Client"
 msgstr "İstemci"
@@ -672,6 +680,14 @@ msgid ""
 msgstr ""
 "Eklenen listenin, liste sıralamasındaki ilk kayıttan başlayarak kaç kayıt "
 "göstereceği. Örnek: en son siparişlerin ilk 20 tanesi için 20."
+
+#. module: spreadsheet_oca
+msgid ""
+"How many rows the inserted table starts with. Example: 10 for a top-ten "
+"list. More rows mean a slower first load."
+msgstr ""
+"Eklenen tablonun kaç satırla başlayacağı. Örnek: ilk on listesi için 10. "
+"Daha çok satır, ilk yüklemeyi yavaşlatır."
 
 #. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_ir_model__id
@@ -976,6 +992,28 @@ msgid "OK"
 msgstr "Tamam"
 
 #. module: spreadsheet_oca
+msgid ""
+"Only members of these groups are offered this mode. Leave it empty to offer "
+"it to everyone who may import."
+msgstr ""
+"Bu kip yalnızca bu grupların üyelerine sunulur. İçe aktarma yetkisi olan "
+"herkese sunmak için boş bırakın."
+
+#. module: spreadsheet_oca
+msgid ""
+"Optional picture behind this spreadsheet's card in the gallery, so people "
+"recognise it at a glance. Leave it empty for the plain card."
+msgstr ""
+"Galeride bu hesap tablosunun kartının arkasında görünecek isteğe bağlı "
+"görsel; insanlar bir bakışta tanısın diye. Düz kart için boş bırakın."
+
+#. module: spreadsheet_oca
+msgid ""
+"Order of this mode in the import dialog; the lowest number is offered first."
+msgstr ""
+"Bu kipin içe aktarma penceresindeki sırası; en küçük sayı ilk sunulur."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_spreadsheet_spreadsheet__owner_id
 msgid "Owner"
 msgstr "Sahibi"
@@ -1192,6 +1230,24 @@ msgid "Tags"
 msgstr "Etiketler"
 
 #. module: spreadsheet_oca
+msgid ""
+"Tags group spreadsheets so colleagues can find them: Monthly, Board, Sales. "
+"Manage the list under Spreadsheets > Configuration > Spreadsheets Tags."
+msgstr ""
+"Etiketler, hesap tablolarını meslektaşlarınızın bulabileceği biçimde "
+"gruplar: Aylık, Yönetim, Satış. Listeyi Hesap Tabloları > Yapılandırma > "
+"Hesap Tablosu Etiketleri altından yönetin."
+
+#. module: spreadsheet_oca
+msgid ""
+"Technical key the import code branches on. Changing it on a mode that came "
+"with the module breaks the import: add a mode instead of renaming one."
+msgstr ""
+"İçe aktarma kodunun dallandığı teknik anahtar. Modülle birlikte gelen bir "
+"kipte bunu değiştirmek içe aktarmayı bozar: ad değiştirmek yerine yeni bir "
+"kip ekleyin."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_abstract__spreadsheet_revision_ids
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet__spreadsheet_revision_ids
 msgid ""
@@ -1283,6 +1339,14 @@ msgstr ""
 "ekleyin."
 
 #. module: spreadsheet_oca
+msgid ""
+"The label on the tag chip. Keep it short: it has to fit on a card next to "
+"the others."
+msgstr ""
+"Etiket çipinde görünen metin. Kısa tutun: kartta diğerlerinin yanına sığması"
+" gerekiyor."
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet/bundle/chart_panels.esm.js:0
 msgid ""
@@ -1295,6 +1359,23 @@ msgstr ""
 "ya da grafiği grafik görünümünden yeniden ekleyin."
 
 #. module: spreadsheet_oca
+msgid ""
+"The name people see in the list and on the breadcrumb, and the file name the"
+" Excel export is saved under. Keep it short and specific: \"Sales 2026\" "
+"rather than \"copy of sheet (3)\"."
+msgstr ""
+"Listede ve kırıntı yolunda görünen ad; aynı zamanda Excel çıktısının dosya "
+"adı. Kısa ve belirli tutun: \"copy of sheet (3)\" değil \"Satış 2026\" gibi."
+
+#. module: spreadsheet_oca
+msgid ""
+"The name the Excel download is saved under, built from the spreadsheet's own"
+" name. Rename the spreadsheet to change it."
+msgstr ""
+"Excel indirmesinin kaydedileceği ad; hesap tablosunun kendi adından "
+"türetilir. Değiştirmek için hesap tablosunu yeniden adlandırın."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet__owner_id
 msgid ""
 "The user who owns this spreadsheet. The owner can always open, edit, share "
@@ -1303,6 +1384,17 @@ msgstr ""
 "Bu hesap tablosunun sahibi olan kullanıcı. Sahibi, Hesap Tablosu "
 "yöneticileri gibi tabloyu her zaman açabilir, düzenleyebilir, paylaşabilir "
 "ve silebilir."
+
+#. module: spreadsheet_oca
+msgid ""
+"The workbook itself, as the file the editor reads and writes. Uploading one "
+"here replaces the contents; every save from the editor rewrites it, so an "
+"edit made by hand is lost at the next save. Open the spreadsheet instead."
+msgstr ""
+"Düzenleyicinin okuyup yazdığı dosya olarak çalışma kitabının kendisi. Buraya"
+" bir dosya yüklemek içeriği değiştirir; düzenleyici her kaydettiğinde "
+"dosyayı yeniden yazdığı için elle yapılan bir değişiklik sonraki kayıtta "
+"kaybolur. Bunun yerine hesap tablosunu açın."
 
 #. module: spreadsheet_oca
 #. odoo-javascript
@@ -1372,6 +1464,16 @@ msgid "Unnamed"
 msgstr "Adsız"
 
 #. module: spreadsheet_oca
+msgid ""
+"Unticked, it leaves the list for everyone but keeps its contents, its edit "
+"history and the people it is shared with. Use it instead of deleting "
+"something you may still need."
+msgstr ""
+"İşaret kaldırıldığında herkes için listeden çıkar ama içeriği, düzenleme "
+"geçmişi ve paylaşıldığı kişiler korunur. Hâlâ ihtiyaç duyabileceğiniz bir "
+"şeyi silmek yerine bunu kullanın."
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet_tree/spreadsheet_tree_view.xml:0
 msgid "Upload"
@@ -1409,6 +1511,12 @@ msgstr ""
 "Bu hesap tablosunu salt okunur modda açabilen kullanıcılar. Bu "
 "kullanıcıların ayrıca Hesap Tabloları erişimine (Kullanıcı veya Yönetici) "
 "ihtiyacı vardır."
+
+#. module: spreadsheet_oca
+msgid ""
+"What this mode is called in the import dialog, in the user's own language."
+msgstr ""
+"Bu kipin içe aktarma penceresinde, kullanıcının kendi dilinde görünen adı."
 
 #. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet_import__mode_id

@@ -344,6 +344,13 @@ msgstr ""
 "bei jeder Prüfung eine."
 
 #. module: spreadsheet_kpi_alert_oca
+msgid ""
+"How many alerts watch this spreadsheet, shown on the button that opens them."
+msgstr ""
+"Wie viele Warnungen diese Tabelle beobachten, angezeigt auf der "
+"Schaltfläche, die sie öffnet."
+
+#. module: spreadsheet_kpi_alert_oca
 #: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_spreadsheet_kpi_alert__operator
 msgid ""
 "How the cell value is compared to the threshold. Example: 'Less than (<)' "
@@ -596,6 +603,14 @@ msgstr ""
 "Tabelle nicht bearbeiten, daher schreibt ein Test nichts in ihre Diskussion "
 "und benachrichtigt die anderen Benutzer nicht; der Alarm selbst tut dies "
 "weiterhin, sobald seine Bedingung erfüllt ist."
+
+#. module: spreadsheet_kpi_alert_oca
+msgid ""
+"The alerts watching cells of this spreadsheet. Each one has its own "
+"threshold, its own followers and its own quiet time after it fires."
+msgstr ""
+"Die Warnungen, die Zellen dieser Tabelle beobachten. Jede hat ihre eigene "
+"Schwelle, ihre eigenen Follower und ihre eigene Ruhezeit nach dem Auslösen."
 
 #. module: spreadsheet_kpi_alert_oca
 #: model:ir.model.fields,help:spreadsheet_kpi_alert_oca.field_spreadsheet_kpi_alert__threshold_value

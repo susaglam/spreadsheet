@@ -408,6 +408,14 @@ msgstr ""
 "anzeigen soll."
 
 #. module: spreadsheet_oca
+msgid ""
+"Checked: the inserted formula keeps following new records, so the table "
+"grows by itself and the number below is only the size it starts at."
+msgstr ""
+"Angehakt: die eingefügte Formel folgt weiter neuen Datensätzen, die Tabelle "
+"wächst also von selbst und die Zahl unten ist nur die Startgröße."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_spreadsheet_oca_revision__client_id
 msgid "Client"
 msgstr "Client"
@@ -674,6 +682,14 @@ msgid ""
 msgstr ""
 "Wie viele Datensätze die eingefügte Liste anzeigt, beginnend mit dem ersten "
 "in der Listenreihenfolge. Beispiel: 20 für die Top 20 der neuesten Aufträge."
+
+#. module: spreadsheet_oca
+msgid ""
+"How many rows the inserted table starts with. Example: 10 for a top-ten "
+"list. More rows mean a slower first load."
+msgstr ""
+"Mit wie vielen Zeilen die eingefügte Tabelle beginnt. Beispiel: 10 für eine "
+"Top-Ten-Liste. Mehr Zeilen bedeuten ein langsameres erstes Laden."
 
 #. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_ir_model__id
@@ -979,6 +995,29 @@ msgid "OK"
 msgstr "OK"
 
 #. module: spreadsheet_oca
+msgid ""
+"Only members of these groups are offered this mode. Leave it empty to offer "
+"it to everyone who may import."
+msgstr ""
+"Nur Mitgliedern dieser Gruppen wird dieser Modus angeboten. Leer lassen, um "
+"ihn allen anzubieten, die importieren dürfen."
+
+#. module: spreadsheet_oca
+msgid ""
+"Optional picture behind this spreadsheet's card in the gallery, so people "
+"recognise it at a glance. Leave it empty for the plain card."
+msgstr ""
+"Optionales Bild hinter der Karte dieser Tabelle in der Galerie, damit man "
+"sie auf einen Blick erkennt. Leer lassen für die einfache Karte."
+
+#. module: spreadsheet_oca
+msgid ""
+"Order of this mode in the import dialog; the lowest number is offered first."
+msgstr ""
+"Reihenfolge dieses Modus im Importdialog; die kleinste Zahl wird zuerst "
+"angeboten."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_spreadsheet_spreadsheet__owner_id
 msgid "Owner"
 msgstr "Eigentümer"
@@ -1195,6 +1234,24 @@ msgid "Tags"
 msgstr "Schlagwörter"
 
 #. module: spreadsheet_oca
+msgid ""
+"Tags group spreadsheets so colleagues can find them: Monthly, Board, Sales. "
+"Manage the list under Spreadsheets > Configuration > Spreadsheets Tags."
+msgstr ""
+"Tags gruppieren Tabellen, damit Kollegen sie wiederfinden: Monatlich, "
+"Vorstand, Verkauf. Die Liste pflegen Sie unter Tabellen > Konfiguration > "
+"Tabellen-Tags."
+
+#. module: spreadsheet_oca
+msgid ""
+"Technical key the import code branches on. Changing it on a mode that came "
+"with the module breaks the import: add a mode instead of renaming one."
+msgstr ""
+"Technischer Schlüssel, nach dem der Importcode verzweigt. Ihn bei einem mit "
+"dem Modul gelieferten Modus zu ändern bricht den Import: fügen Sie lieber "
+"einen Modus hinzu, statt einen umzubenennen."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_abstract__spreadsheet_revision_ids
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet__spreadsheet_revision_ids
 msgid ""
@@ -1288,6 +1345,14 @@ msgstr ""
 "Bild gelöscht wurde, fügen Sie es erneut ein."
 
 #. module: spreadsheet_oca
+msgid ""
+"The label on the tag chip. Keep it short: it has to fit on a card next to "
+"the others."
+msgstr ""
+"Die Beschriftung auf dem Tag-Chip. Kurz halten: sie muss auf einer Karte "
+"neben den anderen Platz haben."
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet/bundle/chart_panels.esm.js:0
 msgid ""
@@ -1301,6 +1366,24 @@ msgstr ""
 "erneut aus seiner Grafikansicht ein."
 
 #. module: spreadsheet_oca
+msgid ""
+"The name people see in the list and on the breadcrumb, and the file name the"
+" Excel export is saved under. Keep it short and specific: \"Sales 2026\" "
+"rather than \"copy of sheet (3)\"."
+msgstr ""
+"Der Name, den man in der Liste und im Brotkrumenpfad sieht, und zugleich der"
+" Dateiname des Excel-Exports. Kurz und konkret halten: \"Verkauf 2026\" "
+"statt \"Kopie von Blatt (3)\"."
+
+#. module: spreadsheet_oca
+msgid ""
+"The name the Excel download is saved under, built from the spreadsheet's own"
+" name. Rename the spreadsheet to change it."
+msgstr ""
+"Der Name, unter dem der Excel-Download gespeichert wird, abgeleitet vom "
+"Namen der Tabelle selbst. Zum Ändern die Tabelle umbenennen."
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet__owner_id
 msgid ""
 "The user who owns this spreadsheet. The owner can always open, edit, share "
@@ -1308,6 +1391,17 @@ msgid ""
 msgstr ""
 "Der Benutzer, dem diese Tabelle gehört. Der Eigentümer kann sie jederzeit "
 "öffnen, bearbeiten, teilen und löschen, ebenso wie Tabellen-Manager."
+
+#. module: spreadsheet_oca
+msgid ""
+"The workbook itself, as the file the editor reads and writes. Uploading one "
+"here replaces the contents; every save from the editor rewrites it, so an "
+"edit made by hand is lost at the next save. Open the spreadsheet instead."
+msgstr ""
+"Die Arbeitsmappe selbst, als die Datei, die der Editor liest und schreibt. "
+"Eine Datei hier hochzuladen ersetzt den Inhalt; jedes Speichern im Editor "
+"schreibt sie neu, eine von Hand gemachte Änderung ist beim nächsten "
+"Speichern also weg. Öffnen Sie stattdessen die Tabelle."
 
 #. module: spreadsheet_oca
 #. odoo-javascript
@@ -1378,6 +1472,16 @@ msgid "Unnamed"
 msgstr "Unbenannt"
 
 #. module: spreadsheet_oca
+msgid ""
+"Unticked, it leaves the list for everyone but keeps its contents, its edit "
+"history and the people it is shared with. Use it instead of deleting "
+"something you may still need."
+msgstr ""
+"Nicht angehakt verschwindet es für alle aus der Liste, behält aber seinen "
+"Inhalt, seine Bearbeitungshistorie und die Personen, mit denen es geteilt "
+"ist. Nutzen Sie das, statt etwas zu löschen, das Sie noch brauchen könnten."
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet_tree/spreadsheet_tree_view.xml:0
 msgid "Upload"
@@ -1414,6 +1518,11 @@ msgid ""
 msgstr ""
 "Benutzer, die diese Tabelle schreibgeschützt öffnen können. Sie benötigen "
 "außerdem Zugriff auf Tabellen (Benutzer oder Manager)."
+
+#. module: spreadsheet_oca
+msgid ""
+"What this mode is called in the import dialog, in the user's own language."
+msgstr "Wie dieser Modus im Importdialog heißt, in der Sprache des Benutzers."
 
 #. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet_import__mode_id

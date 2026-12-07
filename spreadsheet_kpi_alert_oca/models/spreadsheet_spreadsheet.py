@@ -11,10 +11,18 @@ class SpreadsheetSpreadsheet(models.Model):
         "spreadsheet.kpi.alert",
         "spreadsheet_id",
         string="KPI Alerts",
+        help=(
+            "The alerts watching cells of this spreadsheet. Each one has its own "
+            "threshold, its own followers and its own quiet time after it fires."
+        ),
     )
     kpi_alert_count = fields.Integer(
         compute="_compute_kpi_alert_count",
         string="KPI Alert Count",
+        help=(
+            "How many alerts watch this spreadsheet, shown on the button that opens "
+            "them."
+        ),
     )
 
     @api.depends("kpi_alert_ids")

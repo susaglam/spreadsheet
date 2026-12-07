@@ -23,13 +23,33 @@ class SpreadsheetAbstract(models.AbstractModel):
     _description = "Spreadsheet abstract for inheritance"
     _inherit = ("bus.listener.mixin",)
 
-    name = fields.Char(required=True)
-    active = fields.Boolean(default=True)
+    name = fields.Char(
+        required=True,
+        help=(
+            "The name people see in the list and on the breadcrumb, and the file name "
+            'the Excel export is saved under. Keep it short and specific: "Sales 2026" '
+            'rather than "copy of sheet (3)".'
+        ),
+    )
+    active = fields.Boolean(
+        default=True,
+        help=(
+            "Unticked, it leaves the list for everyone but keeps its contents, its "
+            "edit history and the people it is shared with. Use it instead of deleting "
+            "something you may still need."
+        ),
+    )
     spreadsheet_binary_data = fields.Binary(
         string="Spreadsheet file",
         default=lambda self: base64.b64encode(
             self._empty_spreadsheet_data_bin()
         ).decode(),
+        help=(
+            "The workbook itself, as the file the editor reads and writes. Uploading "
+            "one here replaces the contents; every save from the editor rewrites it, "
+            "so an edit made by hand is lost at the next save. Open the spreadsheet "
+            "instead."
+        ),
     )
     spreadsheet_raw = fields.Serialized(
         inverse="_inverse_spreadsheet_raw", compute="_compute_spreadsheet_raw"

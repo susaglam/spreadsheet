@@ -13,7 +13,14 @@ class SpreadsheetSpreadsheetTags(models.Model):
     def _get_default_color(self):
         return randint(1, 11)
 
-    name = fields.Char(required=True, translate=True)
+    name = fields.Char(
+        required=True,
+        translate=True,
+        help=(
+            "The label on the tag chip. Keep it short: it has to fit on a card next to "
+            "the others."
+        ),
+    )
     color = fields.Integer(
         default=lambda self: self._get_default_color(),
         help="Transparent tags are not visible in the kanban view",

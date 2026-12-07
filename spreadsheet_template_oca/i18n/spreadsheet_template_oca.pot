@@ -222,6 +222,12 @@ msgid ""
 msgstr ""
 
 #. module: spreadsheet_template_oca
+msgid ""
+"How many templates are filed under this category, shown on its chip in the "
+"gallery's search panel."
+msgstr ""
+
+#. module: spreadsheet_template_oca
 #: model:ir.model.fields,field_description:spreadsheet_template_oca.field_spreadsheet_from_template__id
 #: model:ir.model.fields,field_description:spreadsheet_template_oca.field_spreadsheet_template__id
 #: model:ir.model.fields,field_description:spreadsheet_template_oca.field_spreadsheet_template_category__id
@@ -436,6 +442,12 @@ msgstr ""
 #. module: spreadsheet_template_oca
 #: model:ir.model.fields,help:spreadsheet_template_oca.field_spreadsheet_from_template__template_id
 msgid "The template whose contents will be copied into the new spreadsheet."
+msgstr ""
+
+#. module: spreadsheet_template_oca
+msgid ""
+"The templates filed under this category. A template sits in one category at "
+"a time; move it on the template itself."
 msgstr ""
 
 #. module: spreadsheet_template_oca

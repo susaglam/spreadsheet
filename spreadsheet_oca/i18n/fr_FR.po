@@ -402,6 +402,12 @@ msgstr ""
 "afficher automatiquement les nouveaux vendeurs."
 
 #. module: spreadsheet_oca
+msgid ""
+"Checked: the inserted formula keeps following new records, so the table "
+"grows by itself and the number below is only the size it starts at."
+msgstr ""
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_spreadsheet_oca_revision__client_id
 msgid "Client"
 msgstr "Client"
@@ -674,6 +680,12 @@ msgstr ""
 "Nombre d'enregistrements affichés par la liste insérée, à partir du premier "
 "dans l'ordre de la liste. Exemple : 20 pour un top 20 des dernières "
 "commandes."
+
+#. module: spreadsheet_oca
+msgid ""
+"How many rows the inserted table starts with. Example: 10 for a top-ten "
+"list. More rows mean a slower first load."
+msgstr ""
 
 #. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_ir_model__id
@@ -980,6 +992,23 @@ msgid "OK"
 msgstr "OK"
 
 #. module: spreadsheet_oca
+msgid ""
+"Only members of these groups are offered this mode. Leave it empty to offer "
+"it to everyone who may import."
+msgstr ""
+
+#. module: spreadsheet_oca
+msgid ""
+"Optional picture behind this spreadsheet's card in the gallery, so people "
+"recognise it at a glance. Leave it empty for the plain card."
+msgstr ""
+
+#. module: spreadsheet_oca
+msgid ""
+"Order of this mode in the import dialog; the lowest number is offered first."
+msgstr ""
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,field_description:spreadsheet_oca.field_spreadsheet_spreadsheet__owner_id
 msgid "Owner"
 msgstr "Propriétaire"
@@ -1196,6 +1225,18 @@ msgid "Tags"
 msgstr "Étiquettes"
 
 #. module: spreadsheet_oca
+msgid ""
+"Tags group spreadsheets so colleagues can find them: Monthly, Board, Sales. "
+"Manage the list under Spreadsheets > Configuration > Spreadsheets Tags."
+msgstr ""
+
+#. module: spreadsheet_oca
+msgid ""
+"Technical key the import code branches on. Changing it on a mode that came "
+"with the module breaks the import: add a mode instead of renaming one."
+msgstr ""
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_abstract__spreadsheet_revision_ids
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet__spreadsheet_revision_ids
 msgid ""
@@ -1289,6 +1330,12 @@ msgstr ""
 "supprimée, insérez-la à nouveau."
 
 #. module: spreadsheet_oca
+msgid ""
+"The label on the tag chip. Keep it short: it has to fit on a card next to "
+"the others."
+msgstr ""
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet/bundle/chart_panels.esm.js:0
 msgid ""
@@ -1302,6 +1349,19 @@ msgstr ""
 "graphique."
 
 #. module: spreadsheet_oca
+msgid ""
+"The name people see in the list and on the breadcrumb, and the file name the"
+" Excel export is saved under. Keep it short and specific: \"Sales 2026\" "
+"rather than \"copy of sheet (3)\"."
+msgstr ""
+
+#. module: spreadsheet_oca
+msgid ""
+"The name the Excel download is saved under, built from the spreadsheet's own"
+" name. Rename the spreadsheet to change it."
+msgstr ""
+
+#. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet__owner_id
 msgid ""
 "The user who owns this spreadsheet. The owner can always open, edit, share "
@@ -1310,6 +1370,13 @@ msgstr ""
 "L'utilisateur propriétaire de cette feuille de calcul. Le propriétaire peut "
 "toujours l'ouvrir, la modifier, la partager et la supprimer, tout comme les "
 "gestionnaires des Feuilles de calcul."
+
+#. module: spreadsheet_oca
+msgid ""
+"The workbook itself, as the file the editor reads and writes. Uploading one "
+"here replaces the contents; every save from the editor rewrites it, so an "
+"edit made by hand is lost at the next save. Open the spreadsheet instead."
+msgstr ""
 
 #. module: spreadsheet_oca
 #. odoo-javascript
@@ -1377,6 +1444,13 @@ msgid "Unnamed"
 msgstr "Sans nom"
 
 #. module: spreadsheet_oca
+msgid ""
+"Unticked, it leaves the list for everyone but keeps its contents, its edit "
+"history and the people it is shared with. Use it instead of deleting "
+"something you may still need."
+msgstr ""
+
+#. module: spreadsheet_oca
 #. odoo-javascript
 #: code:addons/spreadsheet_oca/static/src/spreadsheet_tree/spreadsheet_tree_view.xml:0
 msgid "Upload"
@@ -1414,6 +1488,11 @@ msgstr ""
 "Utilisateurs qui peuvent ouvrir cette feuille de calcul en lecture seule. "
 "Ils ont aussi besoin d'un accès Feuilles de calcul (Utilisateur ou "
 "Gestionnaire)."
+
+#. module: spreadsheet_oca
+msgid ""
+"What this mode is called in the import dialog, in the user's own language."
+msgstr ""
 
 #. module: spreadsheet_oca
 #: model:ir.model.fields,help:spreadsheet_oca.field_spreadsheet_spreadsheet_import__mode_id
