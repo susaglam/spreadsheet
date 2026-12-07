@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet Dashboard Oca",
     "summary": "Use OCA Spreadsheets on dashboards configuration",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "license": "AGPL-3",
     "author": "CreuBlanca,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

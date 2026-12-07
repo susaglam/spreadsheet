@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet Contract & SLA Tracker OCA",
     "summary": "Contract renewal calendar and SLA compliance tracking in spreadsheets",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

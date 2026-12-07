@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet REST API OCA",
     "summary": "REST API for spreadsheets — enable Power BI, Google Sheets, webhooks",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",
