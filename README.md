@@ -14,11 +14,19 @@ spreadsheet
 
 ## This fork
 
-The `20.0` branch of this fork holds only the modules already ported to Odoo 20.0;
-the rest wait on `saas-19.4` until their port lands. The fork is checked out at
+All 30 modules are ported to Odoo 20.0 on the `20.0` branch; `saas-19.4` is the
+archive of the line they came from. The fork is checked out at
 `E:/odoo-modules/spreadsheet` and is mounted into the local Odoo 20.0 test server at
 `/mnt/ss`, where each module is proven with an install plus its tests and tours before
 it is committed. Translations (nl, tr, de) ship in the same commit as the strings.
+
+We do not send changes upstream to OCA, so this branch is not a migration queue:
+when OCA has something we lack we take it (the vendors workbook of
+`spreadsheet_dashboard_purchase_oca` came from their 20.0 branch), and the OCA
+tooling is kept only because it is our own quality gate. Run that gate on Linux:
+`pre-commit run --all-files` under WSL exits 0, while on Windows
+`oca-gen-addon-readme` rewrites `README.rst` with CRLF on every run and
+`mixed-line-ending` keeps turning it back.
 
 <!-- /!\ do not modify below this line -->
 
