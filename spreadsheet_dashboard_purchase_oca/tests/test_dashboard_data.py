@@ -3,12 +3,18 @@
 
 from odoo.tests import new_test_user, tagged
 
+from odoo.addons.spreadsheet_dashboard_oca.tests.common import DashboardContract
+
 from .common import PURCHASES_SECTION_XMLID, DashboardDataCase
 
 
 @tagged("post_install", "-at_install")
-class TestVendorsDashboardData(DashboardDataCase):
-    """The shipped "Vendors" dashboard (OCA 19.0 export) works on saas-19.4."""
+class TestVendorsDashboardData(DashboardContract, DashboardDataCase):
+    """The "Vendors" dashboard OCA ships on its 20.0 branch.
+
+    The workbook checks come from DashboardContract; what is here is what only
+    this dashboard can assert - its section, its models and who may read it.
+    """
 
     DASHBOARD_XMLID = "spreadsheet_dashboard_purchase_oca.spreadsheet_dashboard_vendors"
 
@@ -22,15 +28,8 @@ class TestVendorsDashboardData(DashboardDataCase):
             self.dashboard.main_data_model_ids,
         )
 
-    def test_workbook_matches_registry(self):
-        self.assert_workbook_matches_registry()
+    def test_workbook_reads_the_expected_models(self):
         self.assertEqual(self._models_used(), {"purchase.report", "purchase.order"})
-
-    def test_core_validator_accepts_workbook(self):
-        self.assert_core_validator_accepts_workbook()
-
-    def test_data_sources_load(self):
-        self.assert_data_sources_load()
 
     def test_dashboard_audience_reads_every_data_source(self):
         """A user of the dashboard's access group sees it and all its data."""
