@@ -137,10 +137,40 @@ repos:
     hooks:
       - id: pylint_odoo
         name: pylint with optional checks
+        # tools/ holds standalone command-line checkers, not addon code: they
+        # print their report, which W8116 forbids inside a module.
+        exclude: ^tools/
         args:
           - --rcfile=.pylintrc
           - --exit-zero
         verbose: true
       - id: pylint_odoo
+        exclude: ^tools/
         args:
           - --rcfile=.pylintrc-mandatory
+  # Our own checks. They need no database, which is the point: the live versions
+  # (the dashboard contract test, an install) need 17 modules and a server, so
+  # they cannot run on a commit, and the three classes below all leave the test
+  # suite green while showing the user wrong figures.
+  - repo: local
+    hooks:
+      - id: check-workbooks
+        name: Dashboard workbooks are readable and not stale
+        entry: tools/check_workbooks.py
+        # 37 is what the eleven dashboards still exported at the Odoo 15.4 data
+        # revision need today (plan odoo-20 T2.14.8 re-exports them); tighten to
+        # the script's own default of 10 once that is done.
+        args: [--max-steps=37]
+        # language: script, not system: the interpreter comes from the
+        # shebang, so the hook works where python is python3 (Linux, where
+        # this gate has to run) and where it is python (Windows).
+        language: script
+        pass_filenames: false
+        files: ^spreadsheet_.*/(data/files/.*\.json|tests/common\.py)$
+      - id: check-against-core
+        name: Models, fields and JS imports exist in Odoo 20
+        entry: tools/check_against_core.py
+        language: script
+        pass_filenames: false
+        # Skips itself with a notice when ODOO20_SRC is not a checkout.
+        files: ^(spreadsheet_.*/(data/files/.*\.json|static/.*\.js)|tools/check_against_core\.py)$
