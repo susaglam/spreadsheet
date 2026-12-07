@@ -65,6 +65,10 @@ Contributors
   - Pedro M. Baeza
   - Pilar Vargas
 
+- `Ledo Enterprises <https://github.com/ledoent>`__:
+
+  - Don Kendall dkendall@ledoweb.com
+
 Maintainers
 -----------
 
