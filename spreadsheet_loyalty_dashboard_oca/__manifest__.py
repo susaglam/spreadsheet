@@ -5,7 +5,7 @@
     "name": "Spreadsheet Loyalty Dashboard",
     "summary": "Pre-built loyalty program analytics dashboard",
     "category": "Hidden",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

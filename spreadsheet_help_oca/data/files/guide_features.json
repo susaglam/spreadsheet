@@ -1,21 +1,11 @@
 {
-  "version": "19.3.10",
+  "version": "19.5.1",
   "sheets": [
     {
       "id": "sh1",
       "name": "Features",
       "colNumber": 8,
       "rowNumber": 30,
-      "rows": {},
-      "cols": {
-        "0": {
-          "size": 500
-        },
-        "1": {
-          "size": 200
-        }
-      },
-      "merges": [],
       "cells": {
         "A1": "✨ SPREADSHEET OCA — FEATURES GUIDE",
         "A3": "1) In the File menu:",
@@ -64,12 +54,22 @@
       },
       "formats": {},
       "borders": {},
+      "cols": {
+        "0": {
+          "size": 500
+        },
+        "1": {
+          "size": 200
+        }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

@@ -1,101 +1,200 @@
 {
-  "version": 12,
+  "version": "19.5.1",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 9,
       "rowNumber": 70,
-      "rows": {"6": {"size": 40}, "18": {"size": 40}, "30": {"size": 40}},
+      "cells": {
+        "A7": "[Recent Quotations](odoo://view/{\"viewType\":\"list\",\"action\":{\"domain\":[[\"state\",\"in\",[\"draft\",\"sent\"]]],\"context\":{},\"modelName\":\"sale.order\",\"views\":[[false,\"list\"],[false,\"form\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Recent Quotations\"})",
+        "A8": "=_t(\"Quotation\")",
+        "B8": "=_t(\"Customer\")",
+        "C8": "=_t(\"Salesperson\")",
+        "D8": "=_t(\"Date\")",
+        "E8": "=_t(\"Amount\")",
+        "A9": "=ODOO.LIST.VALUE(1,1,\"name\")",
+        "B9": "=ODOO.LIST.VALUE(1,1,\"partner_id\")",
+        "C9": "=ODOO.LIST.VALUE(1,1,\"user_id\")",
+        "D9": "=ODOO.LIST.VALUE(1,1,\"date_order\")",
+        "E9": "=ODOO.LIST.VALUE(1,1,\"amount_total\")",
+        "A10": "=ODOO.LIST.VALUE(1,2,\"name\")",
+        "B10": "=ODOO.LIST.VALUE(1,2,\"partner_id\")",
+        "C10": "=ODOO.LIST.VALUE(1,2,\"user_id\")",
+        "D10": "=ODOO.LIST.VALUE(1,2,\"date_order\")",
+        "E10": "=ODOO.LIST.VALUE(1,2,\"amount_total\")",
+        "A11": "=ODOO.LIST.VALUE(1,3,\"name\")",
+        "B11": "=ODOO.LIST.VALUE(1,3,\"partner_id\")",
+        "C11": "=ODOO.LIST.VALUE(1,3,\"user_id\")",
+        "D11": "=ODOO.LIST.VALUE(1,3,\"date_order\")",
+        "E11": "=ODOO.LIST.VALUE(1,3,\"amount_total\")",
+        "A12": "=ODOO.LIST.VALUE(1,4,\"name\")",
+        "B12": "=ODOO.LIST.VALUE(1,4,\"partner_id\")",
+        "C12": "=ODOO.LIST.VALUE(1,4,\"user_id\")",
+        "D12": "=ODOO.LIST.VALUE(1,4,\"date_order\")",
+        "E12": "=ODOO.LIST.VALUE(1,4,\"amount_total\")",
+        "A13": "=ODOO.LIST.VALUE(1,5,\"name\")",
+        "B13": "=ODOO.LIST.VALUE(1,5,\"partner_id\")",
+        "C13": "=ODOO.LIST.VALUE(1,5,\"user_id\")",
+        "D13": "=ODOO.LIST.VALUE(1,5,\"date_order\")",
+        "E13": "=ODOO.LIST.VALUE(1,5,\"amount_total\")",
+        "A19": "[Confirmed Orders](odoo://view/{\"viewType\":\"list\",\"action\":{\"domain\":[[\"state\",\"in\",[\"sale\",\"done\"]]],\"context\":{},\"modelName\":\"sale.order\",\"views\":[[false,\"list\"],[false,\"form\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Confirmed Orders\"})",
+        "A20": "=_t(\"Order\")",
+        "B20": "=_t(\"Customer\")",
+        "C20": "=_t(\"Salesperson\")",
+        "D20": "=_t(\"Date\")",
+        "E20": "=_t(\"Amount\")",
+        "A21": "=ODOO.LIST.VALUE(2,1,\"name\")",
+        "B21": "=ODOO.LIST.VALUE(2,1,\"partner_id\")",
+        "C21": "=ODOO.LIST.VALUE(2,1,\"user_id\")",
+        "D21": "=ODOO.LIST.VALUE(2,1,\"date_order\")",
+        "E21": "=ODOO.LIST.VALUE(2,1,\"amount_total\")",
+        "A22": "=ODOO.LIST.VALUE(2,2,\"name\")",
+        "B22": "=ODOO.LIST.VALUE(2,2,\"partner_id\")",
+        "C22": "=ODOO.LIST.VALUE(2,2,\"user_id\")",
+        "D22": "=ODOO.LIST.VALUE(2,2,\"date_order\")",
+        "E22": "=ODOO.LIST.VALUE(2,2,\"amount_total\")",
+        "A23": "=ODOO.LIST.VALUE(2,3,\"name\")",
+        "B23": "=ODOO.LIST.VALUE(2,3,\"partner_id\")",
+        "C23": "=ODOO.LIST.VALUE(2,3,\"user_id\")",
+        "D23": "=ODOO.LIST.VALUE(2,3,\"date_order\")",
+        "E23": "=ODOO.LIST.VALUE(2,3,\"amount_total\")",
+        "A24": "=ODOO.LIST.VALUE(2,4,\"name\")",
+        "B24": "=ODOO.LIST.VALUE(2,4,\"partner_id\")",
+        "C24": "=ODOO.LIST.VALUE(2,4,\"user_id\")",
+        "D24": "=ODOO.LIST.VALUE(2,4,\"date_order\")",
+        "E24": "=ODOO.LIST.VALUE(2,4,\"amount_total\")",
+        "A25": "=ODOO.LIST.VALUE(2,5,\"name\")",
+        "B25": "=ODOO.LIST.VALUE(2,5,\"partner_id\")",
+        "C25": "=ODOO.LIST.VALUE(2,5,\"user_id\")",
+        "D25": "=ODOO.LIST.VALUE(2,5,\"date_order\")",
+        "E25": "=ODOO.LIST.VALUE(2,5,\"amount_total\")"
+      },
+      "styles": {
+        "A7": 1,
+        "A8": 2,
+        "B8": 2,
+        "C8": 2,
+        "D8": 2,
+        "E8": 2,
+        "A9": 3,
+        "B9": 3,
+        "C9": 3,
+        "D9": 3,
+        "E9": 3,
+        "A10": 4,
+        "B10": 4,
+        "C10": 4,
+        "D10": 4,
+        "E10": 4,
+        "A11": 3,
+        "B11": 3,
+        "C11": 3,
+        "D11": 3,
+        "E11": 3,
+        "A12": 4,
+        "B12": 4,
+        "C12": 4,
+        "D12": 4,
+        "E12": 4,
+        "A13": 3,
+        "B13": 3,
+        "C13": 3,
+        "D13": 3,
+        "E13": 3,
+        "A19": 1,
+        "A20": 2,
+        "B20": 2,
+        "C20": 2,
+        "D20": 2,
+        "E20": 2,
+        "A21": 3,
+        "B21": 3,
+        "C21": 3,
+        "D21": 3,
+        "E21": 3,
+        "A22": 4,
+        "B22": 4,
+        "C22": 4,
+        "D22": 4,
+        "E22": 4,
+        "A23": 3,
+        "B23": 3,
+        "C23": 3,
+        "D23": 3,
+        "E23": 3,
+        "A24": 4,
+        "B24": 4,
+        "C24": 4,
+        "D24": 4,
+        "E24": 4,
+        "A25": 3,
+        "B25": 3,
+        "C25": 3,
+        "D25": 3,
+        "E25": 3
+      },
+      "formats": {},
+      "borders": {
+        "A7": 1,
+        "A8": 2,
+        "B8": 2,
+        "C8": 2,
+        "D8": 2,
+        "E8": 2,
+        "A19": 1,
+        "A20": 2,
+        "B20": 2,
+        "C20": 2,
+        "D20": 2,
+        "E20": 2
+      },
       "cols": {
-        "0": {"size": 100},
-        "1": {"size": 100},
-        "2": {"size": 175},
-        "3": {"size": 175},
-        "4": {"size": 120},
-        "5": {"size": 120},
-        "6": {"size": 120},
-        "7": {"size": 100},
-        "8": {"size": 75}
+        "0": {
+          "size": 100
+        },
+        "1": {
+          "size": 100
+        },
+        "2": {
+          "size": 175
+        },
+        "3": {
+          "size": 175
+        },
+        "4": {
+          "size": 120
+        },
+        "5": {
+          "size": 120
+        },
+        "6": {
+          "size": 120
+        },
+        "7": {
+          "size": 100
+        },
+        "8": {
+          "size": 75
+        }
+      },
+      "rows": {
+        "6": {
+          "size": 40
+        },
+        "18": {
+          "size": 40
+        },
+        "30": {
+          "size": 40
+        }
       },
       "merges": [],
-      "cells": {
-        "A7": {
-          "style": 1,
-          "content": "[Recent Quotations](odoo://view/{\"viewType\":\"list\",\"action\":{\"domain\":[[\"state\",\"in\",[\"draft\",\"sent\"]]],\"context\":{},\"modelName\":\"sale.order\",\"views\":[[false,\"list\"],[false,\"form\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Recent Quotations\"})",
-          "border": 1
-        },
-        "A8": {"style": 2, "content": "=_t(\"Quotation\")", "border": 2},
-        "B8": {"style": 2, "content": "=_t(\"Customer\")", "border": 2},
-        "C8": {"style": 2, "content": "=_t(\"Salesperson\")", "border": 2},
-        "D8": {"style": 2, "content": "=_t(\"Date\")", "border": 2},
-        "E8": {"style": 2, "content": "=_t(\"Amount\")", "border": 2},
-        "A9": {"style": 3, "content": "=ODOO.LIST(1,1,\"name\")"},
-        "B9": {"style": 3, "content": "=ODOO.LIST(1,1,\"partner_id\")"},
-        "C9": {"style": 3, "content": "=ODOO.LIST(1,1,\"user_id\")"},
-        "D9": {"style": 3, "content": "=ODOO.LIST(1,1,\"date_order\")"},
-        "E9": {"style": 3, "content": "=ODOO.LIST(1,1,\"amount_total\")"},
-        "A10": {"style": 4, "content": "=ODOO.LIST(1,2,\"name\")"},
-        "B10": {"style": 4, "content": "=ODOO.LIST(1,2,\"partner_id\")"},
-        "C10": {"style": 4, "content": "=ODOO.LIST(1,2,\"user_id\")"},
-        "D10": {"style": 4, "content": "=ODOO.LIST(1,2,\"date_order\")"},
-        "E10": {"style": 4, "content": "=ODOO.LIST(1,2,\"amount_total\")"},
-        "A11": {"style": 3, "content": "=ODOO.LIST(1,3,\"name\")"},
-        "B11": {"style": 3, "content": "=ODOO.LIST(1,3,\"partner_id\")"},
-        "C11": {"style": 3, "content": "=ODOO.LIST(1,3,\"user_id\")"},
-        "D11": {"style": 3, "content": "=ODOO.LIST(1,3,\"date_order\")"},
-        "E11": {"style": 3, "content": "=ODOO.LIST(1,3,\"amount_total\")"},
-        "A12": {"style": 4, "content": "=ODOO.LIST(1,4,\"name\")"},
-        "B12": {"style": 4, "content": "=ODOO.LIST(1,4,\"partner_id\")"},
-        "C12": {"style": 4, "content": "=ODOO.LIST(1,4,\"user_id\")"},
-        "D12": {"style": 4, "content": "=ODOO.LIST(1,4,\"date_order\")"},
-        "E12": {"style": 4, "content": "=ODOO.LIST(1,4,\"amount_total\")"},
-        "A13": {"style": 3, "content": "=ODOO.LIST(1,5,\"name\")"},
-        "B13": {"style": 3, "content": "=ODOO.LIST(1,5,\"partner_id\")"},
-        "C13": {"style": 3, "content": "=ODOO.LIST(1,5,\"user_id\")"},
-        "D13": {"style": 3, "content": "=ODOO.LIST(1,5,\"date_order\")"},
-        "E13": {"style": 3, "content": "=ODOO.LIST(1,5,\"amount_total\")"},
-        "A19": {
-          "style": 1,
-          "content": "[Confirmed Orders](odoo://view/{\"viewType\":\"list\",\"action\":{\"domain\":[[\"state\",\"in\",[\"sale\",\"done\"]]],\"context\":{},\"modelName\":\"sale.order\",\"views\":[[false,\"list\"],[false,\"form\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Confirmed Orders\"})",
-          "border": 1
-        },
-        "A20": {"style": 2, "content": "=_t(\"Order\")", "border": 2},
-        "B20": {"style": 2, "content": "=_t(\"Customer\")", "border": 2},
-        "C20": {"style": 2, "content": "=_t(\"Salesperson\")", "border": 2},
-        "D20": {"style": 2, "content": "=_t(\"Date\")", "border": 2},
-        "E20": {"style": 2, "content": "=_t(\"Amount\")", "border": 2},
-        "A21": {"style": 3, "content": "=ODOO.LIST(2,1,\"name\")"},
-        "B21": {"style": 3, "content": "=ODOO.LIST(2,1,\"partner_id\")"},
-        "C21": {"style": 3, "content": "=ODOO.LIST(2,1,\"user_id\")"},
-        "D21": {"style": 3, "content": "=ODOO.LIST(2,1,\"date_order\")"},
-        "E21": {"style": 3, "content": "=ODOO.LIST(2,1,\"amount_total\")"},
-        "A22": {"style": 4, "content": "=ODOO.LIST(2,2,\"name\")"},
-        "B22": {"style": 4, "content": "=ODOO.LIST(2,2,\"partner_id\")"},
-        "C22": {"style": 4, "content": "=ODOO.LIST(2,2,\"user_id\")"},
-        "D22": {"style": 4, "content": "=ODOO.LIST(2,2,\"date_order\")"},
-        "E22": {"style": 4, "content": "=ODOO.LIST(2,2,\"amount_total\")"},
-        "A23": {"style": 3, "content": "=ODOO.LIST(2,3,\"name\")"},
-        "B23": {"style": 3, "content": "=ODOO.LIST(2,3,\"partner_id\")"},
-        "C23": {"style": 3, "content": "=ODOO.LIST(2,3,\"user_id\")"},
-        "D23": {"style": 3, "content": "=ODOO.LIST(2,3,\"date_order\")"},
-        "E23": {"style": 3, "content": "=ODOO.LIST(2,3,\"amount_total\")"},
-        "A24": {"style": 4, "content": "=ODOO.LIST(2,4,\"name\")"},
-        "B24": {"style": 4, "content": "=ODOO.LIST(2,4,\"partner_id\")"},
-        "C24": {"style": 4, "content": "=ODOO.LIST(2,4,\"user_id\")"},
-        "D24": {"style": 4, "content": "=ODOO.LIST(2,4,\"date_order\")"},
-        "E24": {"style": 4, "content": "=ODOO.LIST(2,4,\"amount_total\")"},
-        "A25": {"style": 3, "content": "=ODOO.LIST(2,5,\"name\")"},
-        "B25": {"style": 3, "content": "=ODOO.LIST(2,5,\"partner_id\")"},
-        "C25": {"style": 3, "content": "=ODOO.LIST(2,5,\"user_id\")"},
-        "D25": {"style": 3, "content": "=ODOO.LIST(2,5,\"date_order\")"},
-        "E25": {"style": 3, "content": "=ODOO.LIST(2,5,\"amount_total\")"}
-      },
+      "conditionalFormats": [],
+      "dataValidationRules": [],
       "figures": [
         {
           "id": "sc-1-conv",
-          "x": 0,
-          "y": 0,
           "width": 200,
           "height": 120,
           "tag": "chart",
@@ -103,18 +202,28 @@
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
-            "title": "Quotations",
+            "title": {
+              "text": "Quotations"
+            },
             "type": "scorecard",
             "background": "",
-            "baseline": "Data!E2",
-            "baselineDescr": "since last period",
-            "keyValue": "Data!D2"
-          }
+            "baseline": "=Data!E2",
+            "baselineDescr": {
+              "text": "since last period"
+            },
+            "keyValue": "=Data!D2",
+            "chartId": "sc-1-conv",
+            "humanize": true
+          },
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "col": 0,
+          "row": 0
         },
         {
           "id": "sc-2-conv",
-          "x": 210,
-          "y": 0,
           "width": 200,
           "height": 120,
           "tag": "chart",
@@ -122,18 +231,28 @@
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
-            "title": "Confirmed Orders",
+            "title": {
+              "text": "Confirmed Orders"
+            },
             "type": "scorecard",
             "background": "",
-            "baseline": "Data!E3",
-            "baselineDescr": "since last period",
-            "keyValue": "Data!D3"
-          }
+            "baseline": "=Data!E3",
+            "baselineDescr": {
+              "text": "since last period"
+            },
+            "keyValue": "=Data!D3",
+            "chartId": "sc-2-conv",
+            "humanize": true
+          },
+          "offset": {
+            "x": 210,
+            "y": 0
+          },
+          "col": 0,
+          "row": 0
         },
         {
           "id": "sc-3-conv",
-          "x": 420,
-          "y": 0,
           "width": 200,
           "height": 120,
           "tag": "chart",
@@ -141,18 +260,28 @@
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "text",
-            "title": "Conversion Rate",
+            "title": {
+              "text": "Conversion Rate"
+            },
             "type": "scorecard",
             "background": "",
-            "baseline": "Data!E4",
-            "baselineDescr": "since last period",
-            "keyValue": "Data!D4"
-          }
+            "baseline": "=Data!E4",
+            "baselineDescr": {
+              "text": "since last period"
+            },
+            "keyValue": "=Data!D4",
+            "chartId": "sc-3-conv",
+            "humanize": true
+          },
+          "offset": {
+            "x": 420,
+            "y": 0
+          },
+          "col": 0,
+          "row": 0
         },
         {
           "id": "sc-4-conv",
-          "x": 630,
-          "y": 0,
           "width": 200,
           "height": 120,
           "tag": "chart",
@@ -160,98 +289,193 @@
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
-            "title": "Revenue",
+            "title": {
+              "text": "Revenue"
+            },
             "type": "scorecard",
             "background": "",
-            "baseline": "Data!E5",
-            "baselineDescr": "since last period",
-            "keyValue": "Data!D5"
-          }
+            "baseline": "=Data!E5",
+            "baselineDescr": {
+              "text": "since last period"
+            },
+            "keyValue": "=Data!D5",
+            "chartId": "sc-4-conv",
+            "humanize": true
+          },
+          "offset": {
+            "x": 630,
+            "y": 0
+          },
+          "col": 0,
+          "row": 0
         },
         {
           "id": "chart-main-conv",
-          "x": 0,
-          "y": 178,
           "width": 1000,
           "height": 230,
           "tag": "chart",
           "data": {
-            "title": "",
+            "title": {
+              "text": ""
+            },
             "background": "#FFFFFF",
             "legendPosition": "none",
-            "metaData": {
-              "groupBy": ["date_order:month"],
-              "measure": "__count",
-              "order": null,
-              "resModel": "sale.order"
+            "type": "bar",
+            "verticalAxisPosition": "left",
+            "fieldMatching": {
+              "date-filter-conv": {
+                "chain": "date_order",
+                "type": "datetime",
+                "offset": 0
+              },
+              "rel-filter-user-conv": {
+                "chain": "user_id",
+                "type": "many2one"
+              }
             },
-            "searchParams": {
-              "comparison": null,
-              "context": {},
-              "domain": [],
-              "groupBy": ["date_order:month"],
-              "orderBy": []
-            },
-            "type": "odoo_bar",
-            "verticalAxisPosition": "left"
-          }
+            "chartId": "chart-main-conv",
+            "humanize": true,
+            "dataSource": {
+              "type": "odoo",
+              "cumulatedStart": false,
+              "metaData": {
+                "groupBy": ["date_order:month"],
+                "measure": "__count",
+                "order": null,
+                "resModel": "sale.order",
+                "cumulatedStart": false
+              },
+              "searchParams": {
+                "comparison": null,
+                "context": {},
+                "domain": [],
+                "groupBy": ["date_order:month"],
+                "orderBy": []
+              }
+            }
+          },
+          "offset": {
+            "x": 0,
+            "y": 178
+          },
+          "col": 0,
+          "row": 0
         }
       ],
+      "tables": [],
+      "isVisible": true,
       "areGridLinesVisible": true,
-      "headerGroups": {"ROW": [], "COL": []}
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      }
     },
     {
       "id": "data-conv",
       "name": "Data",
       "colNumber": 10,
       "rowNumber": 50,
-      "rows": {},
-      "cols": {},
-      "merges": [],
       "cells": {
-        "A1": {"style": 5, "content": "=_t(\"KPI\")"},
-        "B1": {"style": 5, "content": "=_t(\"Current\")"},
-        "C1": {"style": 5, "content": "=_t(\"Previous\")"},
-        "D1": {"style": 5, "content": "=_t(\"Current\")"},
-        "E1": {"style": 5, "content": "=_t(\"Previous\")"},
-        "A2": {"content": "=_t(\"Quotations\")"},
-        "B2": {"content": "=ODOO.PIVOT(10,\"__count\")"},
-        "C2": {"content": "=ODOO.PIVOT(11,\"__count\")"},
-        "D2": {"style": 15, "content": "=FORMAT.LARGE.NUMBER(B2)"},
-        "E2": {"style": 15, "content": "=FORMAT.LARGE.NUMBER(C2)"},
-        "A3": {"content": "=_t(\"Confirmed\")"},
-        "B3": {"content": "=ODOO.PIVOT(12,\"__count\")"},
-        "C3": {"content": "=ODOO.PIVOT(13,\"__count\")"},
-        "D3": {"style": 15, "content": "=FORMAT.LARGE.NUMBER(B3)"},
-        "E3": {"style": 15, "content": "=FORMAT.LARGE.NUMBER(C3)"},
-        "A4": {"content": "=_t(\"Conversion Rate\")"},
-        "B4": {"content": "=IFERROR(B3/(B2+B3)*100,0)"},
-        "C4": {"content": "=IFERROR(C3/(C2+C3)*100,0)"},
-        "D4": {"style": 15, "content": "=CONCATENATE(ROUND(B4,1),\"%\")"},
-        "E4": {"style": 15, "content": "=CONCATENATE(ROUND(C4,1),\"%\")"},
-        "A5": {"content": "=_t(\"Revenue\")"},
-        "B5": {"content": "=ODOO.PIVOT(12,\"amount_total\")"},
-        "C5": {"content": "=ODOO.PIVOT(13,\"amount_total\")"},
-        "D5": {"style": 15, "content": "=FORMAT.LARGE.NUMBER(B5)"},
-        "E5": {"style": 15, "content": "=FORMAT.LARGE.NUMBER(C5)"}
+        "A1": "=_t(\"KPI\")",
+        "B1": "=_t(\"Current\")",
+        "C1": "=_t(\"Previous\")",
+        "D1": "=_t(\"Current\")",
+        "E1": "=_t(\"Previous\")",
+        "A2": "=_t(\"Quotations\")",
+        "B2": "=PIVOT.VALUE(10,\"__count\")",
+        "C2": "=PIVOT.VALUE(11,\"__count\")",
+        "D2": "=FORMAT.LARGE.NUMBER(B2)",
+        "E2": "=FORMAT.LARGE.NUMBER(C2)",
+        "A3": "=_t(\"Confirmed\")",
+        "B3": "=PIVOT.VALUE(12,\"__count\")",
+        "C3": "=PIVOT.VALUE(13,\"__count\")",
+        "D3": "=FORMAT.LARGE.NUMBER(B3)",
+        "E3": "=FORMAT.LARGE.NUMBER(C3)",
+        "A4": "=_t(\"Conversion Rate\")",
+        "B4": "=IFERROR(B3/(B2+B3)*100,0)",
+        "C4": "=IFERROR(C3/(C2+C3)*100,0)",
+        "D4": "=CONCATENATE(ROUND(B4,1),\"%\")",
+        "E4": "=CONCATENATE(ROUND(C4,1),\"%\")",
+        "A5": "=_t(\"Revenue\")",
+        "B5": "=PIVOT.VALUE(12,\"amount_total\")",
+        "C5": "=PIVOT.VALUE(13,\"amount_total\")",
+        "D5": "=FORMAT.LARGE.NUMBER(B5)",
+        "E5": "=FORMAT.LARGE.NUMBER(C5)"
       },
+      "styles": {
+        "A1": 5,
+        "B1": 5,
+        "C1": 5,
+        "D1": 5,
+        "E1": 5,
+        "D2": 15,
+        "E2": 15,
+        "D3": 15,
+        "E3": 15,
+        "D4": 15,
+        "E4": 15,
+        "D5": 15,
+        "E5": 15
+      },
+      "formats": {},
+      "borders": {},
+      "cols": {},
+      "rows": {},
+      "merges": [],
+      "conditionalFormats": [],
+      "dataValidationRules": [],
       "figures": [],
+      "tables": [],
+      "isVisible": true,
       "areGridLinesVisible": true,
-      "headerGroups": {"ROW": [], "COL": []}
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      }
     }
   ],
-  "entities": {},
   "styles": {
-    "1": {"textColor": "#01666b", "bold": true, "fontSize": 16},
-    "2": {"bold": true, "fillColor": ""},
-    "3": {"fillColor": "#f2f2f2", "textColor": "#01666b"},
-    "4": {"textColor": "#01666b"},
-    "5": {"bold": true},
-    "15": {"bold": true, "fontSize": 14}
+    "1": {
+      "textColor": "#01666b",
+      "bold": true,
+      "fontSize": 16
+    },
+    "2": {
+      "bold": true,
+      "fillColor": ""
+    },
+    "3": {
+      "fillColor": "#f2f2f2",
+      "textColor": "#01666b"
+    },
+    "4": {
+      "textColor": "#01666b"
+    },
+    "5": {
+      "bold": true
+    },
+    "15": {
+      "bold": true,
+      "fontSize": 14
+    }
   },
   "formats": {},
-  "borders": {"1": {"bottom": ["thin", "#000"]}, "2": {"top": ["thin", "#000"]}},
+  "borders": {
+    "1": {
+      "bottom": {
+        "style": "thin",
+        "color": "#000"
+      }
+    },
+    "2": {
+      "top": {
+        "style": "thin",
+        "color": "#000"
+      }
+    }
+  },
   "revisionId": "START_REVISION",
+  "uniqueFigureIds": true,
   "settings": {
     "locale": {
       "name": "English (US)",
@@ -260,120 +484,254 @@
       "decimalSeparator": ".",
       "dateFormat": "m/d/yyyy",
       "timeFormat": "hh:mm:ss a",
-      "formulaArgSeparator": ","
+      "formulaArgSeparator": ",",
+      "weekStart": 7
     }
   },
-  "chartOdooMenusReferences": {},
-  "odooVersion": 4,
-  "lists": {
-    "1": {
-      "columns": ["name", "partner_id", "user_id", "date_order", "amount_total"],
-      "domain": [["state", "in", ["draft", "sent"]]],
-      "model": "sale.order",
-      "context": {},
-      "orderBy": [{"name": "date_order", "asc": false}],
-      "id": "1",
-      "name": "Quotations"
-    },
-    "2": {
-      "columns": ["name", "partner_id", "user_id", "date_order", "amount_total"],
-      "domain": [["state", "in", ["sale", "done"]]],
-      "model": "sale.order",
-      "context": {},
-      "orderBy": [{"name": "date_order", "asc": false}],
-      "id": "2",
-      "name": "Confirmed Orders"
-    }
-  },
-  "listNextId": 3,
   "pivots": {
     "10": {
-      "colGroupBys": [],
+      "type": "ODOO",
+      "fieldMatching": {
+        "date-filter-conv": {
+          "chain": "date_order",
+          "type": "datetime",
+          "offset": 0
+        },
+        "rel-filter-user-conv": {
+          "chain": "user_id",
+          "type": "many2one"
+        }
+      },
       "context": {},
       "domain": [["state", "in", ["draft", "sent"]]],
       "id": "10",
-      "measures": [{"field": "__count"}],
+      "measures": [
+        {
+          "id": "__count",
+          "fieldName": "__count"
+        }
+      ],
       "model": "sale.order",
-      "rowGroupBys": [],
       "name": "Quotations - current",
-      "sortedColumn": {"groupId": [[], []], "measure": "__count", "order": "desc"}
+      "sortedColumn": {
+        "measure": "__count",
+        "order": "desc",
+        "domain": []
+      },
+      "formulaId": "10",
+      "columns": [],
+      "rows": []
     },
     "11": {
-      "colGroupBys": [],
+      "type": "ODOO",
+      "fieldMatching": {
+        "date-filter-conv": {
+          "chain": "date_order",
+          "type": "datetime",
+          "offset": -1
+        },
+        "rel-filter-user-conv": {
+          "chain": "user_id",
+          "type": "many2one"
+        }
+      },
       "context": {},
       "domain": [["state", "in", ["draft", "sent"]]],
       "id": "11",
-      "measures": [{"field": "__count"}],
+      "measures": [
+        {
+          "id": "__count",
+          "fieldName": "__count"
+        }
+      ],
       "model": "sale.order",
-      "rowGroupBys": [],
       "name": "Quotations - previous",
-      "sortedColumn": {"groupId": [[], []], "measure": "__count", "order": "desc"}
+      "sortedColumn": {
+        "measure": "__count",
+        "order": "desc",
+        "domain": []
+      },
+      "formulaId": "11",
+      "columns": [],
+      "rows": []
     },
     "12": {
-      "colGroupBys": [],
+      "type": "ODOO",
+      "fieldMatching": {
+        "date-filter-conv": {
+          "chain": "date_order",
+          "type": "datetime",
+          "offset": 0
+        },
+        "rel-filter-user-conv": {
+          "chain": "user_id",
+          "type": "many2one"
+        }
+      },
       "context": {},
       "domain": [["state", "in", ["sale", "done"]]],
       "id": "12",
-      "measures": [{"field": "__count"}, {"field": "amount_total"}],
+      "measures": [
+        {
+          "id": "__count",
+          "fieldName": "__count"
+        },
+        {
+          "id": "amount_total",
+          "fieldName": "amount_total"
+        }
+      ],
       "model": "sale.order",
-      "rowGroupBys": [],
       "name": "Confirmed Orders - current",
-      "sortedColumn": {"groupId": [[], []], "measure": "__count", "order": "desc"}
+      "sortedColumn": {
+        "measure": "__count",
+        "order": "desc",
+        "domain": []
+      },
+      "formulaId": "12",
+      "columns": [],
+      "rows": []
     },
     "13": {
-      "colGroupBys": [],
+      "type": "ODOO",
+      "fieldMatching": {
+        "date-filter-conv": {
+          "chain": "date_order",
+          "type": "datetime",
+          "offset": -1
+        },
+        "rel-filter-user-conv": {
+          "chain": "user_id",
+          "type": "many2one"
+        }
+      },
       "context": {},
       "domain": [["state", "in", ["sale", "done"]]],
       "id": "13",
-      "measures": [{"field": "__count"}, {"field": "amount_total"}],
+      "measures": [
+        {
+          "id": "__count",
+          "fieldName": "__count"
+        },
+        {
+          "id": "amount_total",
+          "fieldName": "amount_total"
+        }
+      ],
       "model": "sale.order",
-      "rowGroupBys": [],
       "name": "Confirmed Orders - previous",
-      "sortedColumn": {"groupId": [[], []], "measure": "__count", "order": "desc"}
+      "sortedColumn": {
+        "measure": "__count",
+        "order": "desc",
+        "domain": []
+      },
+      "formulaId": "13",
+      "columns": [],
+      "rows": []
     }
   },
   "pivotNextId": 14,
+  "customTableStyles": {},
+  "namedRanges": {},
+  "entities": {},
+  "lists": {
+    "1": {
+      "columns": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "partner_id"
+        },
+        {
+          "name": "user_id"
+        },
+        {
+          "name": "date_order"
+        },
+        {
+          "name": "amount_total"
+        }
+      ],
+      "domain": [["state", "in", ["draft", "sent"]]],
+      "model": "sale.order",
+      "context": {},
+      "orderBy": [
+        {
+          "name": "date_order",
+          "asc": false
+        }
+      ],
+      "id": "1",
+      "name": "Quotations",
+      "fieldMatching": {
+        "date-filter-conv": {
+          "chain": "date_order",
+          "type": "datetime",
+          "offset": 0
+        },
+        "rel-filter-user-conv": {
+          "chain": "user_id",
+          "type": "many2one"
+        }
+      }
+    },
+    "2": {
+      "columns": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "partner_id"
+        },
+        {
+          "name": "user_id"
+        },
+        {
+          "name": "date_order"
+        },
+        {
+          "name": "amount_total"
+        }
+      ],
+      "domain": [["state", "in", ["sale", "done"]]],
+      "model": "sale.order",
+      "context": {},
+      "orderBy": [
+        {
+          "name": "date_order",
+          "asc": false
+        }
+      ],
+      "id": "2",
+      "name": "Confirmed Orders",
+      "fieldMatching": {
+        "date-filter-conv": {
+          "chain": "date_order",
+          "type": "datetime",
+          "offset": 0
+        },
+        "rel-filter-user-conv": {
+          "chain": "user_id",
+          "type": "many2one"
+        }
+      }
+    }
+  },
+  "listNextId": 3,
   "globalFilters": [
     {
       "id": "date-filter-conv",
       "type": "date",
       "label": "Period",
-      "defaultValue": "last_three_months",
-      "rangeType": "relative",
-      "defaultsToCurrentPeriod": false,
-      "pivotFields": {
-        "10": {"field": "date_order", "type": "datetime", "offset": 0},
-        "11": {"field": "date_order", "type": "datetime", "offset": -1},
-        "12": {"field": "date_order", "type": "datetime", "offset": 0},
-        "13": {"field": "date_order", "type": "datetime", "offset": -1}
-      },
-      "listFields": {
-        "1": {"field": "date_order", "type": "datetime", "offset": 0},
-        "2": {"field": "date_order", "type": "datetime", "offset": 0}
-      },
-      "graphFields": {
-        "chart-main-conv": {"field": "date_order", "type": "datetime", "offset": 0}
-      }
+      "defaultValue": "last_90_days"
     },
     {
       "id": "rel-filter-user-conv",
       "type": "relation",
       "label": "Salesperson",
-      "modelName": "res.users",
-      "defaultValue": [],
-      "pivotFields": {
-        "10": {"field": "user_id", "type": "many2one"},
-        "11": {"field": "user_id", "type": "many2one"},
-        "12": {"field": "user_id", "type": "many2one"},
-        "13": {"field": "user_id", "type": "many2one"}
-      },
-      "listFields": {
-        "1": {"field": "user_id", "type": "many2one"},
-        "2": {"field": "user_id", "type": "many2one"}
-      },
-      "graphFields": {
-        "chart-main-conv": {"field": "user_id", "type": "many2one"}
-      }
+      "modelName": "res.users"
     }
-  ]
+  ],
+  "odooLinkReferences": {}
 }

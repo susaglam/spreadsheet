@@ -202,11 +202,77 @@ def load_validator(core):
             sys.modules["odoo.tools.view_validation"] = saved
 
 
+def load_walkers():
+    """The dashboard contract's walkers, with the odoo names they need stubbed.
+
+    Odoo's own extractor has a blind spot: ``odoo_charts()`` hands a FIGURE to
+    ``odoo_chart()``, whose >= 19.3 branch reads ``definition["dataSource"]`` -
+    a key that only exists on a chart definition, so a top-level Odoo chart
+    figure in a modern workbook is never looked at (core's own dashboards put
+    every Odoo chart inside a carousel, where the right object is passed, which
+    is why it goes unnoticed). Our walkers read both shapes, so the fields of
+    those charts are collected from them as well.
+    """
+    stub_tests = types.ModuleType("odoo.tests")
+    stub_tests.TransactionCase = type("TransactionCase", (), {})
+    stub_eval = types.ModuleType("odoo.tools.safe_eval")
+    stub_eval.safe_eval = lambda expr, ctx=None: []
+    stub_eval.datetime = types.SimpleNamespace()
+    stub_view = types.ModuleType("odoo.tools.view_validation")
+    stub_view.get_domain_value_names = lambda domain: (set(), set())
+    stubs = {
+        "odoo": types.ModuleType("odoo"),
+        "odoo.tests": stub_tests,
+        "odoo.tools": types.ModuleType("odoo.tools"),
+        "odoo.tools.safe_eval": stub_eval,
+        "odoo.tools.view_validation": stub_view,
+    }
+    saved = {name: sys.modules.get(name) for name in stubs}
+    try:
+        sys.modules.update(stubs)
+        spec = importlib.util.spec_from_file_location(
+            "_dashboard_contract",
+            os.path.join(REPO, "spreadsheet_dashboard_oca/tests/common.py"),
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.DashboardDataCase()
+    finally:
+        for name, previous in saved.items():
+            if previous is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = previous
+
+
+def fields_our_walkers_see(case, data):
+    """{model: {field}} from every data source the contract recognises."""
+    out = defaultdict(set)
+    for label, model, definition in case._data_sources(data):
+        try:
+            measures, groupbys, _domain = case._source_parts(label, definition)
+        except Exception as exc:  # noqa: BLE001 - check_workbooks.py reports these
+            print(
+                f"  note: {label} is unreadable here ({type(exc).__name__}: {exc}); "
+                f"check_workbooks.py is the hook that fails on it"
+            )
+            continue
+        for spec in list(measures) + list(groupbys):
+            if isinstance(spec, str) and spec and spec != "__count":
+                out[model].add(spec)
+        for matching in (definition.get("fieldMatching") or {}).values():
+            chain = (matching or {}).get("chain")
+            if chain:
+                out[model].add(chain)
+    return out
+
+
 def check_dashboard_fields(core, problems):
     validate = load_validator(core)
     roots = [os.path.join(core, "odoo/addons"), os.path.join(core, "addons")]
     roots += [os.path.join(REPO, m) for m in our_modules()]
     fields_of, parents_of, declared = index_models(roots)
+    case = load_walkers()
     checked = 0
     for path in sorted(
         glob.glob(os.path.join(REPO, "spreadsheet_*/data/files/*.json"))
@@ -222,6 +288,9 @@ def check_dashboard_fields(core, problems):
                 f"({type(exc).__name__}: {exc})"
             )
             continue
+        used = {model: set(names) for model, names in used.items()}
+        for model, names in fields_our_walkers_see(case, data).items():
+            used.setdefault(model, set()).update(names)
         for model, names in sorted(used.items()):
             if model not in fields_of and model not in declared:
                 problems.append(f"{rel}: model {model!r} does not exist")

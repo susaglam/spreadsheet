@@ -101,6 +101,10 @@ repos:
           - --fix
         verbose: true
         types: [javascript]
+        # tools/ holds standalone Node scripts, not addon JS: this config is set
+        # up for browser modules loaded by Odoo's bundler, and reads a .mjs as a
+        # script, so an ES import there is a parse error.
+        exclude: ^tools/
         language: node
         additional_dependencies:
           - "eslint@10.10.0"
@@ -157,10 +161,6 @@ repos:
       - id: check-workbooks
         name: Dashboard workbooks are readable and not stale
         entry: tools/check_workbooks.py
-        # 37 is what the eleven dashboards still exported at the Odoo 15.4 data
-        # revision need today (plan odoo-20 T2.14.8 re-exports them); tighten to
-        # the script's own default of 10 once that is done.
-        args: [--max-steps=37]
         # language: script, not system: the interpreter comes from the
         # shebang, so the hook works where python is python3 (Linux, where
         # this gate has to run) and where it is python (Windows).

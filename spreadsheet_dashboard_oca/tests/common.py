@@ -143,6 +143,36 @@ class DashboardDataCase(TransactionCase):
                         charts[chart_id] = source
         return charts
 
+    @classmethod
+    def _figures_with_a_model(cls, data):
+        """Figure ids whose payload names a model anywhere inside it.
+
+        Independent of which generation the chart is written in: it looks for a
+        ``metaData.resModel``, nothing else. ``_odoo_charts`` has to find every
+        one of these, and ``test_every_odoo_chart_is_recognised`` asserts it -
+        otherwise a future workbook shape makes the walker quietly find nothing,
+        which is how the vendors workbook's chart and its seven menu links went
+        unchecked for a day.
+        """
+
+        def names_a_model(node):
+            if isinstance(node, dict):
+                meta = node.get("metaData")
+                if isinstance(meta, dict) and meta.get("resModel"):
+                    return True
+                return any(names_a_model(v) for v in node.values())
+            if isinstance(node, list):
+                return any(names_a_model(v) for v in node)
+            return False
+
+        found = set()
+        for sheet in data.get("sheets", []):
+            for figure in sheet.get("figures", []):
+                for chart_id, chart in cls._figure_charts(figure):
+                    if names_a_model(chart):
+                        found.add(chart_id)
+        return found
+
     def _data_sources(self, data=None):
         """Yield ``(label, model, definition)`` for every Odoo data source."""
         data = self.data if data is None else data
@@ -376,6 +406,25 @@ class DashboardDataCase(TransactionCase):
             "this case has nothing to check - set DASHBOARD_XMLIDS or "
             "DASHBOARD_MODULE",
         )
+
+    def test_every_odoo_chart_is_recognised(self):
+        """No figure that names a model may be invisible to the walker.
+
+        The walker is what every other check here reads the charts through, so a
+        workbook shape it does not understand would make all of them pass while
+        checking nothing.
+        """
+        for dashboard in self.dashboards:
+            with self.subTest(dashboard=dashboard.name):
+                data = self._load_dashboard_data(dashboard)
+                expected = self._figures_with_a_model(data)
+                found = set(self._odoo_charts(data))
+                self.assertFalse(
+                    expected - found,
+                    f"{sorted(expected - found)} name a model but the chart walker "
+                    f"does not see them: the workbook is in a shape "
+                    f"_odoo_chart_source() does not know",
+                )
 
     def test_workbooks_match_registry(self):
         for dashboard in self.dashboards:

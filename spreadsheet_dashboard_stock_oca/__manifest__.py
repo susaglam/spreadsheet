@@ -5,7 +5,7 @@
     "name": "Spreadsheet Dashboard for Inventory",
     "summary": "Pre-built inventory and stock dashboard",
     "category": "Hidden",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

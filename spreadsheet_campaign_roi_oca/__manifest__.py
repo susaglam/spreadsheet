@@ -5,7 +5,7 @@
     "name": "Spreadsheet Campaign Performance Dashboard",
     "summary": "Campaign performance dashboard (sent/delivered/opened/clicked)",
     "category": "Hidden",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

@@ -2,7 +2,7 @@
     "name": "Spreadsheet dashboard for purchases",
     "category": "Hidden",
     "depends": ["spreadsheet_dashboard_purchase_oca", "purchase_stock"],
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "website": "https://github.com/OCA/spreadsheet",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "data": ["data/dashboards.xml"],

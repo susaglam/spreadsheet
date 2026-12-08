@@ -1,21 +1,11 @@
 {
-  "version": "19.3.10",
+  "version": "19.5.1",
   "sheets": [
     {
       "id": "sh1",
       "name": "Formula Reference",
       "colNumber": 8,
       "rowNumber": 34,
-      "rows": {},
-      "cols": {
-        "0": {
-          "size": 340
-        },
-        "1": {
-          "size": 460
-        }
-      },
-      "merges": [],
       "cells": {
         "A1": "🧰 ODOO CORE FORMULAS — Reference and Live Examples",
         "A2": "The formulas on this sheet are LIVE. Copy them into your own spreadsheet to reuse them.",
@@ -74,12 +64,22 @@
       },
       "formats": {},
       "borders": {},
+      "cols": {
+        "0": {
+          "size": 340
+        },
+        "1": {
+          "size": 460
+        }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

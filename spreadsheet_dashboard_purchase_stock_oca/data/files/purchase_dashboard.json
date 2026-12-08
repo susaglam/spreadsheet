@@ -1,5 +1,5 @@
 {
-  "version": "18.5.10",
+  "version": "19.5.1",
   "sheets": [
     {
       "id": "sheet1",
@@ -13,56 +13,56 @@
         "E23": "=_t(\"Scheduled on\")",
         "G23": "=_t(\"Responsible\")",
         "H23": "=_t(\"Vendor\")",
-        "A24": "=ODOO.LIST(2,1,\"name\")",
-        "C24": "=ODOO.LIST(2,1,\"create_date\")",
-        "E24": "=ODOO.LIST(2,1,\"scheduled_date\")",
-        "G24": "=ODOO.LIST(2,1,\"user_id\")",
-        "H24": "=ODOO.LIST(2,1,\"partner_id\")",
-        "A25": "=ODOO.LIST(2,2,\"name\")",
-        "C25": "=ODOO.LIST(2,2,\"create_date\")",
-        "E25": "=ODOO.LIST(2,2,\"scheduled_date\")",
-        "G25": "=ODOO.LIST(2,2,\"user_id\")",
-        "H25": "=ODOO.LIST(2,2,\"partner_id\")",
-        "A26": "=ODOO.LIST(2,3,\"name\")",
-        "C26": "=ODOO.LIST(2,3,\"create_date\")",
-        "E26": "=ODOO.LIST(2,3,\"scheduled_date\")",
-        "G26": "=ODOO.LIST(2,3,\"user_id\")",
-        "H26": "=ODOO.LIST(2,3,\"partner_id\")",
-        "A27": "=ODOO.LIST(2,4,\"name\")",
-        "C27": "=ODOO.LIST(2,4,\"create_date\")",
-        "E27": "=ODOO.LIST(2,4,\"scheduled_date\")",
-        "G27": "=ODOO.LIST(2,4,\"user_id\")",
-        "H27": "=ODOO.LIST(2,4,\"partner_id\")",
-        "A28": "=ODOO.LIST(2,5,\"name\")",
-        "C28": "=ODOO.LIST(2,5,\"create_date\")",
-        "E28": "=ODOO.LIST(2,5,\"scheduled_date\")",
-        "G28": "=ODOO.LIST(2,5,\"user_id\")",
-        "H28": "=ODOO.LIST(2,5,\"partner_id\")",
-        "A29": "=ODOO.LIST(2,6,\"name\")",
-        "C29": "=ODOO.LIST(2,6,\"create_date\")",
-        "E29": "=ODOO.LIST(2,6,\"scheduled_date\")",
-        "G29": "=ODOO.LIST(2,6,\"user_id\")",
-        "H29": "=ODOO.LIST(2,6,\"partner_id\")",
-        "A30": "=ODOO.LIST(2,7,\"name\")",
-        "C30": "=ODOO.LIST(2,7,\"create_date\")",
-        "E30": "=ODOO.LIST(2,7,\"scheduled_date\")",
-        "G30": "=ODOO.LIST(2,7,\"user_id\")",
-        "H30": "=ODOO.LIST(2,7,\"partner_id\")",
-        "A31": "=ODOO.LIST(2,8,\"name\")",
-        "C31": "=ODOO.LIST(2,8,\"create_date\")",
-        "E31": "=ODOO.LIST(2,8,\"scheduled_date\")",
-        "G31": "=ODOO.LIST(2,8,\"user_id\")",
-        "H31": "=ODOO.LIST(2,8,\"partner_id\")",
-        "A32": "=ODOO.LIST(2,9,\"name\")",
-        "C32": "=ODOO.LIST(2,9,\"create_date\")",
-        "E32": "=ODOO.LIST(2,9,\"scheduled_date\")",
-        "G32": "=ODOO.LIST(2,9,\"user_id\")",
-        "H32": "=ODOO.LIST(2,9,\"partner_id\")",
-        "A33": "=ODOO.LIST(2,10,\"name\")",
-        "C33": "=ODOO.LIST(2,10,\"create_date\")",
-        "E33": "=ODOO.LIST(2,10,\"scheduled_date\")",
-        "G33": "=ODOO.LIST(2,10,\"user_id\")",
-        "H33": "=ODOO.LIST(2,10,\"partner_id\")",
+        "A24": "=ODOO.LIST.VALUE(2,1,\"name\")",
+        "C24": "=ODOO.LIST.VALUE(2,1,\"create_date\")",
+        "E24": "=ODOO.LIST.VALUE(2,1,\"scheduled_date\")",
+        "G24": "=ODOO.LIST.VALUE(2,1,\"user_id\")",
+        "H24": "=ODOO.LIST.VALUE(2,1,\"partner_id\")",
+        "A25": "=ODOO.LIST.VALUE(2,2,\"name\")",
+        "C25": "=ODOO.LIST.VALUE(2,2,\"create_date\")",
+        "E25": "=ODOO.LIST.VALUE(2,2,\"scheduled_date\")",
+        "G25": "=ODOO.LIST.VALUE(2,2,\"user_id\")",
+        "H25": "=ODOO.LIST.VALUE(2,2,\"partner_id\")",
+        "A26": "=ODOO.LIST.VALUE(2,3,\"name\")",
+        "C26": "=ODOO.LIST.VALUE(2,3,\"create_date\")",
+        "E26": "=ODOO.LIST.VALUE(2,3,\"scheduled_date\")",
+        "G26": "=ODOO.LIST.VALUE(2,3,\"user_id\")",
+        "H26": "=ODOO.LIST.VALUE(2,3,\"partner_id\")",
+        "A27": "=ODOO.LIST.VALUE(2,4,\"name\")",
+        "C27": "=ODOO.LIST.VALUE(2,4,\"create_date\")",
+        "E27": "=ODOO.LIST.VALUE(2,4,\"scheduled_date\")",
+        "G27": "=ODOO.LIST.VALUE(2,4,\"user_id\")",
+        "H27": "=ODOO.LIST.VALUE(2,4,\"partner_id\")",
+        "A28": "=ODOO.LIST.VALUE(2,5,\"name\")",
+        "C28": "=ODOO.LIST.VALUE(2,5,\"create_date\")",
+        "E28": "=ODOO.LIST.VALUE(2,5,\"scheduled_date\")",
+        "G28": "=ODOO.LIST.VALUE(2,5,\"user_id\")",
+        "H28": "=ODOO.LIST.VALUE(2,5,\"partner_id\")",
+        "A29": "=ODOO.LIST.VALUE(2,6,\"name\")",
+        "C29": "=ODOO.LIST.VALUE(2,6,\"create_date\")",
+        "E29": "=ODOO.LIST.VALUE(2,6,\"scheduled_date\")",
+        "G29": "=ODOO.LIST.VALUE(2,6,\"user_id\")",
+        "H29": "=ODOO.LIST.VALUE(2,6,\"partner_id\")",
+        "A30": "=ODOO.LIST.VALUE(2,7,\"name\")",
+        "C30": "=ODOO.LIST.VALUE(2,7,\"create_date\")",
+        "E30": "=ODOO.LIST.VALUE(2,7,\"scheduled_date\")",
+        "G30": "=ODOO.LIST.VALUE(2,7,\"user_id\")",
+        "H30": "=ODOO.LIST.VALUE(2,7,\"partner_id\")",
+        "A31": "=ODOO.LIST.VALUE(2,8,\"name\")",
+        "C31": "=ODOO.LIST.VALUE(2,8,\"create_date\")",
+        "E31": "=ODOO.LIST.VALUE(2,8,\"scheduled_date\")",
+        "G31": "=ODOO.LIST.VALUE(2,8,\"user_id\")",
+        "H31": "=ODOO.LIST.VALUE(2,8,\"partner_id\")",
+        "A32": "=ODOO.LIST.VALUE(2,9,\"name\")",
+        "C32": "=ODOO.LIST.VALUE(2,9,\"create_date\")",
+        "E32": "=ODOO.LIST.VALUE(2,9,\"scheduled_date\")",
+        "G32": "=ODOO.LIST.VALUE(2,9,\"user_id\")",
+        "H32": "=ODOO.LIST.VALUE(2,9,\"partner_id\")",
+        "A33": "=ODOO.LIST.VALUE(2,10,\"name\")",
+        "C33": "=ODOO.LIST.VALUE(2,10,\"create_date\")",
+        "E33": "=ODOO.LIST.VALUE(2,10,\"scheduled_date\")",
+        "G33": "=ODOO.LIST.VALUE(2,10,\"user_id\")",
+        "H33": "=ODOO.LIST.VALUE(2,10,\"partner_id\")",
         "A7": "[% On time deliveries by vendor](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[],\"context\":{\"group_by\":[\"partner_id\"],\"graph_measure\":\"on_time_rate\",\"graph_mode\":\"bar\",\"graph_groupbys\":[\"partner_id\"]},\"modelName\":\"vendor.delay.report\",\"views\":[[false,\"graph\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"% On time deliveries by vendor\"})"
       },
       "styles": {
@@ -194,12 +194,13 @@
             },
             "type": "scorecard",
             "background": "#F0FDF4",
-            "baseline": "Data!E2",
+            "baseline": "=Data!E2",
             "baselineDescr": {
               "text": "since last period"
             },
-            "keyValue": "Data!D2",
-            "chartId": "0e46e6b2-1cc4-4c83-920b-4c996e4bf65e"
+            "keyValue": "=Data!D2",
+            "chartId": "0e46e6b2-1cc4-4c83-920b-4c996e4bf65e",
+            "humanize": true
           },
           "offset": {
             "x": 0,
@@ -225,12 +226,13 @@
             },
             "type": "scorecard",
             "background": "#F0FDF4",
-            "baseline": "Data!E3",
+            "baseline": "=Data!E3",
             "baselineDescr": {
               "text": "since last period"
             },
-            "keyValue": "Data!D3",
-            "chartId": "4fd54c5c-4bef-46b1-9ff9-05f265b9e3a7"
+            "keyValue": "=Data!D3",
+            "chartId": "4fd54c5c-4bef-46b1-9ff9-05f265b9e3a7",
+            "humanize": true
           },
           "offset": {
             "x": 260,
@@ -250,21 +252,7 @@
             },
             "background": "#FFFFFF",
             "legendPosition": "none",
-            "metaData": {
-              "groupBy": ["partner_id"],
-              "measure": "on_time_rate",
-              "order": "DESC",
-              "resModel": "vendor.delay.report",
-              "cumulatedStart": false
-            },
-            "searchParams": {
-              "comparison": null,
-              "context": {},
-              "domain": [],
-              "groupBy": ["partner_id"],
-              "orderBy": []
-            },
-            "type": "odoo_bar",
+            "type": "bar",
             "verticalAxisPosition": "left",
             "stacked": true,
             "fieldMatching": {
@@ -290,8 +278,26 @@
                 "type": "many2one"
               }
             },
-            "cumulatedStart": false,
-            "chartId": "9dcdb8e2-bb52-4d5d-9a39-7fda18f9964b"
+            "chartId": "9dcdb8e2-bb52-4d5d-9a39-7fda18f9964b",
+            "humanize": true,
+            "dataSource": {
+              "type": "odoo",
+              "cumulatedStart": false,
+              "metaData": {
+                "groupBy": ["partner_id"],
+                "measure": "on_time_rate",
+                "order": "DESC",
+                "resModel": "vendor.delay.report",
+                "cumulatedStart": false
+              },
+              "searchParams": {
+                "comparison": null,
+                "context": {},
+                "domain": [],
+                "groupBy": ["partner_id"],
+                "orderBy": []
+              }
+            }
           },
           "offset": {
             "x": 0,
@@ -485,12 +491,6 @@
       "weekStart": 7
     }
   },
-  "pivotNextId": 10,
-  "listNextId": 3,
-  "chartOdooMenusReferences": {
-    "0e46e6b2-1cc4-4c83-920b-4c996e4bf65e": "purchase.purchase_report"
-  },
-  "customTableStyles": {},
   "pivots": {
     "6": {
       "type": "ODOO",
@@ -689,6 +689,10 @@
       "rows": []
     }
   },
+  "pivotNextId": 10,
+  "customTableStyles": {},
+  "namedRanges": {},
+  "listNextId": 3,
   "globalFilters": [
     {
       "id": "278fac59-026d-4df7-a95a-30fcb70b42e6",
@@ -735,13 +739,27 @@
   "lists": {
     "2": {
       "columns": [
-        "name",
-        "create_date",
-        "partner_id",
-        "user_id",
-        "scheduled_date",
-        "activity_exception_decoration",
-        "json_popover"
+        {
+          "name": "name"
+        },
+        {
+          "name": "create_date"
+        },
+        {
+          "name": "partner_id"
+        },
+        {
+          "name": "user_id"
+        },
+        {
+          "name": "scheduled_date"
+        },
+        {
+          "name": "activity_exception_decoration"
+        },
+        {
+          "name": "json_popover"
+        }
       ],
       "domain": "[\"&\", (\"picking_type_code\", \"=\", \"incoming\"), \"&\", (\"state\", \"in\", [\"assigned\", \"waiting\", \"confirmed\"]), \"|\", \"|\", (\"has_deadline_issue\", \"=\", True), (\"date_deadline\", \"<\", context_today().strftime(\"%Y-%m-%d\")), (\"scheduled_date\", \"<\", context_today().strftime(\"%Y-%m-%d\"))]",
       "model": "stock.picking",
@@ -791,6 +809,12 @@
           "type": "many2one"
         }
       }
+    }
+  },
+  "odooLinkReferences": {
+    "0e46e6b2-1cc4-4c83-920b-4c996e4bf65e": {
+      "type": "odooMenu",
+      "odooMenuId": "purchase.purchase_report"
     }
   }
 }

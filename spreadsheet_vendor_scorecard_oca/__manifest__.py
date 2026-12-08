@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet Vendor Scorecard OCA",
     "summary": "Supplier scorecard: delivery, lead time and quality metrics",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

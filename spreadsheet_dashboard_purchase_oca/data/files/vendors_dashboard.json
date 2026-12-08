@@ -1,5 +1,5 @@
 {
-  "version": "19.3.10",
+  "version": "19.5.1",
   "sheets": [
     {
       "id": "sheet1",
@@ -123,11 +123,11 @@
             },
             "type": "scorecard",
             "background": "#FFFFFF",
-            "baseline": "Data!E2",
+            "baseline": "=Data!E2",
             "baselineDescr": {
               "text": "since last period"
             },
-            "keyValue": "Data!D2",
+            "keyValue": "=Data!D2",
             "chartId": "53bdb059-e5ce-47d9-bb63-d5f2e665c05f"
           },
           "offset": {
@@ -154,11 +154,11 @@
             },
             "type": "scorecard",
             "background": "#FFFFFF",
-            "baseline": "Data!E4",
+            "baseline": "=Data!E4",
             "baselineDescr": {
               "text": "since last period"
             },
-            "keyValue": "Data!D4",
+            "keyValue": "=Data!D4",
             "chartId": "1e548a1e-ef9f-47f8-a9c7-b42709559c74"
           },
           "offset": {
@@ -185,11 +185,11 @@
             },
             "type": "scorecard",
             "background": "#FFFFFF",
-            "baseline": "Data!E3",
+            "baseline": "=Data!E3",
             "baselineDescr": {
               "text": "since last period"
             },
-            "keyValue": "Data!D3",
+            "keyValue": "=Data!D3",
             "chartId": "d161aa79-1991-4d86-9b51-df4e66f9ae7e"
           },
           "offset": {
@@ -216,11 +216,11 @@
             },
             "type": "scorecard",
             "background": "#FFFFFF",
-            "baseline": "Data!E6",
+            "baseline": "=Data!E6",
             "baselineDescr": {
               "text": "last period"
             },
-            "keyValue": "Data!D6",
+            "keyValue": "=Data!D6",
             "chartId": "3b318ab5-0677-4790-8446-d37a0b4c6ac6"
           },
           "offset": {
@@ -247,11 +247,11 @@
             },
             "type": "scorecard",
             "background": "#FFFFFF",
-            "baseline": "Data!E5",
+            "baseline": "=Data!E5",
             "baselineDescr": {
               "text": "since last period"
             },
-            "keyValue": "Data!D5",
+            "keyValue": "=Data!D5",
             "chartId": "7bd14ede-d636-44cc-ac07-bc3fe6c565c0"
           },
           "offset": {
@@ -1370,6 +1370,7 @@
   },
   "pivotNextId": 7,
   "customTableStyles": {},
+  "namedRanges": {},
   "globalFilters": [
     {
       "id": "cf8f7a37-d54f-41ee-9fd8-2e5ad98720c9",

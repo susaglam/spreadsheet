@@ -21,8 +21,11 @@ DASHBOARD_FILE = "spreadsheet_dashboard_hr_oca/data/files/hr_dashboard.json"
 # Pseudo measure understood by the pivot engine; it is not an ORM field.
 COUNT_MEASURE = "__count"
 
-_PIVOT_ID_RE = re.compile(r"ODOO\.PIVOT\(\s*(\d+)")
-# =ODOO.PIVOT(10,"__count")  (migrated to PIVOT.VALUE at load time)
+# Both spellings, because the workbook can be at either data revision: 19.x
+# renamed ODOO.PIVOT to PIVOT.VALUE and ODOO.LIST to ODOO.LIST.VALUE, and until
+# these files were migrated the client did that rename on every single load.
+_PIVOT_ID_RE = re.compile(r'\b(?:ODOO\.PIVOT|PIVOT\.VALUE)\(\s*"?(\d+)')
+# =PIVOT.VALUE(10,"__count")
 _PIVOT_VALUE_RE = re.compile(
     r'\b(?:ODOO\.PIVOT|PIVOT\.VALUE)\(\s*"?(\d+)"?\s*,\s*"([^"]+)"', re.IGNORECASE
 )
@@ -30,9 +33,10 @@ _PIVOT_VALUE_RE = re.compile(
 _PIVOT_HEADER_RE = re.compile(
     r'\b(?:ODOO\.)?PIVOT\.HEADER\(\s*"?(\d+)"?\s*(?:,\s*"#?([^"]+)")?', re.IGNORECASE
 )
-# =ODOO.LIST(1,3,"name")
+# =ODOO.LIST.VALUE(1,3,"name")
 _LIST_VALUE_RE = re.compile(
-    r'\bODOO\.LIST\(\s*"?(\d+)"?\s*,\s*[^,()]+,\s*"([^"]+)"', re.IGNORECASE
+    r'\bODOO\.LIST(?:\.VALUE)?\(\s*"?(\d+)"?\s*,\s*[^,()]+,\s*"([^"]+)"',
+    re.IGNORECASE,
 )
 # =ODOO.LIST.HEADER(1,"name")
 _LIST_HEADER_RE = re.compile(
@@ -342,6 +346,7 @@ class TestHrDashboard(TransactionCase):
         pivots = self.data.get("pivots", {})
         lists = self.data.get("lists", {})
         checked = 0
+        list_checked = 0
         for where, content in self._formula_cells():
             for pivot_id, measure in _PIVOT_VALUE_RE.findall(content):
                 checked += 1
@@ -356,9 +361,14 @@ class TestHrDashboard(TransactionCase):
                 self.assertIn(pivot_id, pivots, f"{where}: unknown pivot {pivot_id}")
             for regex in (_LIST_VALUE_RE, _LIST_HEADER_RE):
                 for list_id, _fname in regex.findall(content):
-                    checked += 1
+                    list_checked += 1
                     self.assertIn(list_id, lists, f"{where}: unknown list {list_id}")
-        self.assertTrue(checked, "No ODOO.PIVOT / ODOO.LIST formula found")
+        # Counted apart on purpose: a regex pinned to one spelling of a function
+        # name stops matching the day the workbook is migrated, and a single
+        # total hides that behind the pivot formulas it still matches. That is
+        # what happened to the list branch here.
+        self.assertTrue(checked, "no pivot formula found")
+        self.assertTrue(list_checked, "no list formula found")
 
     def test_no_duplicate_pivot_measures(self):
         """A pivot must not declare the same measure (field+aggregator) twice."""

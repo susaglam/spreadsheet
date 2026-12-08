@@ -1,27 +1,11 @@
 {
-  "version": "19.3.10",
+  "version": "19.5.1",
   "sheets": [
     {
       "id": "sh1",
       "name": "Comparison Examples",
       "colNumber": 8,
       "rowNumber": 30,
-      "rows": {},
-      "cols": {
-        "0": {
-          "size": 160
-        },
-        "1": {
-          "size": 320
-        },
-        "2": {
-          "size": 160
-        },
-        "3": {
-          "size": 180
-        }
-      },
-      "merges": [],
       "cells": {
         "A1": "📊 ODOO.PERCENT_CHANGE, GROWTH_ARROW, YOY, VARIANCE — Examples",
         "A2": "Period-over-period comparison functions of the Spreadsheet Period Comparison module.",
@@ -99,12 +83,28 @@
       },
       "formats": {},
       "borders": {},
+      "cols": {
+        "0": {
+          "size": 160
+        },
+        "1": {
+          "size": 320
+        },
+        "2": {
+          "size": 160
+        },
+        "3": {
+          "size": 180
+        }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
