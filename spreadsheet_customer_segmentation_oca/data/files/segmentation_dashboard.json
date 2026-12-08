@@ -206,7 +206,7 @@
             "background": "",
             "baseline": "=Data!E4",
             "baselineDescr": {
-              "text": "vs previous period"
+              "text": "since last period"
             },
             "keyValue": "=Data!D4",
             "chartId": "sc-3-segment",
