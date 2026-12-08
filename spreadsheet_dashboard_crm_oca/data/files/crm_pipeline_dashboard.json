@@ -678,11 +678,6 @@
       "id": "1",
       "name": "Top Opportunities",
       "fieldMatching": {
-        "date-filter-crm": {
-          "chain": "create_date",
-          "type": "datetime",
-          "offset": 0
-        },
         "rel-filter-user_id-crm": {
           "chain": "user_id",
           "type": "many2one"

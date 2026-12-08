@@ -647,11 +647,6 @@
       "id": "1",
       "name": "Employee Directory",
       "fieldMatching": {
-        "date-filter-hr": {
-          "chain": "create_date",
-          "type": "datetime",
-          "offset": 0
-        },
         "rel-filter-department_id-hr": {
           "chain": "department_id",
           "type": "many2one"

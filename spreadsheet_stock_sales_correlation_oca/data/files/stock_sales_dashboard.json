@@ -12,43 +12,43 @@
         "B8": "=_t(\"In Stock\")",
         "C8": "=_t(\"Sold\")",
         "D8": "=_t(\"Price\")",
-        "A9": "=ODOO.LIST.VALUE(1,1,\"name\")",
+        "A9": "=ODOO.LIST.VALUE(1,1,\"display_name\")",
         "B9": "=ODOO.LIST.VALUE(1,1,\"qty_available\")",
         "C9": "=ODOO.LIST.VALUE(1,1,\"sales_count\")",
         "D9": "=ODOO.LIST.VALUE(1,1,\"list_price\")",
-        "A10": "=ODOO.LIST.VALUE(1,2,\"name\")",
+        "A10": "=ODOO.LIST.VALUE(1,2,\"display_name\")",
         "B10": "=ODOO.LIST.VALUE(1,2,\"qty_available\")",
         "C10": "=ODOO.LIST.VALUE(1,2,\"sales_count\")",
         "D10": "=ODOO.LIST.VALUE(1,2,\"list_price\")",
-        "A11": "=ODOO.LIST.VALUE(1,3,\"name\")",
+        "A11": "=ODOO.LIST.VALUE(1,3,\"display_name\")",
         "B11": "=ODOO.LIST.VALUE(1,3,\"qty_available\")",
         "C11": "=ODOO.LIST.VALUE(1,3,\"sales_count\")",
         "D11": "=ODOO.LIST.VALUE(1,3,\"list_price\")",
-        "A12": "=ODOO.LIST.VALUE(1,4,\"name\")",
+        "A12": "=ODOO.LIST.VALUE(1,4,\"display_name\")",
         "B12": "=ODOO.LIST.VALUE(1,4,\"qty_available\")",
         "C12": "=ODOO.LIST.VALUE(1,4,\"sales_count\")",
         "D12": "=ODOO.LIST.VALUE(1,4,\"list_price\")",
-        "A13": "=ODOO.LIST.VALUE(1,5,\"name\")",
+        "A13": "=ODOO.LIST.VALUE(1,5,\"display_name\")",
         "B13": "=ODOO.LIST.VALUE(1,5,\"qty_available\")",
         "C13": "=ODOO.LIST.VALUE(1,5,\"sales_count\")",
         "D13": "=ODOO.LIST.VALUE(1,5,\"list_price\")",
-        "A14": "=ODOO.LIST.VALUE(1,6,\"name\")",
+        "A14": "=ODOO.LIST.VALUE(1,6,\"display_name\")",
         "B14": "=ODOO.LIST.VALUE(1,6,\"qty_available\")",
         "C14": "=ODOO.LIST.VALUE(1,6,\"sales_count\")",
         "D14": "=ODOO.LIST.VALUE(1,6,\"list_price\")",
-        "A15": "=ODOO.LIST.VALUE(1,7,\"name\")",
+        "A15": "=ODOO.LIST.VALUE(1,7,\"display_name\")",
         "B15": "=ODOO.LIST.VALUE(1,7,\"qty_available\")",
         "C15": "=ODOO.LIST.VALUE(1,7,\"sales_count\")",
         "D15": "=ODOO.LIST.VALUE(1,7,\"list_price\")",
-        "A16": "=ODOO.LIST.VALUE(1,8,\"name\")",
+        "A16": "=ODOO.LIST.VALUE(1,8,\"display_name\")",
         "B16": "=ODOO.LIST.VALUE(1,8,\"qty_available\")",
         "C16": "=ODOO.LIST.VALUE(1,8,\"sales_count\")",
         "D16": "=ODOO.LIST.VALUE(1,8,\"list_price\")",
-        "A17": "=ODOO.LIST.VALUE(1,9,\"name\")",
+        "A17": "=ODOO.LIST.VALUE(1,9,\"display_name\")",
         "B17": "=ODOO.LIST.VALUE(1,9,\"qty_available\")",
         "C17": "=ODOO.LIST.VALUE(1,9,\"sales_count\")",
         "D17": "=ODOO.LIST.VALUE(1,9,\"list_price\")",
-        "A18": "=ODOO.LIST.VALUE(1,10,\"name\")",
+        "A18": "=ODOO.LIST.VALUE(1,10,\"display_name\")",
         "B18": "=ODOO.LIST.VALUE(1,10,\"qty_available\")",
         "C18": "=ODOO.LIST.VALUE(1,10,\"sales_count\")",
         "D18": "=ODOO.LIST.VALUE(1,10,\"list_price\")"
@@ -110,7 +110,7 @@
       },
       "cols": {
         "0": {
-          "size": 175
+          "size": 260
         },
         "1": {
           "size": 100
@@ -517,7 +517,7 @@
     "1": {
       "columns": [
         {
-          "name": "name"
+          "name": "display_name"
         },
         {
           "name": "qty_available"

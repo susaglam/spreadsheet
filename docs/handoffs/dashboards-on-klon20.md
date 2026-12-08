@@ -47,14 +47,13 @@ tarayıcıda açılmadı. Her biri için bakılacaklar: `#ERROR` hücresi var m�
 **Traps met this session:**
 
 - Modüller arası `tests.common` import'u: pano modüllerini klona gönderdim ama
-  sözleşmeyi taşıyan `spreadsheet_dashboard_oca`'yı göndermedim (orada
-  20.0.1.0.1'de kalmıştı, o dosya daha yoktu), ve her test koşusu registry
-  yüklenirken `ModuleNotFoundError` ile düştü — tek bir assertion koşmadan.
-  klon20'de **dört** modül geriydi, tracebacke adı geçen bir tanesi değil.
-  İkisi de yapıldı: beş modül depoyla eşitlendi, ve on içe aktarıcının hepsi
-  artık sebebi yazan bir skip'e düşüyor (`8ec2366`). Field manual kaydı:
-  ~/.claude `465b6a5`. **Klona modül gönderirken: içe aktardıkları modülü de
-  gönder.**
+  sözleşmeyi taşıyan `spreadsheet_dashboard_oca`'yı göndermedim (orada 20.0.1.0.1'de
+  kalmıştı, o dosya daha yoktu), ve her test koşusu registry yüklenirken
+  `ModuleNotFoundError` ile düştü — tek bir assertion koşmadan. klon20'de **dört** modül
+  geriydi, tracebacke adı geçen bir tanesi değil. İkisi de yapıldı: beş modül depoyla
+  eşitlendi, ve on içe aktarıcının hepsi artık sebebi yazan bir skip'e düşüyor
+  (`8ec2366`). Field manual kaydı: ~/.claude `465b6a5`. **Klona modül gönderirken: içe
+  aktardıkları modülü de gönder.**
 
 - Bir figür piksel, hücre satır koordinatında: grafik kendi tablosunun üstüne
   çizilebiliyor ve hiçbir test görmüyor. Field manual: "A spreadsheet dashboard's chart

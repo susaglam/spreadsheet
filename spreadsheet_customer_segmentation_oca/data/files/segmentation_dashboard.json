@@ -563,13 +563,7 @@
       ],
       "id": "1",
       "name": "Top Customers",
-      "fieldMatching": {
-        "date-segment": {
-          "chain": "create_date",
-          "type": "datetime",
-          "offset": 0
-        }
-      }
+      "fieldMatching": {}
     }
   },
   "listNextId": 2,

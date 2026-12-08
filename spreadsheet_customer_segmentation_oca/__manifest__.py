@@ -6,7 +6,7 @@
     "summary": "Customer overview: total customers, companies vs individuals, "
     "and new-customer trend",
     "category": "Hidden",
-    "version": "20.0.1.1.6",
+    "version": "20.0.1.1.7",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

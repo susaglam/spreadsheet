@@ -551,13 +551,7 @@
       ],
       "id": "1",
       "name": "Top Members",
-      "fieldMatching": {
-        "date-loyalty": {
-          "chain": "create_date",
-          "type": "datetime",
-          "offset": 0
-        }
-      }
+      "fieldMatching": {}
     }
   },
   "listNextId": 2,

@@ -5,7 +5,7 @@
     "name": "Spreadsheet Dashboard for HR",
     "summary": "Pre-built human resources dashboard",
     "category": "Hidden",
-    "version": "20.0.1.0.5",
+    "version": "20.0.1.0.6",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",
