@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
     <t
-        t-name="spreadsheet_oca.ListView.Buttons"
+        t-name="spreadsheet_oca.ListView.Buttons.AddToSpreadsheet"
         t-inherit="web.ListView.Buttons"
         t-inherit-mode="extension"
     >
