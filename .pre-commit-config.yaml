@@ -167,6 +167,12 @@ repos:
         language: script
         pass_filenames: false
         files: ^spreadsheet_.*/(data/files/.*\.json|tests/common\.py)$
+      - id: check-figure-overlap
+        name: No dashboard cell is hidden behind a chart
+        entry: tools/check_figure_overlap.py
+        language: script
+        pass_filenames: false
+        files: ^spreadsheet_.*/data/files/.*\.json$
       - id: check-against-core
         name: Models, fields and JS imports exist in Odoo 20
         entry: tools/check_against_core.py

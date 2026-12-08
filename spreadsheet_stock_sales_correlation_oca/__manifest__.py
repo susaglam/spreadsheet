@@ -5,7 +5,7 @@
     "name": "Spreadsheet Stock-Sales Correlation Dashboard",
     "summary": "Pre-built dashboard for stock level vs sales velocity analysis",
     "category": "Hidden",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.5",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",
