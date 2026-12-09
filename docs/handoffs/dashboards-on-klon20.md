@@ -34,6 +34,43 @@ henüz yayınlanmamış commit'ini taşıdığı için oraya push edilmedi.
 - Kapı yeşil (WSL'de 24 hook, exit 0), `tools/` içindeki dört denetim temiz (132 model/
   alan çifti). Kurulum kanıtı: `t20_132507_22045`, 6 test, 0 failed, 0 error.
 
+**erp.badkamertien.nl — "e-tabloya ekle düğmesi çıkmıyor" (2026-12-09, KAPANDI):**
+
+Şikâyet klon20 için değil erp içindi. `spreadsheet_oca` orada zaten KURULUYDU; sebep
+eksik modül değil, şablon kopyası tuzağıydı: düğmemiz `web.ListView.Buttons`'ı extension
+ile genişletiyor, `account` ise onun primary KOPYASINI çıkarıyor
+(`FileuploadListView.Buttons` → `AccountMoveListView.Buttons` = her `account.move`
+listesi) ve `templates.js` kopyayı, ebeveynin KOPYANIN kendi asset bloğundaki hâliyle
+çözüyor. Modül sırası bizimkini sona koyduğu için kopyalara hiç ulaşmıyordu. Aynı tuzak:
+crm, hr_expense, loyalty, project, sale_management, web_tour (liste); hr_holidays,
+project (grafik). Düzeltme `490276c`: üç `*_controller.xml` manifest'te `("prepend", …)`
+ile paketin ilk bloğuna alındı. Alan kılavuzu + matris düzeltildi (`~/.claude`
+`45955e1`) — oradaki kayıt "JS DOM injection tercih edilir" diyordu.
+
+Canlıya indirildi (2026-12-09, `ops/odoo20/safe_update_module.sh`, host'ta ayrık
+koşturuldu): dört modül `spreadsheet_oca` 1.0.3→1.0.6, `spreadsheet_dashboard_oca`
+1.0.1→1.0.3, `spreadsheet_help_oca` 1.0.4→1.0.6, `spreadsheet_pdf_report_oca`
+1.0.2→1.0.3, `--i18n-overwrite` ile. Yedekler `/root/odoo20/runs/...-20261209-1050.dump`
+(163M) ve `...-folders-...tar.gz`. Sonuç: 0 ERROR/CRITICAL, konteyner healthy, Facturen
+listesinde düğme ekranda ("Toevoegen aan spreadsheet"). Canlı pakette sıra artık: bizim
+extension 8.566.749 → taban şablon 8.992.033 → account'ın kopyaları 9.84M (önce bizimki
+11.320.252'ydi).
+
+- **erp'nin container adı/DB'si `ops/bv.sh`'nin varsayılanlarında ESKİ**: gerçek
+  değerler `odoo-dvagpdjfj71ml61txpazitmi` ve `erp_badkamertien_o20_db` (bv.sh'de hâlâ
+  `odoo-pyqslqniyyh6qcuocp0nagrf` / `erp_badkamertien_n194_db` yazıyor). Coolify yeniden
+  dağıtımda konteyneri yeniden adlandırıyor; domain→konteyner eşlemesini Traefik
+  etiketinden çıkar.
+- `spreadsheet_help_oca`'nın rehber iş kitabı JSON'ları `noupdate="1"` kaydın altında,
+  bu yüzden `-u` onları erp'de GÜNCELLEMEDİ; içerik değişikliği için migration gerek.
+- Yan gözlem (başka kulvar): `cs_ai`'nin "Create via AI" düğmesi de aynı şablonu
+  extension ile genişletiyor ve pakette kopyalardan SONRA duruyor — ama ekranda
+  görünüyor, çünkü çalışma anında kendi kaydını yapıyor. Bozuk değil; `prepend` o
+  runtime makinesini gereksiz kılardı.
+- Yerel test düzeneğinde (`:8169`) addons yolunda `/mnt/ss` YOK (kurulum komutunda var,
+  sunucuda yok) — çatalın modülleri yerelde tarayıcıda hiç açılamıyor.
+  `tools/port20/docker-compose.yml`'de gerçek bir eksik, cs-odoo-modules'ün işi.
+
 **Open owner decisions (ikisi de soruldu, ikisi de cevapsız):**
 
 - `loyalty` uygulaması klon20'ye kurulsun mu? Kurulu olmadığı için
