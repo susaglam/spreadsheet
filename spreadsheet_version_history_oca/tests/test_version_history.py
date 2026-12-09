@@ -10,9 +10,14 @@ from odoo.exceptions import UserError
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase, tagged
 
+from odoo.addons.spreadsheet_oca.tests.test_cell_data import (
+    LINEAR_TIME_LIMIT,
+    RUNS_PLAIN,
+    RUNS_SQUISHED,
+)
+
 from ..models import spreadsheet_version as version_module
 from ..models.spreadsheet_version import _bin_content
-from .test_cell_data import LINEAR_TIME_LIMIT, RUNS_PLAIN, RUNS_SQUISHED
 
 
 def _editor_workbook(cells, name="Sheet1"):

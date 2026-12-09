@@ -9,6 +9,12 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
+from odoo.addons.spreadsheet_oca.tools.cell_data import (
+    CompressedCell,
+    ExpansionBudget,
+    sheet_cell_content,
+)
+
 _logger = logging.getLogger(__name__)
 
 # A JS-synced last_value older than this is treated as stale (the cron ignores
@@ -393,7 +399,9 @@ class SpreadsheetKpiAlert(models.Model):
         formulas. Strategy:
           (a) LITERAL read — if the watched cell holds a plain number in the
               stored spreadsheet_raw, read it directly (works fully unattended,
-              the common KPI case).
+              the common KPI case). The cell is rebuilt through
+              ``spreadsheet_oca.tools.cell_data``, which undoes the editor's
+              squished runs and range keys.
           (b) FRESH SYNC — else, if the JS client pushed a value recently
               (value_synced_at within the staleness window), trust last_value.
           (c) None — otherwise (formula cell never synced, or a stale sync):
@@ -415,11 +423,31 @@ class SpreadsheetKpiAlert(models.Model):
             if sheet is None and len(sheets) == 1:
                 sheet = sheets[0]
             if sheet is not None:
-                cell = (sheet.get("cells") or {}).get(self.cell_ref)
-                # Cells are bare strings in the current native format and
-                # {"content": ...} objects in the legacy format — handle both.
-                content = cell.get("content") if isinstance(cell, dict) else cell
-                if content is not None:
+                # NOT sheet["cells"][cell_ref]. That index is only right until
+                # somebody opens the spreadsheet once: the editor's export
+                # stores a run of similar formulas as offset objects
+                # ({"N": "+1"}) and can key a whole column run as "B2:B9", so
+                # a plain lookup silently finds nothing — or a dict — and the
+                # alert quietly stopped using its unattended path.
+                # sheet_cell_content rebuilds that one cell and stops there
+                # (spreadsheet_oca/tools/cell_data.py); it also understands the
+                # legacy {"content": ...} and pre-0.9 formula layouts.
+                content, partial = sheet_cell_content(
+                    sheet, self.cell_ref, ExpansionBudget()
+                )
+                if isinstance(content, CompressedCell):
+                    content = None  # stored JSON, never a value
+                if content is None:
+                    if partial:
+                        _logger.info(
+                            "Alert %s: cell %s!%s could not be rebuilt from the "
+                            "stored workbook; using the value the browser last "
+                            "synced instead",
+                            self.id,
+                            self.sheet_name,
+                            self.cell_ref,
+                        )
+                else:
                     content = str(content).strip()
                     if content and not content.startswith("="):
                         return float(content)

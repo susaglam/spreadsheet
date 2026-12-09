@@ -2,7 +2,14 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Read the cell contents of a stored o-spreadsheet workbook.
 
-Two storage layouts reach the version history:
+This is the one server-side cell reader of the repository: it lives in
+``spreadsheet_oca`` because every module that stores a workbook depends on it
+(``spreadsheet_version_history_oca`` diffs two of them,
+``spreadsheet_kpi_alert_oca`` reads a single cell). Do NOT index
+``sheet["cells"][xc]`` directly in a new module -- that only works until a user
+opens the spreadsheet once, see the layouts below.
+
+Two storage layouts reach it:
 
 * legacy (o-spreadsheet < 18.1, older snapshots, hand-written demo JSON):
   ``sheet["cells"]["A1"]`` is an object ``{"content": "...", "style": 3}``;
@@ -15,7 +22,10 @@ Two storage layouts reach the version history:
   ``{"N": "=", "R": "+R1"}`` or ``{"N": "+1"}``.
 
 :func:`workbook_cell_contents` turns both layouts into plain
-``{"A1": "content"}`` maps. The squished part mirrors the ``Unsquisher``,
+``{"A1": "content"}`` maps, :func:`sheet_cell_contents` does one sheet, and
+:func:`sheet_cell_content` reads a single cell (it still walks the sheet,
+because a squished run can only be rebuilt from its base, but it stops at the
+cell asked for). The squished part mirrors the ``Unsquisher``,
 tokenizer and reference helpers of the o-spreadsheet library shipped with Odoo
 20.0 (``addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js``, library
 version 20.0.0).
@@ -939,13 +949,20 @@ def _plain_value(value, budget):
     return stored_repr(value)
 
 
-def sheet_cell_contents(sheet, budget=None):
+def sheet_cell_contents(sheet, budget=None, stop_at=None):
     """Return ``({xc: content}, partial)`` for one stored sheet.
 
     ``partial`` is True when at least one entry was kept in its stored form,
     under its stored key, because it could not be expanded exactly or did not
     fit in ``budget`` (an :class:`ExpansionBudget`, one per workbook; a fresh
     default one when omitted).
+
+    ``stop_at`` is a ``(col, row)`` pair for a caller that wants ONE cell and
+    should not pay for the rest of the sheet: the walk stops at the first
+    entry that starts after it. Entries are walked in the squisher's own
+    order, column by column, so an entry starting after ``stop_at`` can
+    neither contain that cell nor be the base of the run it belongs to -- the
+    result for every cell up to ``stop_at`` is what a full walk gives.
     """
     if budget is None:
         budget = ExpansionBudget()
@@ -963,7 +980,9 @@ def sheet_cell_contents(sheet, budget=None):
     contents = {}
     partial = False
     unsquisher = _Unsquisher()
-    for _order, key, bounds, value in entries:
+    for order, key, bounds, value in entries:
+        if stop_at is not None and order > stop_at:
+            break
         if value is None or value == "":
             # Odoo 20.0 rebases the unsquisher on an empty entry and forgets
             # the strategy, so a run cannot continue across one; saas-19.4
@@ -997,6 +1016,29 @@ def sheet_cell_contents(sheet, budget=None):
         for (col, row), content in zip(positions, values, strict=True):
             contents[_xc(col, row)] = content
     return contents, partial
+
+
+def sheet_cell_content(sheet, xc, budget=None):
+    """Return ``(content, partial)`` for ONE cell of a stored sheet.
+
+    This is what a module reading a single cell should call instead of
+    ``sheet["cells"][xc]``: that index only works until somebody opens the
+    spreadsheet in the editor, after which the cell may be an offset object
+    of a squished run or live under a range key such as ``"A1:A5"``.
+
+    ``content`` is the cell's plain text, or None when the cell is empty,
+    when ``xc`` is not a single-cell reference, or when the entry the cell
+    belongs to could not be rebuilt and was kept under its stored key -- in
+    that last case ``partial`` is True, so a caller can tell "unreadable"
+    from "empty". A :class:`CompressedCell` result is stored JSON rather than
+    a value and must not be shown or parsed as one.
+    """
+    bounds = _parse_key(xc) if isinstance(xc, str) else None
+    if bounds is None or _key_size(bounds) != 1:
+        return None, False
+    col, row = bounds[0], bounds[1]
+    contents, partial = sheet_cell_contents(sheet, budget, stop_at=(col, row))
+    return contents.get(_xc(col, row)), partial
 
 
 def _charge_formula_parse(value, budget):

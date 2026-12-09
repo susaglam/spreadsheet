@@ -9,7 +9,7 @@ from html import escape as html_escape
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from ..tools.cell_data import (
+from odoo.addons.spreadsheet_oca.tools.cell_data import (
     CompressedCell,
     ExpansionBudget,
     workbook_cell_contents,
@@ -272,10 +272,11 @@ class SpreadsheetVersion(models.Model):
 
         Both workbook layouts are accepted: legacy object cells
         (``{"content": ...}``) and the plain-string, squished cells the
-        Odoo 20.0 editor saves (see ``tools/cell_data.py``). Only contents
-        (values and formulas) are compared, not formatting. Each side gets
-        its own expansion budget, and at most ``MAX_DIFF_ROWS`` rows are
-        listed (the counters include every difference).
+        Odoo 20.0 editor saves (see ``spreadsheet_oca/tools/cell_data.py``,
+        which every server-side cell read of this repository shares). Only
+        contents (values and formulas) are compared, not formatting. Each
+        side gets its own expansion budget, and at most ``MAX_DIFF_ROWS``
+        rows are listed (the counters include every difference).
         """
         version_budget = ExpansionBudget()
         current_budget = ExpansionBudget()

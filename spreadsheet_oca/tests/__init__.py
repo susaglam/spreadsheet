@@ -1,3 +1,4 @@
+from . import test_cell_data
 from . import test_chart_panel_tour
 from . import test_global_filter_tour
 from . import test_insert_flows

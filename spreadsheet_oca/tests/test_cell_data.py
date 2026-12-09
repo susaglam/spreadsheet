@@ -18,6 +18,7 @@ from ..tools.cell_data import (
     ExpansionBudget,
     formula_number_end,
     js_number_to_string,
+    sheet_cell_content,
     sheet_cell_contents,
     tokenize,
     workbook_cell_contents,
@@ -225,6 +226,58 @@ class TestCellData(TransactionCase):
         )
         self.assertFalse(partial)
         self.assertEqual(contents, {"A1": "1", "A2": "2", "A3": "3"})
+
+    # --- sheet_cell_content: one cell, without walking the whole sheet ------
+
+    def test_single_cell_read_agrees_with_the_full_walk(self):
+        """The early exit must not change any cell's value."""
+        for cells in (RUNS_SQUISHED, MIXED_SQUISHED, RUNS_PLAIN, MIXED_PLAIN):
+            sheet = {"name": "S", "cells": cells}
+            full, partial = sheet_cell_contents(sheet)
+            self.assertFalse(partial)
+            self.assertTrue(full)
+            for xc, expected in full.items():
+                content, one_partial = sheet_cell_content(sheet, xc)
+                self.assertEqual(content, expected, xc)
+                self.assertFalse(one_partial, xc)
+            content, _partial = sheet_cell_content(sheet, "Z99")
+            self.assertIsNone(content)  # empty cell
+
+    def test_single_cell_read_does_not_pay_for_the_rest_of_the_sheet(self):
+        """The whole point: a later entry is never expanded."""
+        sheet = {"name": "S", "cells": {"A1": "1", "B1:B20000": "x"}}
+        budget = ExpansionBudget()
+        content, partial = sheet_cell_content(sheet, "A1", budget)
+        self.assertEqual(content, "1")
+        self.assertFalse(partial)
+        self.assertEqual(budget.cells, MAX_EXPANDED_CELLS - 1)
+        full_budget = ExpansionBudget()
+        sheet_cell_contents(sheet, full_budget)
+        self.assertEqual(full_budget.cells, MAX_EXPANDED_CELLS - 20001)
+
+    def test_single_cell_read_is_told_from_an_empty_one(self):
+        """An offset whose run was broken is flagged, not reported empty."""
+        sheet = {"name": "S", "cells": {"A1": "1", "A2": "", "A3": {"N": "+1"}}}
+        self.assertEqual(sheet_cell_content(sheet, "A1"), ("1", False))
+        content, partial = sheet_cell_content(sheet, "A3")
+        self.assertIsInstance(content, CompressedCell)
+        self.assertTrue(partial)
+        self.assertEqual(sheet_cell_content(sheet, "A2"), (None, False))
+
+    def test_single_cell_read_expands_a_range_key_and_rejects_junk(self):
+        sheet = {"name": "S", "cells": {"A1:A3": "same", "B2": "7"}}
+        self.assertEqual(sheet_cell_content(sheet, "A2"), ("same", False))
+        self.assertEqual(sheet_cell_content(sheet, "b2"), ("7", False))
+        for reference in ("A1:A3", "not a cell", "", None, 3):
+            self.assertEqual(
+                sheet_cell_content(sheet, reference), (None, False), repr(reference)
+            )
+
+    def test_single_cell_read_never_raises_on_a_malformed_sheet(self):
+        for sheet in (None, {}, {"cells": None}, {"cells": {"A1": [1]}}, "junk"):
+            content, partial = sheet_cell_content(sheet, "A1")
+            self.assertFalse(partial, repr(sheet))
+            self.assertIn(content, (None, "[1]"), repr(sheet))
 
     def test_malformed_workbooks_never_raise(self):
         for data in (None, [], {}, {"sheets": None}, {"sheets": ["junk", 3]}):

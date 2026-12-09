@@ -94,6 +94,35 @@ class TestKpiAlert(TransactionCase):
         alert = self._make_alert(sheet)
         self.assertEqual(alert._resolve_current_value(), 1500.0)
 
+    def test_resolve_cell_in_a_squished_number_run(self):
+        """What the editor stores once somebody has opened the spreadsheet.
+
+        A run of similar values is saved as its first value plus offsets, so
+        the watched cell is an object and NOT a number under its own key.
+        """
+        sheet = self._make_spreadsheet({"B1": "1000", "B2": {"N": "+500"}})
+        alert = self._make_alert(sheet)  # watches B2
+        self.assertEqual(alert._resolve_current_value(), 1500.0)
+
+    def test_resolve_cell_under_a_range_key(self):
+        """The editor can key a whole column run as "B1:B3"."""
+        sheet = self._make_spreadsheet({"B1:B3": "250"})
+        alert = self._make_alert(sheet)
+        self.assertEqual(alert._resolve_current_value(), 250.0)
+
+    def test_resolve_unrebuildable_cell_says_so_and_falls_back(self):
+        """A reference offset with no base formula cannot be rebuilt here."""
+        sheet = self._make_spreadsheet({"B1": "1", "B2": {"R": "+R1"}})
+        alert = self._make_alert(sheet)
+        alert.last_value = 777.0
+        alert.value_synced_at = fields.Datetime.now() - timedelta(hours=1)
+        with self.assertLogs(
+            "odoo.addons.spreadsheet_kpi_alert_oca.models.spreadsheet_kpi_alert",
+            level="INFO",
+        ) as logs:
+            self.assertEqual(alert._resolve_current_value(), 777.0)
+        self.assertTrue(any("could not be rebuilt" in m for m in logs.output))
+
     def test_resolve_single_sheet_name_fallback(self):
         # Sheet stored under a translated name; single-sheet workbook -> still
         # resolves against the only sheet.
