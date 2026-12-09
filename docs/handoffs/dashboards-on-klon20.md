@@ -57,12 +57,16 @@ extension 8.566.749 → taban şablon 8.992.033 → account'ın kopyaları 9.84M
 11.320.252'ydi).
 
 - **erp'nin container adı/DB'si `ops/bv.sh`'nin varsayılanlarında ESKİ**: gerçek
-  değerler `odoo-dvagpdjfj71ml61txpazitmi` ve `erp_badkamertien_o20_db` (bv.sh'de hâlâ
-  `odoo-pyqslqniyyh6qcuocp0nagrf` / `erp_badkamertien_n194_db` yazıyor). Coolify yeniden
-  dağıtımda konteyneri yeniden adlandırıyor; domain→konteyner eşlemesini Traefik
-  etiketinden çıkar.
+  değerler `odoo-dvagpdjfj71ml61txpazitmi` ve `erp_badkamertien_o20_db`. Coolify servisi
+  yeniden OLUŞTURULDUĞUNDA yeni uuid alıyor; domain→konteyner eşlemesini Traefik
+  etiketinden çıkar. **Çözüldü 2026-12-09:** `ops/bv.sh`'deki üç eskimiş değer
+  düzeltildi (`CONTAINER`, `DB` ve `BV_CHOWN` 999:999 → 101:101) ve `odoo` / `shell` /
+  `deploy` artık olmayan konteyneri ve yanlış veritabanını işlemin kendi ssh oturumunda
+  reddediyor (cs-odoo-modules `96057ac1f`, push edilmedi).
 - `spreadsheet_help_oca`'nın rehber iş kitabı JSON'ları `noupdate="1"` kaydın altında,
   bu yüzden `-u` onları erp'de GÜNCELLEMEDİ; içerik değişikliği için migration gerek.
+  **Çözüldü 2026-12-09:** `migrations/20.0.1.0.7/post-migrate.py` yazıldı ve erp'ye
+  uygulandı — aşağıdaki bölüm.
 - Yan gözlem (başka kulvar): `cs_ai`'nin "Create via AI" düğmesi de aynı şablonu
   extension ile genişletiyor ve pakette kopyalardan SONRA duruyor — ama ekranda
   görünüyor, çünkü çalışma anında kendi kaydını yapıyor. Bozuk değil; `prepend` o
@@ -70,6 +74,51 @@ extension 8.566.749 → taban şablon 8.992.033 → account'ın kopyaları 9.84M
 - Yerel test düzeneğinde (`:8169`) addons yolunda `/mnt/ss` YOK (kurulum komutunda var,
   sunucuda yok) — çatalın modülleri yerelde tarayıcıda hiç açılamıyor.
   `tools/port20/docker-compose.yml`'de gerçek bir eksik, cs-odoo-modules'ün işi.
+
+**erp.badkamertien.nl — rehber iş kitapları migration'ı (2026-12-09, KAPANDI):**
+
+`data/help_spreadsheets.xml` `noupdate="1"`, yani `-u` bir rehberin
+`spreadsheet_binary_data`'sını asla yeniden yazmıyor: mevcut veritabanı kurulduğu iş
+kitabını sonsuza kadar tutuyor. Bu bilinçli — rehberler kullanıcının değiştirebileceği
+sıradan `spreadsheet.spreadsheet` kayıtları — ama 20.0.1.0.6'nın dört iş kitabını 19.5.1
+veri sürümüne taşıması böylece sadece temiz kurulumlara ulaşmıştı. Ölçüm (2026-12-09,
+erp): `guide_forecast` ve `guide_period` hâlâ saas~19.4.1.0.2'nin 19.3.10 iş kitabı, bit
+bit aynı.
+
+`migrations/20.0.1.0.7/post-migrate.py` bir rehberi iki koşul birlikte sağlanınca
+dosyadan yeniden yüklüyor: (1) `spreadsheet.oca.revision` satırı yok, (2) saklanan iş
+kitabının parmak izi bu modülün oraya koyduğu bilinen bir durum. Başka her şey birinin
+kendi iş kitabı ve korunuyor — tekrar çalıştırmanın hiçbir şeyi değiştirmemesinin sebebi
+de bu.
+
+**Parmak izinin tek başına yeterli olması bariz değil.** Editör, kullanıcı e-tablodan
+ÇIKARKEN iş kitabının TAMAMINI `spreadsheet_raw` üzerinden kaydediyor
+(`spreadsheet_renderer.esm.js`, `useSetupAction({beforeLeave})`) ve
+`spreadsheet.abstract.write()` bunu yaparken revizyon satırlarını siliyor — yani
+düzenlenmiş bir rehberin de revizyonu olmuyor. Olmayan şey aynı parmak izi: `revisionId`
+saklanan JSON'un parçası ve her düzenleme onu `START_REVISION`'dan kaydırıyor. Field
+manual: "A spreadsheet with ZERO revision rows was not necessarily left alone"
+(~/.claude).
+
+erp'nin `guide_core` ve `guide_features`'ı tam bu yüzden revizyonsuz biçimde kendi
+kendine 19.5.1'e geçmişti: gözden geçirme sırasında biri onları açtı, tarayıcı dosyanın
+atladığı adımı koştu, sayfadan çıkmak sonucu kaydetti.
+
+**Yan bulgu:** dört rehber, depodaki `chartOdooMenusReferences` taşıyan son iş
+kitaplarıydı; Odoo'nun `"19.1.1"` adımı bu anahtarı `odooLinkReferences` yapıyor ama
+daha yeni bir veri sürümü bildiren dosya o adımı atlıyor. On üç pano adımdan geçtiği
+için temizdi. İkisi de boş olduğundan davranış değişmiyordu, ama
+`addons/spreadsheet/utils/validate_data.py` eski adı okuyor. Dosyalarda düzeltildi.
+
+**Kanıt:** Coolify host'unda tek kullanımlık veritabanında 43 test, 0 başarısız, 0 hata
+(`ops/odoo20/module_tests/run_module_tests.sh`), yedisi yeni. Kapı WSL'de exit 0. erp'de
+`safe_update_module.sh` ile 20.0.1.0.6 → 20.0.1.0.7, odoo-bin exit 0, konteyner healthy,
+`/` ve `/web/login` 200. Migration üç rehberi yeniden yükledi (`guide_features` zaten
+dosyayla aynıydı, atlandı) ve veritabanından geri okundu: dördü de
+`MATCHES_SHIPPED_FILE`, `dataver=19.5.1`, `linkkey=odooLinkReferences`,
+`revisionId=START_REVISION`, 0 revizyon, hücrelerin hepsi düz dize. Yedekler:
+`/root/odoo20/runs/erp_badkamertien_o20_db-before-spreadsheet_help_oca-20261209-1303.dump`
+(162M) ve eşlenik `…-folders-….tar.gz`. Commit `915c0c9`, `origin/20.0`'a push edildi.
 
 **Open owner decisions (ikisi de soruldu, ikisi de cevapsız):**
 
