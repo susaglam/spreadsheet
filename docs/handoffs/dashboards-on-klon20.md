@@ -120,6 +120,52 @@ dosyayla aynıydı, atlandı) ve veritabanından geri okundu: dördü de
 `/root/odoo20/runs/erp_badkamertien_o20_db-before-spreadsheet_help_oca-20261209-1303.dump`
 (162M) ve eşlenik `…-folders-….tar.gz`. Commit `915c0c9`, `origin/20.0`'a push edildi.
 
+**Sunucu tarafı hücre okuyucuları — hepsi tek okuyucuya bağlandı (2026-12-10,
+KAPANDI):**
+
+Depoda `sheet["cells"]` indeksleyen beş yer vardı ve hepsi bir kullanıcı e-tabloyu ilk
+kez açtığı anda yanlış cevap vermeye başlıyordu: editör düz bir hücreyi ÇIPLAK DİZE
+olarak saklıyor, benzer formül / ardışık sayı dizilerini de dizinin kendi anahtarı
+altında offset nesnelerine (`{"N": "+1"}`, `{"S": [...]}`, `{"R": "+R1"}`) sıkıştırıyor.
+Beşi de artık `spreadsheet_oca/tools/cell_data.py` üzerinden okuyor — kütüphanenin
+`Unsquisher`'ının gerçek Python portu. Dördü bu turda (`9f353bd`'de kpi_alert,
+`00693ff`'te kalan dördü), ve her biri BAŞKA türlü bozuktu:
+
+- `spreadsheet_api_oca` `/api/spreadsheet/<id>/cells`: `c.get("content", "")` çıplak
+  dize üzerinde `AttributeError`, yani uç nokta kaydedilmiş her iş kitabında **500**
+  veriyordu. Yıllarca görünmemesinin sebebi: o uç noktanın 200 dönen tek bir testi
+  yoktu, tek `/cells` testi 403 iddia ediyor. **Canlıda erişilebilir değildi** — modül
+  erp'de `uninstalled`, klon20'de `ir_module_module`'de bile yok (2026-12-10 ölçümü).
+- `spreadsheet_public_share_oca`: kendi çözücüsü sayı dizilerini kuruyordu ama dize
+  offsetlerini kurmuyordu, yani sıkıştırılmış bir `=_t("...")` başlık dizisi PUBLIC
+  sayfada em dash olarak çiziliyordu. Eski kod git'ten alınıp koşturularak kanıtlandı:
+  `D2` → `{'display': '', 'computed': True}`, oysa etiket "South". Gösterim politikası
+  aynı (sayfanın motoru yok, formül asla basılmaz); `resolve_cells` artık 26×100
+  önizleme penceresinin köşesinde duruyor, bütün sayfayı açmıyor.
+- `spreadsheet_portal_dashboard_oca`: dizinin tabanını kendi tamsayı regex'iyle
+  sınıflıyordu ve o regex `"5.0"`'ı reddediyor — kütüphane ise onu sıkıştırıyor —
+  dolayısıyla sonraki offsetleri düşürüp istemcinin hesaplayabileceği hücreleri boş
+  bırakıyordu. Sıkıştırılmış kodlama hâlâ istemciye gidiyor (orada gerçek kütüphane
+  koşuyor, sunucudan iyi açar); okuyucudan gelen şey yalnız maskeleme kararı.
+- `tools/check_figure_overlap.py`: offset nesnesi `{}` diye okununca hücre BOŞ
+  sayılıyor, `"B2:B9"` de harf+rakam ayrıştırmasıyla `BB29`'a gidiyordu — yani kapı,
+  hücreleri gerçekten gizlenmiş bir iş kitabında yeşile dönebiliyordu. Sevk edilen 17 iş
+  kitabının hepsi bugün düz dize (**ölçüldü**, varsayılmadı), yani bu mevcut bir yalan
+  değil gelecekteki bir körlük. Betik artık kuramadığı sayfaları da bildiriyor.
+
+**Bir ders iki kez ödendi:** diziyi offset'in kurulabilirliğine değil **TABANINA** göre
+sınıflandır. Tersini yapınca okuyucunun reddettiği her offset düşüyor; portal'ın
+çivilenmiş `test_sanitizer_squished_offsets` testi bunu `KeyError: B2` ile yakaladı,
+çünkü fikstürdeki `"+1R"` squisher'ın yazdığı bir biçim değil. Tabanı formül olan böyle
+bir hücre `"="` kalmalı, yoksa panodan görünmez olur. Kendi testi var.
+
+**Kanıt:** Coolify host'unda tek kullanımlık veritabanında **172 test, 0 başarısız, 0
+hata** (`/root/odoo20/runs/module-tests-wP1s/tests.log`, `odoo-bin exit 0`); on yeni
+testin adı da logda birer kez doğrulandı. Kapı WSL'de yeşil. **Deploy edilmedi ve
+gerekmiyor:** üç modül de hiçbir yerde kurulu değil, `spreadsheet_oca` canlıda
+20.0.1.0.6 (depoda .7, yalnız bir dosya kazandı). Küresel kılavuz kaydı: `~/.claude`
+`71420db`. Commit `00693ff`, `origin/20.0`'a push edildi.
+
 **Open owner decisions (ikisi de soruldu, ikisi de cevapsız):**
 
 - `loyalty` uygulaması klon20'ye kurulsun mu? Kurulu olmadığı için
