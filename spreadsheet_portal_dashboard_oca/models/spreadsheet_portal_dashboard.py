@@ -8,6 +8,12 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError
 from odoo.fields import Domain
 
+from odoo.addons.spreadsheet_oca.tools.cell_data import (
+    CompressedCell,
+    ExpansionBudget,
+    sheet_cell_contents,
+)
+
 _logger = logging.getLogger(__name__)
 
 # Sheets that hold the raw data behind a dashboard. They are hidden in the
@@ -28,10 +34,6 @@ _XC_RE = re.compile(r"^\$?([A-Za-z]{1,3})\$?(\d{1,7})$")
 # and stays masked. o-spreadsheet only knows double-quoted strings and escapes
 # a quote inside them as ``\"``.
 _T_LITERAL_RE = re.compile(r'^=_t\(\s*"((?:[^"\\]|\\.)*)"\s*\)$', re.DOTALL)
-# Integer literals o-spreadsheet squishes (``42``, ``-7``, ``1,000``).
-_INTEGER_RE = re.compile(r"^\s*[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)\s*$")
-# A squished number offset as o-spreadsheet writes it (``+1``, ``-2``, ``0``).
-_NUMBER_OFFSET_RE = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
 _SQUISH_KEYS = ("N", "S", "R")
 
 
@@ -73,59 +75,82 @@ def _sanitize_cells(cells):
     Supports both storage formats:
 
     * legacy (o-spreadsheet < 18.1.1): ``{"A1": {"content", "style", ...}}``;
-    * current (saas-19.4): ``{"A1": "text"}`` where keys may be ranges
+    * current (Odoo 20.0): ``{"A1": "text"}`` where keys may be ranges
       (``"B2:B9"``) and values may be "squished" offsets (``{"N": "+1"}``)
       relative to the previous cell of the same column.
 
-    Squished offsets are resolved in column/row order, exactly like the
-    o-spreadsheet unsquisher: offsets after a formula stay masked (only the
-    label strings of a ``_t`` formula are kept), offsets after an integer keep
-    their number step so the preview can show the real value. Offsets after
-    any other static literal (a value the preview cannot reproduce, such as a
-    formatted date typed in a hand-written file) are dropped: the cell shows
-    empty instead of pretending to be a calculated value.
+    The squished encoding is KEPT, because the viewer runs the real
+    o-spreadsheet and unsquishes it far better than a server ever could; what
+    this function decides is only what an offset is allowed to carry. That
+    decision needs the run's true base, so it comes from
+    :func:`sheet_cell_contents` -- the repository's one cell reader, which
+    mirrors the library's own unsquisher -- instead of a second, regex-sized
+    decoder that had to guess:
+
+    * rebuilds to a plain literal -> the offset passes through verbatim. The
+      viewer rebuilds the same value from the same bytes, and a literal
+      carries no field name, id or domain to hide.
+    * rebuilds to ``=_t("...")`` -> only the label travels, so a header row
+      still reads correctly.
+    * rebuilds to any other formula -> ``"="``. The viewer learns the cell is
+      computed and nothing else.
+    * cannot be rebuilt -> the run's BASE decides, not the offset. An offset
+      the reader refuses is still a cell: after a formula it stays ``"="``, so
+      the viewer shows a computed cell instead of losing it. Only after a
+      literal it is dropped, because there the offset carried the whole value
+      and inventing one would be a lie.
     """
     if not isinstance(cells, dict):
         return {}
+    # One budget for the sheet: a 20-byte key such as "A1:A500000" stands for
+    # half a million cells, and this runs for a portal request.
+    contents, _partial = sheet_cell_contents({"cells": cells}, ExpansionBudget())
     result = {}
-    mode = None  # "label" | "formula" | "number" | "text"
+    # Content of the last entry that was a base rather than an offset. Only
+    # the fallback below reads it: runs are per column and the keys are walked
+    # column by column, so the first entry of a column is always a base.
+    base = None
     for key in sorted(cells, key=_cell_sort_key):
         value = cells[key]
         if isinstance(value, dict) and not _is_squished(value):
             # Legacy cell object: keep only what the renderer reads.
-            legacy = {"content": _mask_content(value.get("content") or "")}
+            content = value.get("content") or ""
+            legacy = {"content": _mask_content(content)}
             for attr in ("style", "border"):
                 if isinstance(value.get(attr), int):
                     legacy[attr] = value[attr]
             result[key] = legacy
+            base = content
             continue
         if isinstance(value, str):
-            if value.startswith("="):
-                mode = "label" if _T_LITERAL_RE.match(value) else "formula"
-            elif _INTEGER_RE.match(value):
-                mode = "number"
-            else:
-                mode = "text"
             result[key] = _mask_content(value)
-        elif _is_squished(value):
-            if mode == "label":
-                # "=" means "same label as the previous cell".
-                strings = value.get("S")
-                label = "="
-                if isinstance(strings, list) and strings:
-                    label = strings[0] if isinstance(strings[0], str) else "="
-                result[key] = {"S": [label]}
-            elif mode == "number":
-                offset = value.get("N")
-                if isinstance(offset, str) and _NUMBER_OFFSET_RE.match(offset):
-                    result[key] = {"N": offset}
-            elif mode == "formula":
-                # Offset of a real formula: the viewer only needs to know the
-                # cell is computed, never its references or literals.
-                result[key] = "="
-            # mode "text" / None: offset of a static value the preview cannot
-            # format, or a malformed file. Nothing to show, drop it.
-        # None / numbers / anything else: nothing displayable, drop it.
+            base = value
+            continue
+        if not _is_squished(value):
+            # None, numbers, anything else: nothing displayable, drop it.
+            continue
+        # An offset. Ask the reader what this entry resolves to: its first
+        # cell is the one the stored key starts at.
+        rebuilt = contents.get(str(key).split(":")[0])
+        if rebuilt is not None and not isinstance(rebuilt, CompressedCell):
+            if not rebuilt.startswith("="):
+                result[key] = value
+                continue
+            label = _T_LITERAL_RE.match(rebuilt)
+            result[key] = {"S": [label[1]]} if label else "="
+            continue
+        # The reader refused this offset (a reference shape it does not
+        # rebuild, an unbounded range, a formatted literal). The cell still
+        # exists, so a formula run keeps saying "computed" instead of
+        # disappearing from the viewer.
+        if not (base or "").startswith("="):
+            continue
+        if _T_LITERAL_RE.match(base):
+            strings = value.get("S")
+            first = strings[0] if isinstance(strings, list) and strings else None
+            result[key] = {"S": [first if isinstance(first, str) else "="]}
+        else:
+            result[key] = "="
     return result
 
 

@@ -106,3 +106,119 @@ class TestSpreadsheetApiController(SpreadsheetApiCommonMixin, HttpCase):
         self.assertEqual(response.headers.get("Retry-After"), "60")
         # Same client address, valid token: not locked out.
         self.assertEqual(self._get(LIST_URL, token=self.secret).status_code, 200)
+
+    # ------------------------------------------------------------------
+    # /cells
+    # ------------------------------------------------------------------
+    def _cells(self, spreadsheet, **params):
+        response = self._get(
+            f"/api/spreadsheet/{spreadsheet.id}/cells",
+            token=self.secret,
+            params=params or None,
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        return response.json()
+
+    def test_cells_of_a_workbook_the_editor_saved(self):
+        """The shape /cells really meets, and used to answer 500 on.
+
+        A literal cell is a BARE STRING once the editor has saved the
+        workbook, so reading it as {"content": ...} raised AttributeError;
+        a run of consecutive numbers is stored as its first value plus
+        offsets, and a whole column run can live under one range key. Until
+        this test the only /cells case covered was a 403.
+        """
+        self.readable.write(
+            {
+                "spreadsheet_raw": {
+                    "sheets": [
+                        {
+                            "name": "Overview",
+                            "cells": {
+                                "A1": "Revenue",
+                                "B1": "1000",
+                                "B2": {"N": "+500"},
+                                "B3": {"N": "+500"},
+                                "C1:C3": "250",
+                            },
+                        }
+                    ]
+                }
+            }
+        )
+        cells = self._cells(self.readable)["sheets"]["Overview"]
+        self.assertEqual(cells["A1"]["content"], "Revenue")
+        self.assertEqual(
+            [cells[xc]["content"] for xc in ("B1", "B2", "B3")],
+            ["1000", "1500", "2000"],
+        )
+        # The range key is expanded: an external tool asks for cells, not for
+        # o-spreadsheet's compression.
+        self.assertEqual(
+            [cells[xc]["content"] for xc in ("C1", "C2", "C3")],
+            ["250", "250", "250"],
+        )
+        self.assertNotIn("C1:C3", cells)
+
+    def test_cells_of_a_legacy_workbook(self):
+        """The older layout, still stored by hand-written files."""
+        self.readable.write(
+            {
+                "spreadsheet_raw": {
+                    "sheets": [
+                        {
+                            "name": "Overview",
+                            "cells": {"A1": {"content": "Total", "style": 3}},
+                        }
+                    ]
+                }
+            }
+        )
+        cells = self._cells(self.readable)["sheets"]["Overview"]
+        self.assertEqual(cells["A1"]["content"], "Total")
+
+    def test_cells_sheet_filter_still_selects_one_sheet(self):
+        self.readable.write(
+            {
+                "spreadsheet_raw": {
+                    "sheets": [
+                        {"name": "Overview", "cells": {"A1": "first"}},
+                        {"name": "Data", "cells": {"A1": "second"}},
+                    ]
+                }
+            }
+        )
+        body = self._cells(self.readable, sheet="Data")
+        self.assertEqual(list(body["sheets"]), ["Data"])
+        self.assertEqual(body["sheets"]["Data"]["A1"]["content"], "second")
+
+    @mute_logger(CONTROLLER_LOGGER)
+    def test_cells_names_a_sheet_it_could_not_rebuild_in_full(self):
+        """An entry the server cannot rebuild is never sent as a value.
+
+        A client that sums a column has to know the column may be short;
+        a silent gap would read as "this cell is empty".
+        """
+        self.readable.write(
+            {
+                "spreadsheet_raw": {
+                    "sheets": [
+                        {
+                            "name": "Overview",
+                            "cells": {
+                                "A1": "10",
+                                # A reference offset with no base formula.
+                                "A2": {"R": "+R1"},
+                            },
+                        }
+                    ]
+                }
+            }
+        )
+        body = self._cells(self.readable)
+        self.assertEqual(body["partial"], ["Overview"])
+        self.assertEqual(body["sheets"]["Overview"]["A1"]["content"], "10")
+        self.assertNotIn("A2", body["sheets"]["Overview"])
+        served = str(body)
+        self.assertNotIn("+R1", served)
+        self.assertNotIn('{"R"', served)

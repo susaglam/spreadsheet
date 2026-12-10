@@ -507,6 +507,73 @@ class TestPortalDashboard(PortalDashboardCommon, TransactionCase):
         self.assertNotIn("C2", cells)
         self.assertEqual(cells["D2"], {"S": ["South"]})
 
+    def test_sanitizer_keeps_an_offset_after_a_decimal_integer(self):
+        """ "5.0" is an integer to o-spreadsheet, so its run is rebuildable.
+
+        The sanitizer used to classify a base with its own integer regex,
+        which rejected "5.0" and dropped the offsets after it: the portal
+        showed a blank where the viewer can compute 6. It now asks the shared
+        reader, which follows the library's own parseSquishableLiteral.
+        """
+        raw = {
+            "sheets": [{"name": "Overview", "cells": {"A1": "5.0", "A2": {"N": "+1"}}}]
+        }
+        cells = sanitize_spreadsheet_for_portal(raw)["sheets"][0]["cells"]
+        self.assertEqual(cells["A1"], "5.0")
+        self.assertEqual(cells["A2"], {"N": "+1"})
+
+    def test_sanitizer_drops_a_string_offset_with_no_base_formula(self):
+        """An offset may not smuggle a string a formula would have supplied.
+
+        A string offset replaces a literal of the PREVIOUS formula. After a
+        plain literal there is no formula to replace anything in, so the
+        entry cannot be rebuilt and is dropped rather than forwarded.
+        """
+        raw = {
+            "sheets": [
+                {
+                    "name": "Overview",
+                    "cells": {
+                        "A1": "01/01/2026",
+                        "A2": {"S": ["secret_margin_field"]},
+                    },
+                }
+            ]
+        }
+        cells = sanitize_spreadsheet_for_portal(raw)["sheets"][0]["cells"]
+        self.assertNotIn("A2", cells)
+        self.assertNotIn("secret_margin_field", json.dumps(cells))
+
+    def test_sanitizer_keeps_a_refused_offset_as_computed(self):
+        """An offset the reader will not rebuild is still a CELL.
+
+        The decision belongs to the run's base, not to whether the offset
+        itself could be rebuilt: after a formula the viewer must still learn
+        the cell is computed. Deciding it the other way round made every such
+        cell disappear from the dashboard -- which is what the squished-offset
+        test above caught, because "+1R" is not a shape the squisher writes.
+        """
+        raw = {
+            "sheets": [
+                {
+                    "name": "Overview",
+                    "cells": {
+                        "A1": "=SUM(Data!A1)",
+                        # Reference offsets the reader refuses: a shape it
+                        # does not know, and an unbounded range.
+                        "A2": {"R": "+1R"},
+                        "A3": {"R": "nonsense"},
+                        "B1": "=COUNT(Data!A:A)",
+                        "B2": {"R": "+R1"},
+                    },
+                }
+            ]
+        }
+        cells = sanitize_spreadsheet_for_portal(raw)["sheets"][0]["cells"]
+        self.assertEqual(cells, {"A1": "=", "A2": "=", "A3": "=", "B1": "=", "B2": "="})
+        # Every cell is accounted for, and no formula source travelled.
+        self.assertNotIn("Data!", json.dumps(cells))
+
     # ------------------------------------------------------------------
     # Websocket
     # ------------------------------------------------------------------

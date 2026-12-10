@@ -7,6 +7,12 @@ from odoo import http
 from odoo.exceptions import AccessError, MissingError
 from odoo.http import request
 
+from odoo.addons.spreadsheet_oca.tools.cell_data import (
+    CompressedCell,
+    ExpansionBudget,
+    workbook_cell_contents,
+)
+
 from ..models.api_token import RATE_LIMITED
 from ..tools.rate_limit import SlidingWindowLimiter, client_ip_bucket
 
@@ -256,13 +262,40 @@ class SpreadsheetApiController(http.Controller):
             raw = ss.spreadsheet_raw or {}
         except (AccessError, MissingError):
             return self._not_found(spreadsheet_id)
+        sheets = raw.get("sheets") if isinstance(raw, dict) else None
+        wanted = [
+            s
+            for s in (sheets if isinstance(sheets, list) else [])
+            if isinstance(s, dict) and (not sheet or s.get("name") == sheet)
+        ]
+        # NOT s["cells"][ref]["content"]. The editor stores a literal cell as
+        # a BARE STRING, so .get("content") raised AttributeError on every
+        # workbook a user had opened once, and it squishes a run of similar
+        # formulas or consecutive numbers into offset objects that live under
+        # the run's own key ("B2:B9"). The shared reader rebuilds both layouts
+        # the way the library does. The budget is not optional on a public
+        # endpoint: one 20-byte key such as "A1:A500000" stands for half a
+        # million cells.
+        budget = ExpansionBudget()
+        contents, partial = workbook_cell_contents({"sheets": wanted}, budget)
         output = {}
-        for s in raw.get("sheets", []):
-            sheet_name = s.get("name", "Sheet")
-            if sheet and sheet_name != sheet:
-                continue
+        for sheet_name, cells in contents.items():
             output[sheet_name] = {
-                ref: {"content": c.get("content", "")}
-                for ref, c in (s.get("cells") or {}).items()
+                xc: {"content": text}
+                for xc, text in cells.items()
+                # Stored JSON of an entry that could not be rebuilt: it is not
+                # a value, and an external tool must not read it as one. The
+                # sheet is named in "partial" instead.
+                if not isinstance(text, CompressedCell)
             }
-        return self._json_response({"sheets": output})
+        body = {"sheets": output}
+        if partial:
+            # Machine-facing: a client that sums a column needs to know the
+            # column may be short, rather than trusting a silent gap.
+            body["partial"] = sorted(partial)
+            _logger.info(
+                "Spreadsheet %s: cells of %s could not be rebuilt in full",
+                spreadsheet_id,
+                ", ".join(sorted(partial)),
+            )
+        return self._json_response(body)

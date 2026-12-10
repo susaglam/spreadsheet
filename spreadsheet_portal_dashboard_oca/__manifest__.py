@@ -4,7 +4,7 @@
 {
     "name": "Spreadsheet Portal Dashboard OCA",
     "summary": "Share spreadsheet dashboards with portal users (dealers/distributors)",
-    "version": "20.0.1.1.2",
+    "version": "20.0.1.1.3",
     "license": "AGPL-3",
     "author": "Codesnap,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/spreadsheet",

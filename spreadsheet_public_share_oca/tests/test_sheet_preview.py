@@ -112,6 +112,43 @@ class TestPreviewHelpers(TransactionCase):
         self.assertEqual(grid[(0, 1)]["display"], "")
         self.assertTrue(grid[(0, 1)]["computed"])
 
+    def test_squished_label_run_shows_each_label(self):
+        """A header row the editor squished must still read as headers.
+
+        The editor stores a run of =_t("...") labels as the first formula plus
+        the literals that change ({"S": ["South"]}). Decoding only number
+        offsets, as this module used to, left every label after the first as a
+        computed cell -- an em dash where a public page needs a column title.
+        """
+        grid, _legacy, _col, _row = resolve_cells(
+            {
+                "D1": '=_t("North")',
+                "D2": {"S": ["South"]},
+                "D3": {"S": ["East"]},
+            },
+            25,
+            99,
+        )
+        self.assertEqual(
+            [grid[(3, row)]["display"] for row in range(3)],
+            ["North", "South", "East"],
+        )
+        self.assertFalse(any(grid[(3, row)]["computed"] for row in range(3)))
+
+    def test_unrebuildable_offset_never_shows_its_stored_json(self):
+        """The page is public: stored JSON is not a value and must not leak.
+
+        The reader hands back an entry it could not rebuild in its stored
+        form, which is how a caller tells "unreadable" from "empty". Here
+        that form would be the raw offset object, references included.
+        """
+        grid, _legacy, _col, _row = resolve_cells(
+            {"A1": "10", "A2": {"R": "+R1", "S": ["secret_field"]}}, 25, 99
+        )
+        self.assertEqual(grid[(0, 1)], {"content": "", "display": "", "computed": True})
+        self.assertNotIn("secret_field", str(grid))
+        self.assertNotIn('"R"', str(grid))
+
     def test_style_css_whitelist(self):
         css = style_to_css(
             {

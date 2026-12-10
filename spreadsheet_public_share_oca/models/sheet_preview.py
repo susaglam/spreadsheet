@@ -8,12 +8,19 @@ table from the stored JSON. Two JSON shapes must be understood:
 * LEGACY (integer ``version``): every cell is a dict
   ``{"content": "...", "style": 3, "border": 1}``; the ids point at the
   top-level ``styles`` / ``borders`` maps.
-* CURRENT (``Model.exportData()`` of the saas-19.4 editor, string ``version``
-  such as ``"18.4.14"``): cells are plain strings, possibly *squished* - a key
+* CURRENT (``Model.exportData()`` of the Odoo 20.0 editor, string ``version``
+  such as ``"19.5.1"``): cells are plain strings, possibly *squished* - a key
   can be a zone (``"B2:B9"``) and a value can be an offset object
   (``{"N": "+1"}``) relative to the previous cell in column-major order. Styles
   and borders live in per-sheet zone maps (``sheet["styles"] = {"A1:B2": 5}``)
   pointing at the top-level ``styles`` / ``borders`` definitions.
+
+The squished layout is NOT decoded here: ``spreadsheet_oca/tools/cell_data.py``
+is the repository's one server-side cell reader and mirrors the library's own
+unsquisher, so a run of ``=_t("...")`` labels rebuilds into its labels instead
+of the em dash a second, regex-sized decoder used to show. What stays here is
+the POLICY of this surface: the page is public and has no engine, so a formula
+is never printed, only flagged as computed.
 
 Every value that ends up in an HTML ``style`` attribute is whitelisted (hex /
 rgb colours, bounded numbers, enumerated keywords) so a crafted workbook cannot
@@ -22,6 +29,12 @@ inject CSS such as ``url(...)``.
 
 import math
 import re
+
+from odoo.addons.spreadsheet_oca.tools.cell_data import (
+    CompressedCell,
+    ExpansionBudget,
+    sheet_cell_contents,
+)
 
 PREVIEW_MAX_COLS = 26
 PREVIEW_MAX_ROWS = 100
@@ -34,8 +47,6 @@ HIDDEN_HELPER_SHEET_NAMES = frozenset({"Data"})
 
 _REF_RE = re.compile(r"^\$?([A-Z]{1,4})\$?(\d{1,7})$", re.IGNORECASE)
 _T_LITERAL_RE = re.compile(r'^=_t\(\s*(["\'])(.*?)\1\s*\)$', re.DOTALL)
-_INTEGER_LITERAL_RE = re.compile(r"^\s*([+-]?\d{1,15})(?:\.0*)?\s*$")
-_OFFSET_RE = re.compile(r"^\s*[+-]?\d{1,15}(?:\.\d+)?\s*$")
 _HEX_COLOR_RE = re.compile(
     r"^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$", re.IGNORECASE
 )
@@ -143,12 +154,6 @@ def _resolve_display(content):
     return "", True
 
 
-def _format_number(number):
-    if isinstance(number, float) and number.is_integer():
-        number = int(number)
-    return str(number)
-
-
 def _is_squish_offset(value):
     return isinstance(value, dict) and bool(_SQUISH_OFFSET_KEYS & set(value))
 
@@ -175,74 +180,48 @@ def resolve_cells(cells, max_col, max_row):
         ``legacy_ids`` maps ``(col, row)`` to the legacy ``{"style", "border"}``
         ids, and ``used_col`` / ``used_row`` are the highest 0-based indexes
         holding a cell (``-1`` when empty), unclipped.
+
+    The grid comes from :func:`sheet_cell_contents`, which rebuilds a squished
+    run exactly as the library does. ``used_col`` / ``used_row`` are read from
+    the STORED keys instead, because they must stay unclipped (they decide
+    whether the preview says "truncated") and reading a key costs no expansion.
     """
     entries = []
     for key, value in (cells or {}).items():
         zone = _parse_zone(key)
         if zone is not None:
             entries.append((zone, value))
-    # o-spreadsheet (un)squishes column by column, top to bottom.
-    entries.sort(key=lambda entry: (entry[0][0], entry[0][1]))
 
-    grid = {}
-    legacy_ids = {}
     used_col = used_row = -1
-    # Mirror of the JS unsquisher strategy: "formula", "number" or "text".
-    strategy = None
-    previous_number = None
+    legacy_ids = {}
     for zone, value in entries:
         used_col = max(used_col, zone[2])
         used_row = max(used_row, zone[3])
-        if value is None or value == "":
-            continue
         if isinstance(value, dict) and not _is_squish_offset(value):
-            # Legacy cell object: never squished, carries its own style ids.
-            content = value.get("content")
-            content = "" if content is None else str(content)
+            # A legacy cell carries its own style/border ids inline; the
+            # current layout keeps them in the per-sheet zone maps instead.
+            ids = {"style": value.get("style"), "border": value.get("border")}
             for _index, col, row in _iter_zone_positions(zone, max_col, max_row):
-                grid[(col, row)] = _content_cell(content)
-                legacy_ids[(col, row)] = {
-                    "style": value.get("style"),
-                    "border": value.get("border"),
-                }
+                legacy_ids[(col, row)] = dict(ids)
+
+    # One budget per sheet, and stop at the far corner of the preview window:
+    # a public page renders 26 x 100 cells, so a workbook whose columns run
+    # past that must not be expanded in full to draw it.
+    contents, _partial = sheet_cell_contents(
+        {"cells": cells}, ExpansionBudget(), stop_at=(max_col, max_row)
+    )
+    grid = {}
+    for key, content in contents.items():
+        zone = _parse_zone(key)
+        if zone is None:
             continue
-        if isinstance(value, dict):
-            offset = value.get("N")
-            if (
-                strategy == "number"
-                and previous_number is not None
-                and isinstance(offset, str)
-                and _OFFSET_RE.match(offset)
-                and not value.get("S")
-                and not value.get("R")
-            ):
-                step = float(offset)
-                for index, col, row in _iter_zone_positions(zone, max_col, max_row):
-                    number = previous_number + step * (index + 1)
-                    grid[(col, row)] = _content_cell(_format_number(number))
-                size = (zone[2] - zone[0] + 1) * (zone[3] - zone[1] + 1)
-                previous_number += step * size
-            else:
-                # A formula offset (or an offset we cannot rebuild safely):
-                # only the engine knows the value.
-                if strategy != "formula":
-                    strategy = None
-                for _index, col, row in _iter_zone_positions(zone, max_col, max_row):
-                    grid[(col, row)] = _computed_cell()
-            continue
-        content = str(value)
-        if content.startswith("="):
-            strategy = "formula"
-        else:
-            integer = _INTEGER_LITERAL_RE.match(content)
-            if integer:
-                strategy = "number"
-                previous_number = int(integer.group(1))
-            else:
-                strategy = "text"
-                previous_number = None
         for _index, col, row in _iter_zone_positions(zone, max_col, max_row):
-            grid[(col, row)] = _content_cell(content)
+            if isinstance(content, CompressedCell):
+                # Stored JSON of a run that could not be rebuilt. It is not a
+                # value and must never reach a public page as text.
+                grid[(col, row)] = _computed_cell()
+            else:
+                grid[(col, row)] = _content_cell(str(content))
     return grid, legacy_ids, used_col, used_row
 
 
