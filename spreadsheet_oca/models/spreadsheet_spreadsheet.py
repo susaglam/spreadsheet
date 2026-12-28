@@ -1,9 +1,13 @@
 # Copyright 2022 CreuBlanca
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import posixpath
+import re
 import zipfile
 import zlib
 from io import BytesIO
+
+from lxml import etree
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -19,6 +23,106 @@ XLSX_WORKBOOK_CONTENT_TYPES = (
     "application/vnd.ms-excel.template.macroEnabled.main+xml",
     "application/vnd.ms-excel.addin.macroEnabled.main+xml",
 )
+
+MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+SHARED_STRINGS_PART = "xl/sharedStrings.xml"
+SHARED_STRINGS_CONTENT_TYPE = (
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"
+)
+
+
+def _tag(name):
+    return f"{{{MAIN_NS}}}{name}"
+
+
+def _parse_xml(text):
+    # An uploaded file: no entities, no network.
+    return etree.fromstring(
+        text.encode("utf-8"), etree.XMLParser(resolve_entities=False, no_network=True)
+    )
+
+
+def _dump_xml(root):
+    return etree.tostring(root, encoding="UTF-8", xml_declaration=True).decode("utf-8")
+
+
+def _relative_targets(rels_name, text):
+    """``/xl/worksheets/sheet1.xml`` as the reader looks for it: from the folder of
+    the part these relations belong to (``xl/_rels/workbook.xml.rels`` -> ``xl``).
+    For a sheet it takes nothing but exactly ``worksheets/sheet1.xml``."""
+    folder = posixpath.dirname(posixpath.dirname(rels_name)) or "."
+    return re.sub(
+        r"""(\bTarget\s*=\s*["'])/(xl/[^"']+)""",
+        lambda match: match[1] + posixpath.relpath(match[2], folder),
+        text,
+    )
+
+
+def _adapt_workbook_parts(parts):
+    """Rewrite what o-spreadsheet's XlsxReader does not read, in place.
+
+    Excel itself writes none of this; programs do. openpyxl 3.1.5 does all three,
+    each of them valid in the .xlsx standard and accepted by Excel:
+
+    * a part named by its full path (``Target="/xl/worksheets/sheet1.xml"``): the
+      reader does not find the sheet and the editor stops with "Cannot read
+      properties of undefined (reading 'rows')";
+    * a text kept in its own cell (``t="inlineStr"``) and not in the shared list:
+      the workbook opens WITHOUT ITS TEXTS, and nothing says so;
+    * a color without opacity (``rgb="00024057"``): Excel ignores the first two
+      digits, the reader makes the fill transparent.
+    """
+    for name in parts:
+        if name.endswith(".rels"):
+            parts[name] = _relative_targets(name, parts[name])
+        elif name == "xl/styles.xml":
+            parts[name] = re.sub(
+                r"""(\brgb\s*=\s*["'])00(?=[0-9A-Fa-f]{6}["'])""", r"\1FF", parts[name]
+            )
+    sheets = [
+        name
+        for name, text in parts.items()
+        if name.startswith("xl/worksheets/") and "inlineStr" in text
+    ]
+    if not sheets:
+        return parts
+    if SHARED_STRINGS_PART in parts:
+        shared = _parse_xml(parts[SHARED_STRINGS_PART])
+    else:
+        shared = etree.Element(_tag("sst"), nsmap={None: MAIN_NS})
+    count = len(shared.findall(_tag("si")))
+    for name in sheets:
+        root = _parse_xml(parts[name])
+        for cell in root.iter(_tag("c")):
+            if cell.get("t") != "inlineStr":
+                continue
+            inline = cell.find(_tag("is"))
+            for child in list(cell):
+                if child.tag in (_tag("is"), _tag("v")):
+                    cell.remove(child)
+            if inline is None:
+                del cell.attrib["t"]
+                continue
+            inline.tag = _tag("si")
+            shared.append(inline)
+            cell.set("t", "s")
+            etree.SubElement(cell, _tag("v")).text = str(count)
+            count += 1
+        parts[name] = _dump_xml(root)
+    if SHARED_STRINGS_PART not in parts:
+        # Named with the namespace of the file itself, prefixed or not.
+        types = _parse_xml(parts["[Content_Types].xml"])
+        etree.SubElement(
+            types,
+            etree.QName(etree.QName(types).namespace, "Override"),
+            PartName=f"/{SHARED_STRINGS_PART}",
+            ContentType=SHARED_STRINGS_CONTENT_TYPE,
+        )
+        parts["[Content_Types].xml"] = _dump_xml(types)
+    for attribute in ("count", "uniqueCount"):
+        shared.attrib.pop(attribute, None)
+    parts[SHARED_STRINGS_PART] = _dump_xml(shared)
+    return parts
 
 
 class SpreadsheetSpreadsheet(models.Model):
@@ -145,7 +249,10 @@ class SpreadsheetSpreadsheet(models.Model):
         content_types = extracted.get("[Content_Types].xml", "")
         if not any(ctype in content_types for ctype in XLSX_WORKBOOK_CONTENT_TYPES):
             raise self._invalid_workbook_error(attachment)
-        return extracted
+        try:
+            return _adapt_workbook_parts(extracted)
+        except etree.XMLSyntaxError as error:
+            raise self._invalid_workbook_error(attachment) from error
 
     def create_document_from_attachment(self, attachment_ids):
         attachments = self.env["ir.attachment"].browse(attachment_ids)
