@@ -1,6 +1,10 @@
 # Copyright 2026 Codesnap
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from io import BytesIO
+
+from openpyxl import Workbook
+
 from odoo.tests.common import HttpCase, tagged
 
 SPREADSHEETS_ACTION = "spreadsheet_oca.spreadsheet_spreadsheet_act_window"
@@ -34,6 +38,21 @@ class TestSpreadsheetControlPanelTour(SpreadsheetTourCommon):
         """The editor's control panel renders the collapsed breadcrumb dropdown
         (Dropdown/DropdownItem from the parent ControlPanel) and it navigates."""
         self._start_breadcrumbs_tour("spreadsheet_oca_breadcrumbs_desktop")
+
+    def test_an_excel_file_reads_in_the_language_of_the_user(self):
+        """An Excel file carries no language; a Dutch user saw 7,825.50 in it."""
+        self.env["res.lang"]._activate_lang("nl_NL")
+        self.admin.lang = "nl_NL"
+        book = Workbook()
+        book.active["A1"] = 7825.5
+        book.active["A1"].number_format = "#,##0.00"
+        stream = BytesIO()
+        book.save(stream)
+        attachment = self.env["ir.attachment"].create(
+            {"name": "prices.xlsx", "raw": stream.getvalue()}
+        )
+        self.sheet.spreadsheet_raw = self.sheet._extract_xlsx_attachment(attachment)
+        self._start_breadcrumbs_tour("spreadsheet_oca_xlsx_locale")
 
     def test_list_view_add_to_spreadsheet(self):
         """The list view's own renderer still handles 'Add to spreadsheet'."""

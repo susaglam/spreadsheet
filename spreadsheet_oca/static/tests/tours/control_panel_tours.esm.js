@@ -71,6 +71,16 @@ registry.category("web_tour.tours").add("spreadsheet_oca_breadcrumbs_desktop", {
     ],
 });
 
+registry.category("web_tour.tours").add("spreadsheet_oca_xlsx_locale", {
+    steps: () => [
+        ...openEditorFromForm({mobile: false}),
+        {
+            content: "The number in the first cell has the decimal comma of the user",
+            trigger: `${EDITOR} .o-topbar-composer .o-composer:contains("7825,5")`,
+        },
+    ],
+});
+
 registry.category("web_tour.tours").add("spreadsheet_oca_breadcrumbs_mobile", {
     steps: () => [
         ...openEditorFromForm({mobile: true}),

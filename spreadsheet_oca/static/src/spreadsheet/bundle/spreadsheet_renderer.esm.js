@@ -182,6 +182,22 @@ export class SpreadsheetRenderer extends Component {
             return {};
         }
     }
+    /**
+     * The data of the spreadsheet. An Excel file says nothing about a language, and
+     * o-spreadsheet then reads it as American English: 7,825.00 for whoever writes
+     * 7.825,00. Such a file opens in the language of the user who opens it; once it
+     * is saved here it has a locale of its own, which stays as it is.
+     *
+     * @returns {Object}
+     */
+    loadWorkbook() {
+        const {spreadsheet_raw: raw, user_locale: locale} = this.props.record;
+        const data = load(raw);
+        if (locale && raw && raw["[Content_Types].xml"]) {
+            data.settings = {...data.settings, locale};
+        }
+        return data;
+    }
     setup() {
         this.orm = useService("orm");
         this.http = useService("http");
@@ -203,7 +219,7 @@ export class SpreadsheetRenderer extends Component {
         this.stores = useStoreProvider();
         // The o-spreadsheet Model handles currency formatting internally
         this.spreadsheet_model = new Model(
-            load(this.props.record.spreadsheet_raw),
+            this.loadWorkbook(),
             {
                 custom: {
                     env: this.env,
